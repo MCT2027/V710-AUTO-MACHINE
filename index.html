@@ -196,6 +196,43 @@ body.ngw main{max-width:none}
 #fb .vs{height:22px;margin:0 -1px}
 #fb .bt,#fb .lg,#fb .seg{flex-wrap:nowrap}
 @media(min-width:1366px){#fb{justify-content:space-between}}
+
+/* ===== V4_8: giao diện điện thoại ===== */
+.fg{display:contents}
+@media(max-width:700px){
+main{padding:6px 8px 28px}
+h1{font-size:16px;line-height:1.25}.top{gap:6px;margin-bottom:6px}.top .sub{font-size:11px;line-height:1.35}.hm{display:none}
+.tb{width:100%;gap:6px}
+.kp{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:8px}.kp>.k{grid-column:span 2;padding:6px 8px}.kp>.k:nth-child(n+4){grid-column:span 3}
+.k b{font-size:21px;margin:1px 0 0}.k b small{font-size:12px}.k .l,.k .s{font-size:11px}
+#fb{padding:6px;gap:6px;border-radius:8px}
+#fb .fg,#fb .mr{flex:1 1 100%;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:6px;align-items:center;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:0 0 2px}
+#fb .fg::-webkit-scrollbar,#fb .mr::-webkit-scrollbar{display:none}
+#fb .fg>*,#fb .mr>*{flex:0 0 auto}#fb .vs{display:none}
+#fb .mr{border-top:0;padding-top:0}#fb .mg{flex-wrap:nowrap}#fb .mg>span{min-width:0}
+#fb button,#fb .seg select{min-height:34px;font-size:13px;padding:3px 10px}#fb .seg select{padding:0 6px}
+.pn{position:fixed;left:0;right:0;top:auto;bottom:0;max-height:55vh;border-radius:12px 12px 0 0;z-index:50;padding:12px 16px 18px;box-shadow:0 -6px 24px rgba(0,0,0,.3)}.pn label{padding:9px 0;font-size:15px}.pn .ac button{min-height:34px;font-size:13px}
+.card{padding:10px 10px}.lc .g2.ra>.card,.lc .g2.m3>.card{padding:10px}
+#tm,#dk,#tk,#td,#tj,.lc #tm,.lc #tk{overflow-x:auto}
+#dk.cl,#tm.cl,#tk.cl,#td.cl{overflow-x:auto!important;overflow-y:hidden!important}
+.ra #tm table,.ra #dk table,.lc table{font-size:12.5px}
+.ra #tm th,.ra #tm td,.ra #dk th,.ra #dk td,.lc th,.lc td{padding:6px 6px}
+#tm th.bc,#tm td.bc{display:none}#tm td .sub{display:block;font-size:10px;line-height:1.1}#tm .tag{font-size:10.5px;padding:0 6px}
+#dk th:first-child,#dk td:first-child{display:none}
+#dk td.l{white-space:nowrap}#dk th{white-space:nowrap}#dk th:nth-child(2){text-align:left}
+#dk th:nth-child(2),#dk td:nth-child(2){position:sticky;left:0;z-index:2;background:var(--card);box-shadow:2px 0 0 var(--bd)}
+.cv.t{height:240px;min-height:200px}.cv.s{height:230px}.cv.m{height:150px}.cv.gm{height:230px}
+.mph{gap:8px;padding:10px}.mph h2{font-size:16px}.mph .sub{flex-basis:100%}
+.mpg,.mpg.w{grid-template-columns:minmax(0,1fr)}.g3m,.g3{grid-template-columns:minmax(0,1fr)}
+.th{gap:6px 10px}.th h2{font-size:15px}
+.ngs{max-height:70vh}.ngs td:nth-child(1),.ngs tr.h2 th:nth-child(1){min-width:120px;max-width:120px}
+.ngs td:nth-child(n+2):nth-child(-n+4){position:static}.ngs tr.h2 th:nth-child(n+2):nth-child(-n+4){left:auto}
+.ngs td:nth-child(2),.ngs td:nth-child(3){min-width:44px;max-width:44px}.ngs td:nth-child(4){min-width:50px;max-width:50px}
+.ngs tr.zb td.zbt{min-width:0;max-width:none}
+.cdp{max-height:220px}#dk .ms{display:none}
+.ur input[type=text]{min-width:0;flex:1 1 100%}
+.pp{width:min(320px,86vw)}
+}
 </style></head><body>
 <main>
 <div class="top"><div><h1 data-t="AUTO MACHINE · Báo cáo chất lượng V710|AUTO MACHINE · V710 품질 리포트"></h1><div class="sub" id="rng"></div><div class="sub" id="lupd"></div><div class="sub" id="lsu"></div></div><div class="tb"><button id="bscan" class="ibn" title="Quét dữ liệu / 데이터 스캔" aria-label="Quét dữ liệu" data-t="⟳|⟳"></button><button id="bup" class="ibn" title="Lưu: tải xuống bản dữ liệu hiện tại để gửi máy khác / 현재 데이터 저장(다운로드)" aria-label="Lưu dữ liệu" data-t="💾|💾"></button><button id="gup" data-t="⚙ Cập nhật|⚙ 업데이트"></button><div class="lg" id="lg"><button data-l="vi">Tiếng Việt</button><button data-l="ko">한국어</button></div></div></div>
@@ -271,9 +308,9 @@ const seg=(k,lab,L)=>`<div class="seg ${st.pm==k?'on':''}"><button data-pm="${k}
 const tg=(k,o)=>`<div class="bt">${[['',T('Tất cả','전체')]].concat(o).map(([v,t])=>`<button data-k="${k}" data-v="${v}" class="${st[k]==v?'on':''}">${t}</button>`).join('')}</div>`;
 const dtb=`<div class="lg">${[['m',T('Ngày đo','측정일')],['p',T('Ngày SX','생산일')]].map(([v,t])=>`<button data-dt="${v}" class="${DT==v?'on':''}">${t}</button>`).join('')}</div><i class="vs"></i>`;
 const NCK=R.filter(r=>r.ck&&inP(r)).length,tgp=()=>`<div class="bt">${[['',T('Tất cả','전체')],['Front','Front'],['Rear','Rear']].map(([v,t])=>`<button data-k="p" data-v="${v}" class="${st.p==v?'on':''}">${t}</button>`).join('')}<button data-ck="1" class="ck${st.ck?' on':''}"${NCK||st.ck?'':' disabled'} title="${T('Xem dữ liệu kiểm tra (file có M7C, M5C… trong tên)','검사 데이터 보기(파일명에 M7C 등 포함)')}">Check${NCK?` <span class="sub">${NCK}</span>`:''}</button></div>`;
-$('fb').innerHTML=dtb+seg('d',T('Ngày','일'),DL)+seg('w',T('Tuần','주'),WL)+seg('m',T('Tháng','월'),ML)+seg('y',T('Năm','년'),YL)+'<i class="vs"></i>'+
+$('fb').innerHTML='<div class="fg">'+dtb+seg('d',T('Ngày','일'),DL)+seg('w',T('Tuần','주'),WL)+seg('m',T('Tháng','월'),ML)+seg('y',T('Năm','년'),YL)+'<i class="vs"></i></div><div class="fg">'+
 tgp()+tg('ca',[['Ngày',T('☀ Ngày','☀ 주간')],['Đêm',T('☾ Đêm','☾ 야간')]])+tg('jg',[['NEW','NEW'],['OLD','OLD']]).replace('class="bt"','class="bt" title="JIG"')+
-dd('kh',T('Khuôn','금형'),T(' khuôn',' 금형'),khl)+mrow()}
+dd('kh',T('Khuôn','금형'),T(' khuôn',' 금형'),khl)+'</div>'+mrow()}
 $('fb').onclick=e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.ck){st.ck=st.ck?0:1;CKM=st.ck;st.mc=[];st.det=0;render();return}
 if(b.dataset.dt){if(DT!=b.dataset.dt){DT=b.dataset.dt;try{localStorage.setItem('v710dt',DT)}catch(x){}srt();idx();st.pv={...LAT};render()}return}
@@ -444,7 +481,7 @@ $('fdt').textContent=T('Dữ liệu hiện có đến ','현재 데이터 기준
 $('fscan').style.display=$('fall').style.display=$('fdrop').style.display=FSH?'':'none';lsuUi();stampUi()}
 let _nm=[-1,''];const newestM=()=>{if(_nm[0]!==R.length){_nm=[R.length,newestT()]}return _nm[1]};
 function stampUi(){const e=$('lupd');if(!e)return;let a=0;try{a=Math.max(META.add||0,CLK.at||0)}catch(x){a=META.add||0}const nt=newestM(),ps=[];
-if(a)ps.push(T('Cập nhật gần nhất: ','최근 업데이트: ')+'<b>'+fDT(a)+'</b>');if(nt)ps.push(T('Mẫu mới nhất ','최신 샘플 ')+'<b>'+fTS(nt)+'</b>');if(META.scan)ps.push(T('Quét lần cuối ','마지막 스캔 ')+fDT(META.scan));e.innerHTML=ps.join(' · ')}
+if(a)ps.push(T('Cập nhật gần nhất: ','최근 업데이트: ')+'<b>'+fDT(a)+'</b>');if(nt)ps.push(T('Mẫu mới nhất ','최신 샘플 ')+'<b>'+fTS(nt)+'</b>');if(META.scan)ps.push('<span class="hm">'+T('Quét lần cuối ','마지막 스캔 ')+fDT(META.scan)+'</span>');e.innerHTML=ps.join(' · ')}
 const idb=(m,k,v)=>new Promise((ok,no)=>{const q=indexedDB.open('v710r',1);q.onupgradeneeded=()=>q.result.createObjectStore('h');q.onerror=()=>no(q.error);q.onsuccess=()=>{try{const o=q.result.transaction('h',m=='get'?'readonly':'readwrite').objectStore('h'),x=m=='get'?o.get(k):m=='set'?o.put(v,k):o.delete(k);x.onsuccess=()=>ok(x.result);x.onerror=()=>no(x.error)}catch(e){no(e)}}});
 const loadX=()=>XL||(XL=new Promise((ok,no)=>{if(window.XLSX)return ok(XLSX);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>{XL=0;no(new Error(T('không tải được thư viện đọc Excel','엑셀 라이브러리를 불러올 수 없음')))};document.head.appendChild(s)}));
 /* File máy tự động: …Rear_MÁY_TỰ_ĐỘNG_Máy_39_30_09_.xlsx → số máy 39, ngày sản xuất 30/09; khuôn lấy từ tiêu đề sheet Auto Data (“Khuôn V11”) */
@@ -643,9 +680,9 @@ L.forEach(o=>{o.sd=o.n>1?Math.sqrt(o.q/(o.n-1)):null;const hasN=o.nom!=null&&o.n
 const zl=Math.abs(o.lo)<1e-12&&o.hi>0&&(o.nom==null||o.nom<=1e-9||Math.abs(o.nom-(o.lo+o.hi)/2)<1e-9);
 if(o.sd>0){const cu=(o.hi-o.m)/(3*o.sd),cl=(o.m-o.lo)/(3*o.sd);o.cpk=zl?cu:hasN||o.nom==null?Math.min(cu,cl):(o.nom<=o.lo+1e-9?cu:o.nom>=o.hi-1e-9?cl:Math.min(cu,cl));o.one=zl||(!hasN&&o.nom!=null)}else o.cpk=null});
 const both=uniq(L.map(o=>o.p)).length>1,ngS=V.filter(r=>!r.ok).length,nz=L.filter(o=>o.ng).length,f3=v=>v==null?'–':v.toFixed(3),sg3=v=>v==null?'–':(v>0?'+':'')+v.toFixed(3),cpc=c=>c==null?'':c<1?'ng':c<1.33?'wnc':'ok';
-const h=`<table><thead><tr><th>#</th><th>${T('Hạng mục','항목')}</th>${both?'<th>'+T('Loại','구분')+'</th>':''}<th>Spec</th><th>${T('Số mẫu đo','측정 수')}</th><th>${T('Trung bình','평균')}</th><th>Cpk</th><th>${T('Mẫu NG','NG 수')}</th><th>${T('Tỷ lệ NG','NG율')}</th></tr></thead><tbody>`+
-L.map((o,q)=>`<tr class="${o.ng?'':'lo'}"${o.n?'':' title="'+T('Chưa có dữ liệu đo (tên cột trong sheet Data không khớp)','측정 데이터 없음(Data 시트 열 이름 불일치)')+'"'}><td>${q+1}</td><td class="l"><b>${o.nm}</b></td>${both?'<td>'+o.p+'</td>':''}<td class="sp">${o.lo} … ${o.hi}</td><td>${o.n}</td><td class="${o.n&&outS(o.m,o.lo,o.hi)?'ng':''}"><b>${f3(o.n?o.m:null)}</b></td><td class="${cpc(o.cpk)}"${o.one?' title="'+T('Hạng mục 1 phía: Cpu = (Max − TB) / 3σ','단측 항목: Cpu = (Max − 평균) / 3σ')+'"':''}>${o.cpk==null?'–':'<b>'+o.cpk.toFixed(2)+'</b>'}</td><td class="${o.ng?'ng':''}">${o.ng}</td><td class="${o.ng?'ng':''}">${o.n?pc(100*o.ng/o.n):'–'}${o.ng?pb(o.ng/o.n*100*3,css('--ng')):''}</td></tr>`).join('')+
-`<tr><td></td><td class="l"><b>${T('Tổng','합계')}</b></td>${both?'<td></td>':''}<td></td><td>${L.reduce((a,o)=>a+o.n,0)}</td><td></td><td></td><td class="ng"><b>${hits}</b></td><td></td></tr></tbody></table>`;
+const h=`<table><thead><tr><th>#</th><th>${T('Hạng mục','항목')}</th>${both?'<th class="ms">'+T('Loại','구분')+'</th>':''}<th class="ms">Spec</th><th class="ms">${T('Số mẫu đo','측정 수')}</th><th class="ms">${T('Trung bình','평균')}</th><th>Cpk</th><th>${T('Mẫu NG','NG 수')}</th><th>${T('Tỷ lệ NG','NG율')}</th></tr></thead><tbody>`+
+L.map((o,q)=>`<tr class="${o.ng?'':'lo'}"${o.n?'':' title="'+T('Chưa có dữ liệu đo (tên cột trong sheet Data không khớp)','측정 데이터 없음(Data 시트 열 이름 불일치)')+'"'}><td>${q+1}</td><td class="l"><b>${o.nm}</b></td>${both?'<td class="ms">'+o.p+'</td>':''}<td class="sp ms">${o.lo} … ${o.hi}</td><td class="ms">${o.n}</td><td class="ms ${o.n&&outS(o.m,o.lo,o.hi)?'ng':''}"><b>${f3(o.n?o.m:null)}</b></td><td class="${cpc(o.cpk)}"${o.one?' title="'+T('Hạng mục 1 phía: Cpu = (Max − TB) / 3σ','단측 항목: Cpu = (Max − 평균) / 3σ')+'"':''}>${o.cpk==null?'–':'<b>'+o.cpk.toFixed(2)+'</b>'}</td><td class="${o.ng?'ng':''}">${o.ng}</td><td class="${o.ng?'ng':''}">${o.n?pc(100*o.ng/o.n):'–'}${o.ng?pb(o.ng/o.n*100*3,css('--ng')):''}</td></tr>`).join('')+
+`<tr><td></td><td class="l"><b>${T('Tổng','합계')}</b></td>${both?'<td class="ms"></td>':''}<td class="ms"></td><td class="ms">${L.reduce((a,o)=>a+o.n,0)}</td><td class="ms"></td><td></td><td class="ng"><b>${hits}</b></td><td></td></tr></tbody></table>`;
 const note=T(ngS+' mẫu NG (máy báo) / '+V.length+' mẫu · '+so+' mẫu có ≥1 hạng mục ngoài spec · '+nz+'/'+L.length+' hạng mục có NG · '+hits+' lượt ngoài spec. Cpk = min(Max − TB, TB − Min) / 3σ; hạng mục 1 phía (Min = 0) chỉ tính (Max − TB) / 3σ: <1 đỏ, 1–1,33 vàng, ≥1,33 xanh. Tỷ lệ NG = mẫu NG / số mẫu đo của hạng mục.',
 ngS+' NG 샘플(설비 판정) / '+V.length+' 샘플 · 규격 이탈 샘플 '+so+' · NG 항목 '+nz+'/'+L.length+' · 규격 이탈 '+hits+'건. Cpk = min(Max − 평균, 평균 − Min) / 3σ, 단측 항목(Min = 0)은 (Max − 평균) / 3σ만 계산: <1 빨강, 1–1.33 노랑, ≥1.33 초록. NG율 = 항목 NG 수 / 항목 측정 수.');
 return{h,note,n:L.length,ne:L.filter(o=>!o.n).length}}

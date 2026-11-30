@@ -198,7 +198,7 @@ body.ngw main{max-width:none}
 @media(min-width:1366px){#fb{justify-content:space-between}}
 </style></head><body>
 <main>
-<div class="top"><div><h1 data-t="AUTO MACHINE · Báo cáo chất lượng V710|AUTO MACHINE · V710 품질 리포트"></h1><div class="sub" id="rng"></div><div class="sub" id="lsu"></div></div><div class="tb"><button id="bscan" class="ibn" title="Quét dữ liệu / 데이터 스캔" aria-label="Quét dữ liệu" data-t="⟳|⟳"></button><button id="bup" class="ibn" title="Lưu: tải xuống bản dữ liệu hiện tại để gửi máy khác / 현재 데이터 저장(다운로드)" aria-label="Lưu dữ liệu" data-t="💾|💾"></button><button id="gup" data-t="⚙ Cập nhật|⚙ 업데이트"></button><div class="lg" id="lg"><button data-l="vi">Tiếng Việt</button><button data-l="ko">한국어</button></div></div></div>
+<div class="top"><div><h1 data-t="AUTO MACHINE · Báo cáo chất lượng V710|AUTO MACHINE · V710 품질 리포트"></h1><div class="sub" id="rng"></div><div class="sub" id="lupd"></div><div class="sub" id="lsu"></div></div><div class="tb"><button id="bscan" class="ibn" title="Quét dữ liệu / 데이터 스캔" aria-label="Quét dữ liệu" data-t="⟳|⟳"></button><button id="bup" class="ibn" title="Lưu: tải xuống bản dữ liệu hiện tại để gửi máy khác / 현재 데이터 저장(다운로드)" aria-label="Lưu dữ liệu" data-t="💾|💾"></button><button id="gup" data-t="⚙ Cập nhật|⚙ 업데이트"></button><div class="lg" id="lg"><button data-l="vi">Tiếng Việt</button><button data-l="ko">한국어</button></div></div></div>
 <div class="kp" id="kp"></div>
 <div class="kp2" id="kp2"></div>
 <div class="fb" id="fb"></div>
@@ -441,7 +441,10 @@ const sg=D=>D.map(d=>d[0]+'|'+d[2]+'|'+d[3]).join('~'),SIG={};DIMS.forEach((D,i)
 const setMsg=(vi,ko)=>{MSG=[vi,ko];updUi()},logA=(vi,ko)=>{LOG.unshift([vi,ko]);if(LOG.length>12)LOG.pop()};
 function updUi(){const e=$('fst');if(!e)return;e.textContent=T(MSG[0],MSG[1]);$('flog').innerHTML=LOG.slice(0,8).map(x=>T(x[0],x[1])).join('<br>');
 $('fdt').textContent=T('Dữ liệu hiện có đến ','현재 데이터 기준일: ')+(R.length&&DL[0]?dm(DL[0]):'–')+' · '+R.length.toLocaleString('vi-VN')+T(' mẫu',' 샘플')+(UP.length?' · '+T('đã nạp thêm '+UP.length+' mẫu','추가 업로드 '+UP.length+'건'):'')+((LS||META.scan)?' · '+T('Quét lần cuối ','마지막 스캔 ')+fDT(LS||META.scan):'');$('fnote').textContent=FSA?'':T('Trình duyệt này không hỗ trợ tự quét thư mục — dùng nút “Tải dữ liệu lên”.','이 브라우저는 폴더 자동 스캔을 지원하지 않습니다 — “데이터 업로드”를 사용하세요.');
-$('fscan').style.display=$('fall').style.display=$('fdrop').style.display=FSH?'':'none';lsuUi()}
+$('fscan').style.display=$('fall').style.display=$('fdrop').style.display=FSH?'':'none';lsuUi();stampUi()}
+let _nm=[-1,''];const newestM=()=>{if(_nm[0]!==R.length){_nm=[R.length,newestT()]}return _nm[1]};
+function stampUi(){const e=$('lupd');if(!e)return;let a=0;try{a=Math.max(META.add||0,CLK.at||0)}catch(x){a=META.add||0}const nt=newestM(),ps=[];
+if(a)ps.push(T('Cập nhật gần nhất: ','최근 업데이트: ')+'<b>'+fDT(a)+'</b>');if(nt)ps.push(T('Mẫu mới nhất ','최신 샘플 ')+'<b>'+fTS(nt)+'</b>');if(META.scan)ps.push(T('Quét lần cuối ','마지막 스캔 ')+fDT(META.scan));e.innerHTML=ps.join(' · ')}
 const idb=(m,k,v)=>new Promise((ok,no)=>{const q=indexedDB.open('v710r',1);q.onupgradeneeded=()=>q.result.createObjectStore('h');q.onerror=()=>no(q.error);q.onsuccess=()=>{try{const o=q.result.transaction('h',m=='get'?'readonly':'readwrite').objectStore('h'),x=m=='get'?o.get(k):m=='set'?o.put(v,k):o.delete(k);x.onsuccess=()=>ok(x.result);x.onerror=()=>no(x.error)}catch(e){no(e)}}});
 const loadX=()=>XL||(XL=new Promise((ok,no)=>{if(window.XLSX)return ok(XLSX);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>{XL=0;no(new Error(T('không tải được thư viện đọc Excel','엑셀 라이브러리를 불러올 수 없음')))};document.head.appendChild(s)}));
 /* File máy tự động: …Rear_MÁY_TỰ_ĐỘNG_Máy_39_30_09_.xlsx → số máy 39, ngày sản xuất 30/09; khuôn lấy từ tiêu đề sheet Auto Data (“Khuôn V11”) */
@@ -831,7 +834,7 @@ function tt(){const u=$('upb').style.display=='none',n=$('note').style.display==
 function noteC(c){$('note').style.display=c?'none':'';$('ncc').textContent=c?'▸':'▾';tt();try{localStorage.setItem('v710nc',c?'1':'0')}catch(e){}}
 {let c=1;try{const q=localStorage.getItem('v710nc');if(q!=null)c=+q}catch(e){}$('note').style.display=c?'none':'';$('ncc').textContent=c?'▸':'▾';$('ncc').onclick=()=>noteC($('note').style.display!='none')}
 /* ===== Đồng bộ cloud (GitHub): PC xưởng quét thư mục rồi đẩy theo từng ngày; máy khác chỉ xem ===== */
-const CLK={br:'main',st:'',busy:0,pbusy:0,dirty:0,tm:0,
+const CLK={br:'main',st:'',busy:0,pbusy:0,dirty:0,tm:0,at:+((()=>{try{return localStorage.getItem('v710a_cl_at')}catch(e){return 0}})()||0),
 tok:()=>{try{return localStorage.getItem('v710a_cl_tok')||''}catch(e){return''}},
 repo:()=>{try{const o=localStorage.getItem('v710a_cl_repo');if(o)return o}catch(e){}if(/\.github\.io$/.test(location.hostname)){const r=location.pathname.split('/')[1];return location.hostname.split('.')[0]+'/'+(r||location.hostname)}return''},
 win:()=>{let v=14;try{const q=localStorage.getItem('v710a_cl_win');if(q!=null&&!isNaN(+q))v=+q}catch(e){}return v},
@@ -859,7 +862,7 @@ if(typeof DecompressionStream=='undefined'){clSay(T('Trình duyệt không hỗ 
 if(CLK.pbusy)return;CLK.pbusy=1;
 try{const b='https://raw.githubusercontent.com/'+RP+'/'+CLK.br+'/',r=await fetch(b+'index.json?t='+Date.now(),{cache:'no-store'});
 if(r.status==404){clSay(T('Cloud: chưa có dữ liệu','Cloud: 데이터 없음'));CLK.pbusy=0;return}if(!r.ok)throw new Error('HTTP '+r.status);
-const J=await r.json();if(J.ver!==1){clSay(T('Cloud: sai phiên bản dữ liệu','Cloud: 데이터 버전 불일치'));CLK.pbusy=0;return}
+const J=await r.json();CLK.at=+J.at||CLK.at;try{localStorage.setItem('v710a_cl_at',CLK.at)}catch(e){}stampUi();if(J.ver!==1){clSay(T('Cloud: sai phiên bản dữ liệu','Cloud: 데이터 버전 불일치'));CLK.pbusy=0;return}
 const days=Object.keys(J.days||{}).sort().reverse(),w=CLK.win(),want=w>0?days.slice(0,w):days,LP=CLK.sig();let add=0,upd=0,got=0;const NEW=[];
 for(const d of want){const m=J.days[d];if(LP[d]===m.sig)continue;
 clSay(T('Cloud: đang tải ','Cloud: 불러오는 중 ')+d+' ('+(got+1)+')…');
@@ -882,7 +885,7 @@ try{const LP=CLK.sig(),by=clByDay(),todo=Object.keys(by).sort().filter(d=>clSigO
 if(!todo.length){clSay(T('Cloud đã mới nhất, không có dữ liệu mới để đẩy · ','Cloud 최신 — 보낼 새 데이터 없음 · ')+clTm());CLK.busy=0;return}
 const pend={};let n=0,tot=0,cnt=0;
 const flush=async()=>{if(!Object.keys(pend).length)return;for(let t=0;t<3;t++){const rem=await ghGet(RP,tk,'index.json');let J={ver:1,days:{}};if(rem.buf){try{J=JSON.parse(new TextDecoder().decode(rem.buf))}catch(e){}if(!J.days)J.days={};J.ver=1}
-Object.assign(J.days,pend);J.at=Date.now();const r=await ghPut(RP,tk,'index.json',clU8(JSON.stringify(J)),rem.sha,'index '+new Date().toISOString());
+Object.assign(J.days,pend);J.at=Date.now();CLK.at=J.at;try{localStorage.setItem('v710a_cl_at',J.at)}catch(e){}stampUi();const r=await ghPut(RP,tk,'index.json',clU8(JSON.stringify(J)),rem.sha,'index '+new Date().toISOString());
 if(r.status==409||r.status==422)continue;if(!r.ok)throw new Error('GitHub '+r.status);Object.keys(pend).forEach(k=>delete pend[k]);CLK.saveSig(LP);return}
 throw new Error(T('xung đột index, thử lại sau','index 충돌'))};
 for(const d of todo.slice().reverse()){n++;clSay(T('Đang đẩy cloud ','Cloud 전송 중 ')+d+' ('+n+'/'+todo.length+')…');let ok=0;

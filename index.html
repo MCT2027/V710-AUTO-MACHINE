@@ -617,12 +617,12 @@ const l=document.createElement('a');l.href=URL.createObjectURL(f);l.download=nm;
 const mb=(h.length/1048576).toFixed(1);setMsg(PF[0]+'✓ Đã tải xuống '+nm+' ('+mb+' MB, '+R.length+' mẫu) — gửi file này sang máy khác, mở bằng Chrome/Edge.',PF[1]+'✓ '+nm+' 저장됨('+mb+' MB, 샘플 '+R.length+'개) — 다른 PC로 보내 Chrome/Edge로 여세요.')}catch(x){setMsg('✗ Không lưu được: '+x.message,'✗ 저장 실패: '+x.message)}}
 
 
-async function ingest(items,mode){const RM=new Map(R.map(y=>[y.dk0,y])),UPM=new Map(UP.map(y=>[dk(y),y]));const lim=Date.now()-FS_DAYS*864e5;let add=0,upd=0,skip=0,err=0,ign=0,old=0,fl=0,bad=0,same=0,sinceP=0,NEW=[];
+async function ingest(items,mode,seen){const RM=new Map(R.map(y=>[y.dk0,y])),UPM=new Map(UP.map(y=>[dk(y),y]));const lim=Date.now()-FS_DAYS*864e5;let add=0,upd=0,skip=0,err=0,ign=0,old=0,fl=0,bad=0,same=0,sinceP=0,NEW=[];
 for(let i=0;i<items.length;i++){const it=items[i];try{const f=await it.get();sbProg(i+1,items.length,f.name);if(mode<1&&f.lastModified<lim){old++;continue}
 const key=it.path+'|'+f.size+'|'+f.lastModified;if(mode<1&&DONE[key]){same++;continue}
 setMsg('Đang đọc '+(i+1)+'/'+items.length+': '+f.name,(i+1)+'/'+items.length+' 읽는 중: '+f.name);
 const r=await parseFile(f,it.path);DONE[key]=1;if(!r||r.skip){ign++;logA('– '+f.name+': '+(r&&r.skip||''),'– '+f.name+': '+(r&&r.skip||''));continue}fl++;bad+=r.bad||0;let a=0;
-r.rows.forEach(x=>{const q=dk(x);if(DEDUP.has(q)){skip++;const e=RM.get(q);if(e&&(e.pd!==x[1]||e.ca!==(x[2]?'Đêm':'Ngày')||(e.ck||'')!==(x[12]||''))){if(!x[9]&&e.pt)x[9]=e.pt;const nr=mkR(x),i=R.indexOf(e);if(i>=0)R[i]=nr;RM.set(q,nr);const u=UPM.get(q),j=u?UP.indexOf(u):-1;if(j>=0)UP[j]=x;else UP.push(x);UPM.set(q,x);upd++;return}if(e){let c=0;if(x[9]&&!e.pt){e.pt=x[9];c=1}if(x[10]&&e.md!==x[10]){e.md=x[10];c=1}if(c){const u=UPM.get(q);if(u){if(x[9])u[9]=e.pt;u[10]=e.md}upd++}}return}DEDUP.add(q);UP.push(x);NEW.push(x);const nr=mkR(x);R.push(nr);RM.set(q,nr);UPM.set(q,x);a++});add+=a;
+r.rows.forEach(x=>{const q=dk(x);if(seen)seen.add(q);if(DEDUP.has(q)){skip++;const e=RM.get(q);if(e&&(e.pd!==x[1]||e.ca!==(x[2]?'Đêm':'Ngày')||(e.ck||'')!==(x[12]||''))){if(!x[9]&&e.pt)x[9]=e.pt;const nr=mkR(x),i=R.indexOf(e);if(i>=0)R[i]=nr;RM.set(q,nr);const u=UPM.get(q),j=u?UP.indexOf(u):-1;if(j>=0)UP[j]=x;else UP.push(x);UPM.set(q,x);upd++;return}if(e){let c=0;if(x[9]&&!e.pt){e.pt=x[9];c=1}if(x[10]&&e.md!==x[10]){e.md=x[10];c=1}if(c){const u=UPM.get(q);if(u){if(x[9])u[9]=e.pt;u[10]=e.md}upd++}}return}DEDUP.add(q);UP.push(x);NEW.push(x);const nr=mkR(x);R.push(nr);RM.set(q,nr);UPM.set(q,x);a++});add+=a;
 if(r.jig&&!(CFG[r.k]&&CFG[r.k].nt)){CFG[r.k]=CFG[r.k]||{};CFG[r.k].nt='JIG';saveCfg()}
 logA('✓ '+f.name+': +'+a+' mẫu · máy '+r.k.slice(2)+(r.fi.mold?' · '+r.fi.mold:'')+(r.fi.date?' · SX '+dm(r.fi.date):'')+(r.fi.mdate?' · đo '+dm(r.fi.mdate):'')+(r.fi.ca!=null?' · '+(r.fi.ca?'Đêm':'Ngày'):''),'✓ '+f.name+': +'+a+'건 · 설비 '+r.k.slice(2));if(++sinceP>=10){sinceP=0;await persist()}}
 catch(e){err++;logA('✗ '+it.path+': '+e.message,'✗ '+it.path+': '+e.message)}}
@@ -630,11 +630,19 @@ if(add||upd)afterData(NEW);const sv=await persist();
 const hm=new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
 setMsg(`${hm} · Đã đọc ${fl} file: thêm ${add} mẫu mới`+(skip?`, ${skip} mẫu trùng bỏ qua`:'')+(err?`, ${err} file lỗi`:'')+(ign?`, ${ign} file bị bỏ qua (thiếu khuôn/máy, có “test” hoặc không có sheet)`:'')+(old?`, ${old} file cũ hơn ${FS_DAYS} ngày`:'')+(bad?`, ${bad} mẫu thiếu ngày giờ`:''),
 `${hm} · 파일 ${fl}개 읽음: 신규 ${add}건`+(skip?`, 중복 ${skip}건 제외`:'')+(err?`, 오류 파일 ${err}개`:'')+(ign?`, 제외된 파일 ${ign}개(금형/설비 번호 없음, “test” 포함, 시트 없음)`:'')+(old?`, ${FS_DAYS}일 이전 파일 ${old}개`:''));const res={fl,add,upd,skip,err,ign,old,same,bad,sv};LS=Date.now();META.scan=LS;META.latest=newestT();if(add){META.add=LS;META.added=add}saveMeta();sbDone(res);updUi();if(add||upd)clDirty();return res}
+function rmRows(qs){if(!qs.size)return 0;let n=0;for(let i=UP.length-1;i>=0;i--)if(qs.has(dk(UP[i]))){UP.splice(i,1);n++}for(let i=R.length-1;i>=0;i--)if(qs.has(R[i].dk0))R.splice(i,1);qs.forEach(q=>DEDUP.delete(q));return n}
+async function prune(seen,res){if(!seen||!seen.size||!res)return;const lo=UP.filter(x=>seen.has(dk(x))).map(clDay).sort()[0];if(!lo)return;
+const gone=UP.filter(x=>!seen.has(dk(x))&&clDay(x)>=lo);if(!gone.length)return;
+const by={};gone.forEach(x=>{const d=clDay(x);by[d]=(by[d]||0)+1});const ds=Object.keys(by).sort(),lst=ds.slice(-12).map(d=>dm(d)+': '+by[d]).join(', ')+(ds.length>12?' …':'');
+const msg=T('Có ','Folder에 없는 ')+gone.length+T(' mẫu đang lưu nhưng KHÔNG còn trong file nào của thư mục (đã bị xóa/đổi tên/sửa). Theo ngày: ',' 건이 저장되어 있습니다. 날짜별: ')+lst+'.\n\n'+T('Xóa các mẫu này khỏi dữ liệu và cloud?','이 데이터를 삭제할까요?')+(res.err?'\n\n'+T('Lưu ý: có '+res.err+' file đọc lỗi; mẫu của file lỗi (nếu từng nạp được) cũng sẽ bị xóa.','주의: 읽기 오류 파일 '+res.err+'개'):'');
+if(!confirm(msg)){logA('– Giữ nguyên '+gone.length+' mẫu không còn file nguồn','– '+gone.length+'건 유지');return}
+const n=rmRows(new Set(gone.map(dk)));const FZ=clForce();ds.forEach(d=>FZ.add(d));clForceSet(FZ);
+logA('🗑 Đã xóa '+n+' mẫu không còn file nguồn ('+ds.map(dm).join(', ')+')','🗑 '+n+'건 삭제');await persist();afterData(null);render();clDirty()}
 async function fsList(h,path,dep,out){for await(const[nm,e]of h.entries()){if(e.kind=='file'){if(/\.(xlsx|xlsm|xls|csv)$/i.test(nm)&&!/^~\$/.test(nm))out.push({e,path:path+nm})}else if(dep<FS_DEP)await fsList(e,path+nm+'/',dep+1,out)}return out}
 async function scan(manual,full){if(!FSH||FSB)return;FSB=1;
 try{if(FSH.queryPermission&&await FSH.queryPermission({mode:'read'})!=='granted'&&!(manual&&await FSH.requestPermission({mode:'read'})==='granted')){setMsg('Cần cấp quyền đọc lại thư mục “'+FSH.name+'” — bấm “Quét lại / Kết nối lại”.','폴더 “'+FSH.name+'” 읽기 권한이 필요합니다 — “다시 스캔 / 다시 연결”을 누르세요.');sbShow('wn','<span>⚠ '+T('Cần cấp quyền đọc lại thư mục','폴더 읽기 권한이 필요합니다')+' “'+FSH.name+'” — '+T('dữ liệu đã lưu vẫn hiển thị bình thường, chỉ file mới chưa được quét','저장된 데이터는 정상 표시되며 새 파일만 아직 스캔되지 않았습니다')+'</span><button data-sbgo="1">'+T('Cấp quyền & quét file mới','권한 허용 및 새 파일 스캔')+'</button>');FSB=0;return}
 setMsg('Đang quét thư mục “'+FSH.name+'” (tối đa '+FS_DEP+' cấp)…','폴더 “'+FSH.name+'” 스캔 중(최대 '+FS_DEP+'단계)…');
-sbShow('','<span>⟳ '+T('Đang liệt kê file trong thư mục…','폴더 파일 목록 읽는 중…')+'</span>');const fl=await fsList(FSH,'',0,[]);await ingest(fl.map(x=>({get:()=>x.e.getFile(),path:FSH.name+'/'+x.path})),full?1:0);updUi()}
+sbShow('','<span>⟳ '+T('Đang liệt kê file trong thư mục…','폴더 파일 목록 읽는 중…')+'</span>');const fl=await fsList(FSH,'',0,[]),seen=full?new Set():null,res=await ingest(fl.map(x=>({get:()=>x.e.getFile(),path:FSH.name+'/'+x.path})),full?1:0,seen);if(full&&manual)await prune(seen,res);updUi()}
 catch(e){setMsg('✗ '+e.message,'✗ '+e.message)}FSB=0}
 $('fpick').onclick=async()=>{if(!FSA){$('fd').click();return}try{const h=await showDirectoryPicker({id:'v710',mode:'read'});FSH=h;try{await idb('set','dir',h)}catch(e){}updUi();sched();scan(1,true)}catch(e){if(e.name=='AbortError')return;if(e.name=='SecurityError'||e.name=='TypeError')$('fd').click();else setMsg('✗ '+e.message,'✗ '+e.message)}};
 $('fd').onchange=e=>{const fs=[...e.target.files].filter(f=>/\.(xlsx|xlsm|xls|csv)$/i.test(f.name)&&!/^~\$/.test(f.name)&&(f.webkitRelativePath||f.name).split('/').length-2<=FS_DEP);e.target.value='';ingest(fs.map(f=>({get:()=>Promise.resolve(f),path:f.webkitRelativePath||f.name})),1)};
@@ -881,6 +889,7 @@ const clF=(u,o={},ms=60000)=>{const c=new AbortController(),t=setTimeout(()=>c.a
 const clSay=m=>{CLK.st=m;const e=$('cls');if(e)e.textContent=m};
 const clPSay=m=>{CLK.ps=m;const e=$('clsp');if(e)e.textContent=m};
 const clTm=()=>new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+const clForce=()=>{try{return new Set(JSON.parse(localStorage.getItem('v710a_cl_force')||'[]'))}catch(e){return new Set()}},clForceSet=s=>{try{localStorage.setItem('v710a_cl_force',JSON.stringify([...s]))}catch(e){}};
 const clDay=x=>(x[7]||'').slice(0,10)||x[1];
 const clH=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
 const clSigOf=X=>{const a=X.map(x=>dk(x)+'|'+x[1]+'|'+x[2]+'|'+(x[10]||'')+'|'+(x[12]||'')+'|'+x[4]).sort();return a.length+'-'+clH(a.join('\n'))};
@@ -902,15 +911,15 @@ if(CLK.pbusy)return;CLK.pbusy=1;
 try{const b='https://raw.githubusercontent.com/'+RP+'/'+CLK.br+'/',r=await clF(b+'index.json?t='+Date.now(),{cache:'no-store'});
 if(r.status==404){clSay(T('Cloud: chưa có dữ liệu','Cloud: 데이터 없음'));CLK.pbusy=0;return}if(!r.ok)throw new Error('HTTP '+r.status);
 const J=await r.json();CLK.at=+J.at||CLK.at;try{localStorage.setItem('v710a_cl_at',CLK.at)}catch(e){}stampUi();if(J.ver!==1){clSay(T('Cloud: sai phiên bản dữ liệu','Cloud: 데이터 버전 불일치'));CLK.pbusy=0;return}
-const days=Object.keys(J.days||{}).sort().reverse();CLK.max=days[0]||'';const w=CLK.win(),want=w>0?days.slice(0,w):days,LP=CLK.sig();let add=0,upd=0,got=0;const NEW=[];
-for(const d of want){const m=J.days[d];if(LP[d]===m.sig)continue;
+const days=Object.keys(J.days||{}).sort().reverse();CLK.max=days[0]||'';const w=CLK.win(),want=w>0?days.slice(0,w):days,LP=CLK.sig();let add=0,upd=0,got=0,del=0;const NEW=[],FZ=clForce();
+for(const d of want){const m=J.days[d];if(LP[d]===m.sig)continue;if(CLK.tok()&&FZ.has(d))continue;
 clSay(T('Cloud: đang tải ','Cloud: 불러오는 중 ')+d+' ('+(got+1)+')…');
 const rr=await clF(b+'data/'+d+'.json.gz?t='+m.sig,{cache:'no-store'});if(!rr.ok)continue;
-const X=clDecode(await clUnz(new Uint8Array(await rr.arrayBuffer()))),o=clMergeRows(X,!CLK.tok());add+=o.add;upd+=o.upd;NEW.push(...o.NEW);got++;
+const X=clDecode(await clUnz(new Uint8Array(await rr.arrayBuffer())));if(!CLK.tok()){const kp=new Set(X.map(dk)),rm=new Set();UP.forEach(x=>{if(clDay(x)===d&&!kp.has(dk(x)))rm.add(dk(x))});del+=rmRows(rm)}const o=clMergeRows(X,!CLK.tok());add+=o.add;upd+=o.upd;NEW.push(...o.NEW);got++;
 if(clSigOf(clByDay()[d]||[])===m.sig)LP[d]=m.sig}
 CLK.saveSig(LP);
-if(add||upd){await persist();afterData(first?NEW:null)}else if(manual)render();
-clSay(T('Cloud: đã đồng bộ ','Cloud: 동기화 완료 ')+clTm()+(got?' · '+got+T(' ngày',' 일'):'')+(add?' · +'+add+T(' mẫu',' 건'):'')+(upd?' · '+upd+T(' mẫu sửa',' 건 수정'):'')+' · '+T('cloud có dữ liệu đến ','cloud 데이터 기준 ')+(CLK.max?dm(CLK.max):'–')+' · '+T('hiển thị ','표시 ')+(w>0?w+T(' ngày gần nhất',' 일'):T('tất cả','전체')))}
+if(add||upd||del){await persist();afterData(first?NEW:null)}else if(manual)render();
+clSay(T('Cloud: đã đồng bộ ','Cloud: 동기화 완료 ')+clTm()+(got?' · '+got+T(' ngày',' 일'):'')+(add?' · +'+add+T(' mẫu',' 건'):'')+(upd?' · '+upd+T(' mẫu sửa',' 건 수정'):'')+(del?' · −'+del+T(' mẫu đã xóa',' 건 삭제'):'')+' · '+T('cloud có dữ liệu đến ','cloud 데이터 기준 ')+(CLK.max?dm(CLK.max):'–')+' · '+T('hiển thị ','표시 ')+(w>0?w+T(' ngày gần nhất',' 일'):T('tất cả','전체')))}
 catch(e){clSay(T('Cloud: không tải được (','Cloud: 불러오기 실패 (')+e.message+')')}CLK.pbusy=0}
 async function ghGet(RP,tk,path){const h={Authorization:'Bearer '+tk,Accept:'application/vnd.github+json'},u='https://api.github.com/repos/'+RP+'/contents/'+path+'?ref='+CLK.br,r=await clF(u,{headers:h,cache:'no-store'});
 if(r.status==404)return{sha:null,buf:null};if(!r.ok)throw new Error('GitHub '+r.status+(r.status==401||r.status==403?' (token sai/thiếu quyền)':''));
@@ -920,7 +929,7 @@ const ghPut=(RP,tk,path,b64,sha,msg)=>{const body={message:msg,content:b64,branc
 async function clPush(manual){const RP=CLK.repo(),tk=CLK.tok();if(!RP||!tk){clPSay(T('Chưa nhập kho/token','저장소/토큰 미입력'));return}
 if(typeof CompressionStream=='undefined'){clPSay(T('Trình duyệt không hỗ trợ nén','압축 미지원'));return}
 if(CLK.busy&&Date.now()-CLK.bt<300000){CLK.dirty=1;return}CLK.busy=1;CLK.bt=Date.now();
-try{const LP=CLK.sig(),by=clByDay(),todo=Object.keys(by).sort().filter(d=>clSigOf(by[d])!==LP[d]);
+try{const LP=CLK.sig(),by=clByDay(),FZ=clForce(),todo=[...new Set([...Object.keys(by),...FZ])].sort().filter(d=>FZ.has(d)||clSigOf(by[d]||[])!==LP[d]);
 if(!todo.length){clPSay(T('Cloud đã mới nhất, không có dữ liệu mới để đẩy · ','Cloud 최신 — 보낼 새 데이터 없음 · ')+clTm());CLK.busy=0;return}
 const pend={};let n=0,tot=0,cnt=0;
 const flush=async()=>{if(!Object.keys(pend).length)return;for(let t=0;t<3;t++){const rem=await ghGet(RP,tk,'index.json');let J={ver:1,days:{}};if(rem.buf){try{J=JSON.parse(new TextDecoder().decode(rem.buf))}catch(e){}if(!J.days)J.days={};J.ver=1}
@@ -928,11 +937,11 @@ Object.assign(J.days,pend);J.at=Date.now();CLK.at=J.at;try{localStorage.setItem(
 if(r.status==409||r.status==422)continue;if(!r.ok)throw new Error('GitHub '+r.status);Object.keys(pend).forEach(k=>delete pend[k]);CLK.saveSig(LP);return}
 throw new Error(T('xung đột index, thử lại sau','index 충돌'))};
 for(const d of todo.slice().reverse()){n++;CLK.bt=Date.now();clPSay(T('Đang đẩy cloud ','Cloud 전송 중 ')+d+' ('+n+'/'+todo.length+')…');let ok=0;
-for(let t=0;t<3&&!ok;t++){const rem=await ghGet(RP,tk,'data/'+d+'.json.gz');let X=by[d];const mine=clSigOf(X);let same=false;
-if(rem.buf){const rx=clDecode(await clUnz(rem.buf)),seen=new Map(X.map(x=>[dk(x),x]));rx.forEach(x=>{const q=dk(x);if(!seen.has(q))seen.set(q,x)});X=[...seen.values()];same=clSigOf(rx)===clSigOf(X)}
+for(let t=0;t<3&&!ok;t++){const rem=await ghGet(RP,tk,'data/'+d+'.json.gz');let X=by[d]||[];const mine=clSigOf(X);let same=false;
+if(rem.buf&&!FZ.has(d)){const rx=clDecode(await clUnz(rem.buf)),seen=new Map(X.map(x=>[dk(x),x]));rx.forEach(x=>{const q=dk(x);if(!seen.has(q))seen.set(q,x)});X=[...seen.values()];same=clSigOf(rx)===clSigOf(X)}
 const sig=clSigOf(X);
 if(!same){const r=await ghPut(RP,tk,'data/'+d+'.json.gz',await clPack(X),rem.sha,'sync '+d+' '+new Date().toISOString());if(r.status==409||r.status==422)continue;if(!r.ok)throw new Error('GitHub '+r.status+(r.status==401||r.status==403?' (token sai/thiếu quyền)':''))}
-pend[d]={n:X.length,sig};tot+=X.length;cnt++;if(sig===mine)LP[d]=sig;ok=1}
+pend[d]={n:X.length,sig};tot+=X.length;cnt++;if(sig===mine)LP[d]=sig;if(FZ.has(d)){FZ.delete(d);clForceSet(FZ)}ok=1}
 if(!ok)throw new Error(T('xung đột, thử lại sau','충돌, 나중에 재시도'));
 if(Object.keys(pend).length>=3)await flush()}
 await flush();clPSay(T('Đã đẩy lên cloud ','Cloud 전송 완료 ')+clTm()+' · '+cnt+T(' ngày',' 일')+' · '+tot+T(' mẫu',' 건'));CLK.busy=0;return}

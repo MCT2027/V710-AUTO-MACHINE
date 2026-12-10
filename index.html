@@ -233,6 +233,26 @@ h1{font-size:16px;line-height:1.25}.top{gap:6px;margin-bottom:6px}.top .sub{font
 .ur input[type=text]{min-width:0;flex:1 1 100%}
 .pp{width:min(320px,86vw)}
 }
+@media(max-width:700px){
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 6px;align-items:center;margin-bottom:4px}
+.top>div:first-child{display:contents}
+h1{grid-column:1;grid-row:1;font-size:14px;line-height:1.2;margin:0}
+.tb{grid-column:2;grid-row:1;width:auto;gap:4px;flex-wrap:nowrap}
+.top .sub{grid-column:1/-1;font-size:10.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#lsu:empty{display:none}
+.tb .ibn{min-width:30px;height:30px;padding:0 6px;font-size:14px}
+#gup{width:30px;height:30px;padding:0;font-size:0}#gup::before{content:'⚙';font-size:15px}
+#lg button{font-size:0;padding:0 7px;min-height:30px}#lg button::after{font-size:12px}
+#lg button[data-l=vi]::after{content:'VI'}#lg button[data-l=ko]::after{content:'KO'}
+.kp{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:5px}
+.kp>.k,.kp>.k:nth-child(n+4){grid-column:auto;padding:4px 5px;border-radius:8px}
+.k b{font-size:17px;margin:0;line-height:1.15}.k b small{font-size:10px}
+.k .l{font-size:9.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.k .s{display:none}
+.kp2{gap:4px;margin-bottom:5px}
+#fb{padding:4px;gap:4px;margin-bottom:6px}
+#fb button,#fb .seg select{min-height:30px;font-size:12px;padding:2px 8px}#fb .seg select{padding:0 4px}
+#lupd select{font-size:10.5px;padding:0 2px;border:1px solid var(--bd);border-radius:4px;background:var(--card);color:inherit;margin-left:2px}
+}
 </style></head><body>
 <main>
 <div class="top"><div><h1 data-t="AUTO MACHINE · Báo cáo chất lượng V710|AUTO MACHINE · V710 품질 리포트"></h1><div class="sub" id="rng"></div><div class="sub" id="lupd"></div><div class="sub" id="lsu"></div></div><div class="tb"><button id="bscan" class="ibn" title="Quét dữ liệu / 데이터 스캔" aria-label="Quét dữ liệu" data-t="⟳|⟳"></button><button id="bup" class="ibn" title="Lưu: tải xuống bản dữ liệu hiện tại để gửi máy khác / 현재 데이터 저장(다운로드)" aria-label="Lưu dữ liệu" data-t="💾|💾"></button><button id="gup" data-t="⚙ Cập nhật|⚙ 업데이트"></button><div class="lg" id="lg"><button data-l="vi">Tiếng Việt</button><button data-l="ko">한국어</button></div></div></div>
@@ -480,8 +500,9 @@ function updUi(){const e=$('fst');if(!e)return;e.textContent=T(MSG[0],MSG[1]);$(
 $('fdt').textContent=T('Dữ liệu hiện có đến ','현재 데이터 기준일: ')+(R.length&&DL[0]?dm(DL[0]):'–')+' · '+R.length.toLocaleString('vi-VN')+T(' mẫu',' 샘플')+(UP.length?' · '+T('đã nạp thêm '+UP.length+' mẫu','추가 업로드 '+UP.length+'건'):'')+((LS||META.scan)?' · '+T('Quét lần cuối ','마지막 스캔 ')+fDT(LS||META.scan):'');$('fnote').textContent=FSA?'':T('Trình duyệt này không hỗ trợ tự quét thư mục — dùng nút “Tải dữ liệu lên”.','이 브라우저는 폴더 자동 스캔을 지원하지 않습니다 — “데이터 업로드”를 사용하세요.');
 $('fscan').style.display=$('fall').style.display=$('fdrop').style.display=FSH?'':'none';lsuUi();stampUi()}
 let _nm=[-1,''];const newestM=()=>{if(_nm[0]!==R.length){_nm=[R.length,newestT()]}return _nm[1]};
+document.addEventListener('change',e=>{if(e.target&&e.target.id=='qwin'){try{localStorage.setItem('v710a_cl_win',e.target.value)}catch(x){}clPull(true)}});
 function stampUi(){const e=$('lupd');if(!e)return;let a=0;try{a=Math.max(META.add||0,CLK.at||0)}catch(x){a=META.add||0}const nt=newestM(),ps=[];
-if(a)ps.push(T('Cập nhật gần nhất: ','최근 업데이트: ')+'<b>'+fDT(a)+'</b>');if(nt)ps.push(T('Mẫu mới nhất ','최신 샘플 ')+'<b>'+fTS(nt)+'</b>');if(META.scan)ps.push('<span class="hm">'+T('Quét lần cuối ','마지막 스캔 ')+fDT(META.scan)+'</span>');e.innerHTML=ps.join(' · ')}
+if(a)ps.push(T('Cập nhật gần nhất: ','최근 업데이트: ')+'<b>'+fDT(a)+'</b>');if(nt)ps.push(T('Mẫu mới nhất ','최신 샘플 ')+'<b>'+fTS(nt)+'</b>');if(META.scan)ps.push('<span class="hm">'+T('Quét lần cuối ','마지막 스캔 ')+fDT(META.scan)+'</span>');let q='';try{if(!CLK.tok()&&CLK.repo()){const w=CLK.win();q=' · '+T('Dữ liệu: ','데이터: ')+'<select id="qwin" aria-label="window">'+[[7,T('7 ngày','7일')],[14,T('14 ngày','14일')],[30,T('30 ngày','30일')],[60,T('60 ngày','60일')],[90,T('90 ngày','90일')],[0,T('Tất cả','전체')]].map(([v,t])=>'<option value="'+v+'"'+(w==v?' selected':'')+'>'+t+'</option>').join('')+'</select>'}}catch(x){}e.innerHTML=ps.join(' · ')+q}
 const idb=(m,k,v)=>new Promise((ok,no)=>{const q=indexedDB.open('v710r',1);q.onupgradeneeded=()=>q.result.createObjectStore('h');q.onerror=()=>no(q.error);q.onsuccess=()=>{try{const o=q.result.transaction('h',m=='get'?'readonly':'readwrite').objectStore('h'),x=m=='get'?o.get(k):m=='set'?o.put(v,k):o.delete(k);x.onsuccess=()=>ok(x.result);x.onerror=()=>no(x.error)}catch(e){no(e)}}});
 const loadX=()=>XL||(XL=new Promise((ok,no)=>{if(window.XLSX)return ok(XLSX);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=()=>ok(window.XLSX);s.onerror=()=>{XL=0;no(new Error(T('không tải được thư viện đọc Excel','엑셀 라이브러리를 불러올 수 없음')))};document.head.appendChild(s)}));
 /* File máy tự động: …Rear_MÁY_TỰ_ĐỘNG_Máy_39_30_09_.xlsx → số máy 39, ngày sản xuất 30/09; khuôn lấy từ tiêu đề sheet Auto Data (“Khuôn V11”) */
@@ -882,7 +903,7 @@ function noteC(c){$('note').style.display=c?'none':'';$('ncc').textContent=c?'�
 const CLK={br:'main',st:'',ps:'',bt:0,max:'',busy:0,pbusy:0,dirty:0,tm:0,at:+((()=>{try{return localStorage.getItem('v710a_cl_at')}catch(e){return 0}})()||0),
 tok:()=>{try{return localStorage.getItem('v710a_cl_tok')||''}catch(e){return''}},
 repo:()=>{try{const o=localStorage.getItem('v710a_cl_repo');if(o)return o}catch(e){}if(/\.github\.io$/.test(location.hostname)){const r=location.pathname.split('/')[1];return location.hostname.split('.')[0]+'/'+(r||location.hostname)}return''},
-win:()=>{let v=14;try{const q=localStorage.getItem('v710a_cl_win');if(q!=null&&!isNaN(+q))v=+q}catch(e){}return v},
+win:()=>{let v=30;try{const q=localStorage.getItem('v710a_cl_win');if(q!=null&&!isNaN(+q))v=+q}catch(e){}return v},
 sig:()=>{try{return JSON.parse(localStorage.getItem('v710a_cl_sig')||'{}')}catch(e){return{}}},
 saveSig:o=>{try{localStorage.setItem('v710a_cl_sig',JSON.stringify(o))}catch(e){}}};
 const clF=(u,o={},ms=60000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(t))};

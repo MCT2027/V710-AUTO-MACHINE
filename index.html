@@ -260,7 +260,7 @@ h1{grid-column:1;grid-row:1;font-size:14px;line-height:1.2;margin:0}
 }
 #bov.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .ovc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 2px;align-items:center}.ovc>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-#fb.ovm>.fg:first-child{display:none}
+#fb.ovm>.fg:first-child{display:none}#fb .ovc{flex:0 0 100%;width:100%;margin:2px 0 0;padding-top:6px;border-top:1px solid var(--bd)}
 .ovd{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 #ovw .card table td.dn{color:var(--ok)}#ovw .card table td.up{color:var(--ng)}
 @media(max-width:700px){.ovc{gap:2px 8px}.ovc .sub{font-size:11px;flex:none}.ovc>div{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:4px}.ovc .bt{flex-wrap:nowrap}.ovc .bt button{padding:2px 9px;min-height:28px;font-size:12px;white-space:nowrap}}
@@ -270,12 +270,12 @@ h1{grid-column:1;grid-row:1;font-size:14px;line-height:1.2;margin:0}
 </style></head><body>
 <main>
 <div class="top"><div><h1 data-t="AUTO MACHINE · Báo cáo chất lượng V710|AUTO MACHINE · V710 품질 리포트"></h1><div class="sub" id="rng"></div><div class="sub" id="lupd"></div><div class="sub" id="lsu"></div></div><div class="tb"><button id="bscan" class="ibn" title="Quét dữ liệu / 데이터 스캔" aria-label="Quét dữ liệu" data-t="⟳|⟳"></button><button id="bup" class="ibn" title="Lưu: tải xuống bản dữ liệu hiện tại để gửi máy khác / 현재 데이터 저장(다운로드)" aria-label="Lưu dữ liệu" data-t="💾|💾"></button><button id="bov" class="ibn" data-t="📈|📈" title="Tổng quan: biểu đồ theo mốc thời gian / 개요: 기간별 추이" aria-label="Tổng quan"></button><button id="gup" data-t="⚙ Cập nhật|⚙ 업데이트"></button><button id="thm" class="ibn" type="button"></button><div class="lg" id="lg"><button data-l="vi">Tiếng Việt</button><button data-l="ko">한국어</button></div></div></div>
+<div class="kp" id="ovk" style="display:none"></div>
 <div class="kp" id="kp"></div>
 <div class="kp2" id="kp2"></div>
 <div class="fb" id="fb"></div>
 <div id="ovw" style="display:none">
-<div class="kp" id="ovk"></div>
-<div class="card"><div class="ch"><h2 id="ovh"></h2></div><div class="ovc" id="ovctl"></div><div class="cv t"><canvas id="ovc"></canvas><button class="cdb" data-cd="ovc" type="button" data-t="📊 Dữ liệu|📊 데이터" title="Xem dữ liệu tạo nên biểu đồ"></button></div></div>
+<div class="card"><div class="ch"><h2 id="ovh"></h2></div><div class="cv t"><canvas id="ovc"></canvas><button class="cdb" data-cd="ovc" type="button" data-t="📊 Dữ liệu|📊 데이터" title="Xem dữ liệu tạo nên biểu đồ"></button></div></div>
 <div class="card" id="ovg" style="margin-top:12px"><div class="ch"><h2 id="ovgh"></h2></div><div class="sc" id="ovgt"></div></div>
 <div class="card" style="margin-top:12px"><div class="ch"><h2 id="ovth"></h2></div><div class="sc" id="ovt"></div></div>
 <div class="card" style="margin-top:12px"><div class="ch"><h2 id="ovmh"></h2></div><div class="ovc" id="ovmc"></div><div class="sc" id="ovmt"></div></div>
@@ -344,6 +344,10 @@ const num2=(a,b)=>num(a.slice(2),b.slice(2));
 function mrow(){if(!st.p&&!st.mc.length&&!st.ck)return'';const mm=R.filter(r=>inP(r)&&(!st.p||r.p===st.p)&&(!st.ck||!!r.ck)),bd={},ct={};mm.forEach(r=>{if(r.ck)(ct[r.k]=ct[r.k]||new Set()).add(r.ck)});mm.forEach(r=>{if(!r.ok)bd[r.k]=1});
 const gp=pt=>{if(st.p&&st.p!=pt)return'';const ks=uniq(mm.filter(r=>r.p==pt).map(r=>r.k)).sort(num2);return ks.length?`<div class="mg"><span>${pt}</span>${ks.map(k=>`<button data-mk="${k}"${ct[k]?` title="${[...ct[k]].join(', ')}"`:''} class="${st.mc.length==1&&st.mc[0]==k?'on':''}">${k.slice(2)}${bd[k]?'<i class="nd"></i>':''}</button>`).join('')}</div>`:''};
 return `<div class="mr"><span class="sub">${T('Máy','설비')}</span><button data-mk="" class="${st.mc.length?'':'on'}">${T('Tất cả máy','전체 설비')}</button>${gp('Front')}${gp('Rear')}<button data-det="1" class="ib${st.det?' on':''}" title="${T('Xem chi tiết máy đang chọn','선택한 설비 상세 보기')}"${st.mc.length==1?'':' disabled'}>→</button></div>`}
+let OVV=false;
+function ovCtl(){const bt=(k,L)=>`<div class="bt">${L.map(([v,t])=>`<button data-ov="${k}" data-v="${v}" class="${OVS[k]==v?'on':''}">${t}</button>`).join('')}</div>`;
+const lb=t=>`<span class="sub">${t}</span>`;
+return `<div class="ovc" id="ovctl"><div>${lb(T('Chỉ số','지표'))}${bt('m',[['e',T('Tỷ lệ lỗi','불량률')],['y',T('Hiệu suất','효율')],['n',T('Số mẫu','샘플')],['g','NG']])}</div><div>${lb(T('Mốc','기간'))}${bt('g',[['d',T('Ngày','일')],['w',T('Tuần','주')],['m',T('Tháng','월')]])}</div><div>${lb(T('Chia theo','구분'))}${bt('by',[['',T('Tổng','전체')],['p',T('Loại hàng','제품')],['kh',T('Khuôn','금형')],['jg','JIG'],['ca',T('Ca','교대')]])}</div><div>${lb(T('Khoảng','범위'))}${bt('r',[['1',T('Gần đây','최근')],['2',T('Dài','장기')],['3',T('Tất cả','전체')]])}</div></div>`}
 function bar(){
 const seg=(k,lab,L)=>`<div class="seg ${st.pm==k?'on':''}"><button data-pm="${k}">${lab}</button><select data-pv="${k}">${L.map(v=>`<option value="${v}"${st.pv[k]==v?' selected':''}>${optL[k](v)}${v==LAT[k]?' ★':''}</option>`).join('')}</select></div>`;
 const tg=(k,o)=>`<div class="bt">${[['',T('Tất cả','전체')]].concat(o).map(([v,t])=>`<button data-k="${k}" data-v="${v}" class="${st[k]==v?'on':''}">${t}</button>`).join('')}</div>`;
@@ -351,7 +355,7 @@ const dtb=`<div class="lg">${[['m',T('Ngày đo','측정일')],['p',T('Ngày SX'
 const NCK=R.filter(r=>r.ck&&inP(r)).length,tgp=()=>`<div class="bt">${[['',T('Tất cả','전체')],['Front','Front'],['Rear','Rear']].map(([v,t])=>`<button data-k="p" data-v="${v}" class="${st.p==v?'on':''}">${t}</button>`).join('')}<button data-ck="1" class="ck${st.ck?' on':''}"${NCK||st.ck?'':' disabled'} title="${T('Xem dữ liệu kiểm tra (file có M7C, M5C… trong tên)','검사 데이터 보기(파일명에 M7C 등 포함)')}">Check${NCK?` <span class="sub">${NCK}</span>`:''}</button></div>`;
 $('fb').innerHTML='<div class="fg">'+dtb+seg('d',T('Ngày','일'),DL)+seg('w',T('Tuần','주'),WL)+seg('m',T('Tháng','월'),ML)+seg('y',T('Năm','년'),YL)+'<i class="vs"></i></div><div class="fg">'+
 tgp()+tg('ca',[['Ngày',T('☀ Ngày','☀ 주간')],['Đêm',T('☾ Đêm','☾ 야간')]])+tg('jg',[['NEW','NEW'],['OLD','OLD']]).replace('class="bt"','class="bt" title="JIG"')+
-dd('kh',T('Khuôn','금형'),T(' khuôn',' 금형'),khl)+'</div>'+mrow()}
+dd('kh',T('Khuôn','금형'),T(' khuôn',' 금형'),khl)+'</div>'+mrow()+(OVV?ovCtl():'')}
 $('fb').onclick=e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.ck){st.ck=st.ck?0:1;CKM=st.ck;st.mc=[];st.det=0;render();return}
 if(b.dataset.dt){if(DT!=b.dataset.dt){DT=b.dataset.dt;try{localStorage.setItem('v710dt',DT)}catch(x){}srt();idx();st.pv={...LAT};render()}return}
@@ -376,7 +380,7 @@ let RQ=0,RT=0;const later=f=>{const t=RT;setTimeout(()=>{if(t===RT)try{f()}catch
 function render(){if(RQ)return;RQ=1;const q=()=>{if(RQ){RQ=0;doRender()}};requestAnimationFrame(q);setTimeout(q,120)}
 function doRender(){RT++;JC={};
 if(st.mc.length!=1)st.det=0;if(!st.det)st.lot=null;
-bar();if(OVV){ovRender();updUi();return}$('ovw').style.display='none';$('kp').style.display='';const V=R.filter(r=>fil(r)),n=V.length,ok=V.filter(r=>r.ok).length,ng=n-ok,avg=n?100*ng/n:0;
+bar();if(OVV){ovRender();updUi();return}$('ovw').style.display='none';$('ovk').style.display='none';$('kp').style.display='';const V=R.filter(r=>fil(r)),n=V.length,ok=V.filter(r=>r.ok).length,ng=n-ok,avg=n?100*ng/n:0;
 const M=agg(V,r=>r.k).map(o=>({...o,mc:o.k.slice(2),pt:o.k[0]=='F'?'Front':'Rear'})).sort((a,b)=>(a.n<MIN)-(b.n<MIN)||b.e-a.e||b.n-a.n);
 const Dd=agg(V,r=>r.d).sort((a,b)=>a.k<b.k?-1:1);
 const wm=M.filter(m=>m.n>=MIN),mx=wm[0],dx=Dd.filter(d=>d.n>=MIN).sort((a,b)=>b.e-a.e)[0];
@@ -969,12 +973,14 @@ const m=await r.json();let buf;if(m.content&&m.encoding=='base64')buf=Uint8Array
 else{const r2=await clF(u,{headers:{...h,Accept:'application/vnd.github.raw+json'},cache:'no-store'});buf=new Uint8Array(await r2.arrayBuffer())}return{sha:m.sha,buf}}
 const ghPut=(RP,tk,path,b64,sha,msg)=>{const body={message:msg,content:b64,branch:CLK.br};if(sha)body.sha=sha;return clF('https://api.github.com/repos/'+RP+'/contents/'+path,{method:'PUT',headers:{Authorization:'Bearer '+tk,Accept:'application/vnd.github+json'},body:JSON.stringify(body)})};
 async function clPush(manual){const RP=CLK.repo(),tk=CLK.tok();if(!RP||!tk){clPSay(T('Chưa nhập kho/token','저장소/토큰 미입력'));return}
+if(manual!==true&&CLK.lp&&Date.now()-CLK.lp<900000)return;
 if(typeof CompressionStream=='undefined'){clPSay(T('Trình duyệt không hỗ trợ nén','압축 미지원'));return}
 if(CLK.busy&&Date.now()-CLK.bt<300000){CLK.dirty=1;return}CLK.busy=1;CLK.bt=Date.now();
 try{const LP=CLK.sig(),by=clByDay(),FZ=clForce(),todo=[...new Set([...Object.keys(by),...FZ])].sort().filter(d=>FZ.has(d)||clSigOf(by[d]||[])!==LP[d]);
 if(!todo.length){clPSay(T('Cloud đã mới nhất, không có dữ liệu mới để đẩy · ','Cloud 최신 — 보낼 새 데이터 없음 · ')+clTm());CLK.busy=0;return}
 const pend={};let n=0,tot=0,cnt=0;
 const flush=async()=>{if(!Object.keys(pend).length)return;for(let t=0;t<3;t++){const rem=await ghGet(RP,tk,'index.json');let J={ver:1,days:{}};if(rem.buf){try{J=JSON.parse(new TextDecoder().decode(rem.buf))}catch(e){}if(!J.days)J.days={};J.ver=1}
+Object.keys(pend).forEach(k=>{const o=J.days[k];if(o&&o.n===pend[k].n&&o.sig===pend[k].sig)delete pend[k]});if(!Object.keys(pend).length){CLK.saveSig(LP);return}
 Object.assign(J.days,pend);J.at=Date.now();CLK.at=J.at;try{localStorage.setItem('v710a_cl_at',J.at)}catch(e){}stampUi();const r=await ghPut(RP,tk,'index.json',clU8(JSON.stringify(J)),rem.sha,'index '+new Date().toISOString());
 if(r.status==409||r.status==422)continue;if(!r.ok)throw new Error('GitHub '+r.status);Object.keys(pend).forEach(k=>delete pend[k]);CLK.saveSig(LP);return}
 throw new Error(T('xung đột index, thử lại sau','index 충돌'))};
@@ -983,10 +989,10 @@ for(let t=0;t<3&&!ok;t++){const rem=await ghGet(RP,tk,'data/'+d+'.json.gz');let 
 if(rem.buf&&!FZ.has(d)){const rx=clDecode(await clUnz(rem.buf)),seen=new Map(X.map(x=>[dk(x),x]));rx.forEach(x=>{const q=dk(x);if(!seen.has(q))seen.set(q,x)});X=[...seen.values()];same=clSigOf(rx)===clSigOf(X)}
 const sig=clSigOf(X);
 if(!same){const r=await ghPut(RP,tk,'data/'+d+'.json.gz',await clPack(X),rem.sha,'sync '+d+' '+new Date().toISOString());if(r.status==409||r.status==422)continue;if(!r.ok)throw new Error('GitHub '+r.status+(r.status==401||r.status==403?' (token sai/thiếu quyền)':''))}
-pend[d]={n:X.length,sig};tot+=X.length;cnt++;if(sig===mine)LP[d]=sig;if(FZ.has(d)){FZ.delete(d);clForceSet(FZ)}ok=1}
+pend[d]={n:X.length,sig};tot+=X.length;cnt++;if(sig===mine||same)LP[d]=mine;if(FZ.has(d)){FZ.delete(d);clForceSet(FZ)}ok=1}
 if(!ok)throw new Error(T('xung đột, thử lại sau','충돌, 나중에 재시도'));
 if(Object.keys(pend).length>=3)await flush()}
-await flush();clPSay(T('Đã đẩy lên cloud ','Cloud 전송 완료 ')+clTm()+' · '+cnt+T(' ngày',' 일')+' · '+tot+T(' mẫu',' 건'));CLK.busy=0;return}
+await flush();if(cnt)CLK.lp=Date.now();clPSay(T('Đã đẩy lên cloud ','Cloud 전송 완료 ')+clTm()+' · '+cnt+T(' ngày',' 일')+' · '+tot+T(' mẫu',' 건'));CLK.busy=0;return}
 catch(e){clPSay(T('Đẩy cloud lỗi: ','Cloud 전송 오류: ')+e.message)}CLK.busy=0;if(CLK.dirty){CLK.dirty=0;setTimeout(clPush,2000)}}
 function clDirty(){if(!CLK.tok()||!CLK.repo())return;try{if(localStorage.getItem('v710a_cl_auto')==='0')return}catch(e){}clearTimeout(CLK.tm);CLK.tm=setTimeout(clPush,3000)}
 function clUi(){let d=$('clw');if(!d){d=document.createElement('details');d.id='clw';d.style.marginTop='8px';$('upb').appendChild(d)}const o=d.open;
@@ -1002,19 +1008,16 @@ clPSay(CLK.ps);clSay(CLK.st||(CLK.repo()?T('Kho: ','저장소: ')+CLK.repo():T('
 function clStart(){clUi();setInterval(()=>{if(CLK.tok()&&CLK.repo())clPush()},300000);if(CLK.repo())clPull(false,true).then(()=>{if(CLK.tok())clDirty()});setInterval(()=>{if(!document.hidden)clPull()},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CLK.repo())clPull()})}
 
 /* ===== Tổng quan: chỉ số theo mốc thời gian & loại hàng ===== */
-let OVV=false;const OVS=Object.assign({m:'e',g:'d',by:'p',r:'1'},(()=>{try{return JSON.parse(localStorage.getItem('v710ov')||'{}')}catch(e){return{}}})());
+const OVS=Object.assign({m:'e',g:'d',by:'p',r:'1'},(()=>{try{return JSON.parse(localStorage.getItem('v710ov')||'{}')}catch(e){return{}}})());
 const OVP={l:['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647'],d:['#338ced','#e76624','#00a888','#d28e05','#e24d8b','#0aac23','#9887ef','#eb6263']};
 const ovDark=()=>{const t=document.documentElement.dataset.theme;return t=='dark'||(t!='light'&&matchMedia('(prefers-color-scheme:dark)').matches)};
 const filO=(r,nm)=>(!st.p||r.p===st.p)&&(!st.ca||r.ca===st.ca)&&(!st.kh.length||st.kh.includes(r.kh))&&(nm||!st.mc.length||st.mc.includes(r.k))&&(!st.jg||r.jg===st.jg)&&(!st.ck||!!r.ck);
 const ovPk=(d,g)=>g=='d'?d:g=='w'?wkOf(d):d.slice(0,7);
 const ovGK={p:r=>r.p,kh:r=>r.kh||'–',jg:r=>r.jg,ca:r=>r.ca};
 function ovRender(){
-['ov','mp','kp','kp2'].forEach(i=>{const e=$(i);if(e)e.style.display='none'});$('ovw').style.display='';
+['ov','mp','kp','kp2'].forEach(i=>{const e=$(i);if(e)e.style.display='none'});$('ovw').style.display='';$('ovk').style.display='';
 const g=OVS.g,by=OVS.by,mt=OVS.m,pal=ovDark()?OVP.d:OVP.l,rate=mt=='e'||mt=='y',fmt=x=>x.toLocaleString('vi-VN');
 const V=R.filter(r=>filO(r)),V2=R.filter(r=>filO(r,1));
-const bt=(k,L)=>`<div class="bt">${L.map(([v,t])=>`<button data-ov="${k}" data-v="${v}" class="${OVS[k]==v?'on':''}">${t}</button>`).join('')}</div>`;
-const lb=t=>`<span class="sub">${t}</span>`;
-$('ovctl').innerHTML=`<div>${lb(T('Chỉ số','지표'))}${bt('m',[['e',T('Tỷ lệ lỗi','불량률')],['y',T('Hiệu suất','효율')],['n',T('Số mẫu','샘플')],['g','NG']])}</div><div>${lb(T('Mốc','기간'))}${bt('g',[['d',T('Ngày','일')],['w',T('Tuần','주')],['m',T('Tháng','월')]])}</div><div>${lb(T('Chia theo','구분'))}${bt('by',[['',T('Tổng','전체')],['p',T('Loại hàng','제품')],['kh',T('Khuôn','금형')],['jg','JIG'],['ca',T('Ca','교대')]])}</div><div>${lb(T('Khoảng','범위'))}${bt('r',[['1',T('Gần đây','최근')],['2',T('Dài','장기')],['3',T('Tất cả','전체')]])}</div>`;
 const ttl={e:T('Tỷ lệ lỗi','불량률'),y:T('Hiệu suất','효율'),n:T('Số mẫu','샘플 수'),g:T('Số NG','NG 수')}[mt]+' · '+{d:T('theo ngày','일별'),w:T('theo tuần','주별'),m:T('theo tháng','월별')}[g];
 $('ovh').textContent=ttl+(st.mc.length==1?' · '+mcN(st.mc[0]):'');
 if(!V.length){$('ovk').innerHTML=`<div class="k" style="grid-column:1/-1">${T('Không có dữ liệu cho lựa chọn này','선택한 조건에 데이터가 없습니다')}</div>`;$('ovg').style.display='none';$('ovt').innerHTML='';$('ovgt').innerHTML='';$('ovth').textContent='';$('ovmt').innerHTML='';$('ovmh').textContent='';$('ovmc').innerHTML='';$('rng').textContent='';ch.ovc&&ch.ovc.destroy&&(ch.ovc.destroy(),delete ch.ovc);return}
@@ -1067,7 +1070,7 @@ $('ovmc').innerHTML=`<div><button data-ovm="" class="ib${sel1?'':' on'}">${T('T�
 $('ovmt').innerHTML=`<table><thead><tr><th>${T('Máy','설비')}</th><th>${T('Mẫu','수량')}</th><th>NG</th><th>${T('Lỗi %','불량률')}</th><th></th><th>${T('Mốc gần nhất','최근')} (${optL[g](ML2.map(x=>x.l).sort().pop())})</th><th></th></tr></thead><tbody>${ML2.map(m=>`<tr data-ovm="${m.k}" class="${sel1==m.k?'sel':''}"><td>${mcN(m.k)}</td><td>${fmt(m.n)}</td><td>${fmt(m.n-m.ok)}</td><td><b>${pc(m.e)}</b></td><td><span class="rb"><i style="width:${Math.min(100,m.e)}%;background:${m.e>E0?css('--ng'):css('--ac')}"></i></span></td><td class="${m.d>0?'up':m.d<0?'dn':''}">${m.n<MIN?'<span class="sub">'+T('ít mẫu','샘플 적음')+'</span>':pc(m.le)+' <span class="sub">('+m.ln+')</span>'+(m.d==null?'':' '+(m.d>0?'▲':m.d<0?'▼':'=')+Math.abs(m.d).toFixed(1))}</td><td><button data-ovd="${m.k}" title="${T('Xem chi tiết máy','설비 상세')}">›</button></td></tr>`).join('')}</tbody></table>`;
 }
 document.addEventListener('click',e=>{const d=e.target.closest('#ovw [data-ovd]');if(d){OVV=false;$('bov').classList.remove('on');$('fb').classList.remove('ovm');st.mc=[d.dataset.ovd];st.det=1;render();scrollTo(0,0);return}const mb=e.target.closest('#ovw [data-ovm]');if(mb){const k=mb.dataset.ovm;st.mc=k&&!(st.mc.length==1&&st.mc[0]==k)?[k]:[];render();return}});
-document.addEventListener('click',e=>{const b=e.target.closest('#ovw [data-ov]');if(!b)return;OVS[b.dataset.ov]=b.dataset.v;try{localStorage.setItem('v710ov',JSON.stringify(OVS))}catch(x){}render()});
+document.addEventListener('click',e=>{const b=e.target.closest('#ovctl [data-ov]');if(!b)return;OVS[b.dataset.ov]=b.dataset.v;try{localStorage.setItem('v710ov',JSON.stringify(OVS))}catch(x){}render()});
 $('bov').onclick=()=>{OVV=!OVV;$('bov').classList.toggle('on',OVV);$('fb').classList.toggle('ovm',OVV);render();scrollTo(0,0)};
 
 const thUi=()=>{const b=$('thm');if(!b)return;const d=ovDark();b.textContent=d?'☀️':'🌙';b.title=d?T('Chuyển sang giao diện sáng','라이트 모드로'):T('Chuyển sang giao diện tối','다크 모드로');b.setAttribute('aria-label',b.title)};

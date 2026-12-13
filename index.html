@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="vi"><head>
 <meta charset="utf-8">
+<script>try{var _t=localStorage.getItem("v710theme");if(_t==="dark"||_t==="light")document.documentElement.dataset.theme=_t}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AUTO MACHINE · Báo cáo chất lượng V710 · 품질 리포트</title>
 <style>
@@ -242,8 +243,7 @@ h1{grid-column:1;grid-row:1;font-size:14px;line-height:1.2;margin:0}
 #lsu:empty{display:none}
 .tb .ibn{min-width:30px;height:30px;padding:0 6px;font-size:14px}
 #gup{width:30px;height:30px;padding:0;font-size:0}#gup::before{content:'⚙';font-size:15px}
-#lg button{font-size:0;padding:0 7px;min-height:30px}#lg button::after{font-size:12px}
-#lg button[data-l=vi]::after{content:'VI'}#lg button[data-l=ko]::after{content:'KO'}
+#lg button{min-height:30px}
 .kp{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:5px}
 .kp>.k,.kp>.k:nth-child(n+4){grid-column:auto;padding:4px 5px;border-radius:8px}
 .k b{font-size:17px;margin:0;line-height:1.15}.k b small{font-size:10px}
@@ -253,12 +253,33 @@ h1{grid-column:1;grid-row:1;font-size:14px;line-height:1.2;margin:0}
 #fb button,#fb .seg select{min-height:30px;font-size:12px;padding:2px 8px}#fb .seg select{padding:0 4px}
 #lupd select{font-size:10.5px;padding:0 2px;border:1px solid var(--bd);border-radius:4px;background:var(--card);color:inherit;margin-left:2px}
 }
+@media(pointer:coarse) and (min-width:701px) and (max-width:1300px){
+.kp{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:8px}
+.kp>.k,.kp>.k:nth-child(n+4){grid-column:auto;padding:6px 8px}
+.k b{font-size:26px;line-height:1.15}.k .l,.k .s{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+#bov.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.ovc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 2px;align-items:center}.ovc>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#fb.ovm>.fg:first-child{display:none}
+.ovd{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+#ovw .card table td.dn{color:var(--ok)}#ovw .card table td.up{color:var(--ng)}
+@media(max-width:700px){.ovc{gap:2px 8px}.ovc .sub{font-size:11px;flex:none}.ovc>div{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:4px}.ovc .bt{flex-wrap:nowrap}.ovc .bt button{padding:2px 9px;min-height:28px;font-size:12px;white-space:nowrap}}
+#lg button{font-size:0;padding:0 8px;min-width:34px;line-height:1}#lg button:not(.on){display:none}#lg button.on{background:transparent;color:inherit}
+#lg button::after{font-size:18px}#lg button[data-l=vi]::after{content:'🇻🇳'}#lg button[data-l=ko]::after{content:'🇰🇷'}
+#ovmc>div{flex-wrap:wrap!important;overflow:visible!important}#ovmt tr[data-ovm]{cursor:pointer}#ovmt tr.sel td{background:rgba(120,160,255,.14)}#ovmt td button{padding:2px 8px}
 </style></head><body>
 <main>
-<div class="top"><div><h1 data-t="AUTO MACHINE · Báo cáo chất lượng V710|AUTO MACHINE · V710 품질 리포트"></h1><div class="sub" id="rng"></div><div class="sub" id="lupd"></div><div class="sub" id="lsu"></div></div><div class="tb"><button id="bscan" class="ibn" title="Quét dữ liệu / 데이터 스캔" aria-label="Quét dữ liệu" data-t="⟳|⟳"></button><button id="bup" class="ibn" title="Lưu: tải xuống bản dữ liệu hiện tại để gửi máy khác / 현재 데이터 저장(다운로드)" aria-label="Lưu dữ liệu" data-t="💾|💾"></button><button id="gup" data-t="⚙ Cập nhật|⚙ 업데이트"></button><div class="lg" id="lg"><button data-l="vi">Tiếng Việt</button><button data-l="ko">한국어</button></div></div></div>
+<div class="top"><div><h1 data-t="AUTO MACHINE · Báo cáo chất lượng V710|AUTO MACHINE · V710 품질 리포트"></h1><div class="sub" id="rng"></div><div class="sub" id="lupd"></div><div class="sub" id="lsu"></div></div><div class="tb"><button id="bscan" class="ibn" title="Quét dữ liệu / 데이터 스캔" aria-label="Quét dữ liệu" data-t="⟳|⟳"></button><button id="bup" class="ibn" title="Lưu: tải xuống bản dữ liệu hiện tại để gửi máy khác / 현재 데이터 저장(다운로드)" aria-label="Lưu dữ liệu" data-t="💾|💾"></button><button id="bov" class="ibn" data-t="📈|📈" title="Tổng quan: biểu đồ theo mốc thời gian / 개요: 기간별 추이" aria-label="Tổng quan"></button><button id="gup" data-t="⚙ Cập nhật|⚙ 업데이트"></button><button id="thm" class="ibn" type="button"></button><div class="lg" id="lg"><button data-l="vi">Tiếng Việt</button><button data-l="ko">한국어</button></div></div></div>
 <div class="kp" id="kp"></div>
 <div class="kp2" id="kp2"></div>
 <div class="fb" id="fb"></div>
+<div id="ovw" style="display:none">
+<div class="kp" id="ovk"></div>
+<div class="card"><div class="ch"><h2 id="ovh"></h2></div><div class="ovc" id="ovctl"></div><div class="cv t"><canvas id="ovc"></canvas><button class="cdb" data-cd="ovc" type="button" data-t="📊 Dữ liệu|📊 데이터" title="Xem dữ liệu tạo nên biểu đồ"></button></div></div>
+<div class="card" id="ovg" style="margin-top:12px"><div class="ch"><h2 id="ovgh"></h2></div><div class="sc" id="ovgt"></div></div>
+<div class="card" style="margin-top:12px"><div class="ch"><h2 id="ovth"></h2></div><div class="sc" id="ovt"></div></div>
+<div class="card" style="margin-top:12px"><div class="ch"><h2 id="ovmh"></h2></div><div class="ovc" id="ovmc"></div><div class="sc" id="ovmt"></div></div>
+</div>
 <div id="ov">
 <div class="lay">
 <div class="lc">
@@ -344,10 +365,10 @@ $('fb').onchange=e=>{const t=e.target;if(t.dataset.pv){st.pm=t.dataset.pv;st.pv[
 if(t.dataset.id){const id=t.dataset.id,v=t.dataset.v;st[id]=t.checked?st[id].concat(v):st[id].filter(x=>x!=v);render()}};
 document.addEventListener('click',e=>{if(ddOpen&&!e.target.closest('.dd')){ddOpen='';bar()}});
 function applyLang(){document.documentElement.lang=LANG;document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=e.dataset.t.split('|')[LANG=='ko'?1:0]});
-document.querySelectorAll('#lg button').forEach(b=>b.classList.toggle('on',b.dataset.l==LANG));document.title=T('AUTO MACHINE · Báo cáo chất lượng V710','AUTO MACHINE · V710 품질 리포트');
+document.querySelectorAll('#lg button').forEach(b=>{b.classList.toggle('on',b.dataset.l==LANG);b.title='Tiếng Việt ⇄ 한국어';b.setAttribute('aria-label','Language')});document.title=T('AUTO MACHINE · Báo cáo chất lượng V710','AUTO MACHINE · V710 품질 리포트');
 $('lk').placeholder=T('https://… hoặc \\\\máy-chủ\\thư-mục\\4. V710','https://… 또는 \\\\서버\\폴더\\4. V710');updUi();tt();
 $('note').textContent=T('Nguồn: các file Excel nạp từ thư mục (chưa có dữ liệu mẫu sẵn). Dữ liệu đo mới nằm ở sheet “Data” (mỗi hàng 1 mẫu) và được nạp để tính toán; sheet “Auto Data” giữ nguyên làm nền (spec Max/Min). Máy đo có số 1–8 lấy theo ký tự trong tên file; file máy tự động đặt tên dạng …Rear_MÁY_TỰ_ĐỘNG_Máy_39_30_09_ lấy số máy (39) và ngày sản xuất (30/09) từ tên file, khuôn (V11) lấy từ tiêu đề sheet “Auto Data” (“Khuôn V11”). Mẫu NG = có ít nhất 1 kích thước ngoài spec. Máy/ngày dưới 5 mẫu hiển thị mờ, không tính vào “cao nhất”. Ca ngày 07:00–19:00. “Hiện tại” = ngày dữ liệu mới nhất. File nạp thêm cần có sheet “ Auto Data”. Tên file dạng …Night-V08-1-2T_28-10… hoặc 2026-10-30_Measuring-Data(DAY-V08-1-2t-29-10-huong_Front---User1) cho biết ca đo (Day/Night), khuôn (V08), máy (1-2), JIG mới (chữ T) và ngày sản xuất (28/10 hoặc 29-10). Ngày đo = ngày ghi ở đầu tên file (vd 2026-10-30_…); file không có ngày đo thì ngày đo = ngày sản xuất. Nút “Ngày đo / Ngày sản xuất” trên thanh lọc chọn cách xem theo ngày. Ngày đo lấy theo tên thư mục chứa file (dd.mm, vd 26.11) — ca đêm sang sáng hôm sau vẫn thuộc thư mục ngày bắt đầu ca; ca Day/Night lấy theo tên file. Nếu file không nằm trong thư mục ngày thì dự phòng: file Night lưu trước 19:00 tính lùi 1 ngày. Ngày sản xuất do người dùng ghi trong tên (vd 25-11) giữ nguyên. Dữ liệu check: tên file có “C” sau số máy (vd 7C, M7C) hoặc chữ “check” → vẫn tính vào dữ liệu thường (theo số máy marking) và có thêm nút Check để xem riêng theo số máy cạnh chữ C (nếu không có số thì theo số máy marking trong tên file).','출처: 폴더에서 불러온 엑셀 파일(내장 샘플 데이터 없음). 새 측정 데이터는 “Data” 시트(1행=1샘플)에서 읽어 계산하며, “Auto Data” 시트는 기준(스펙 Max/Min)으로 그대로 유지합니다. 측정 설비 번호는 1~8이며 파일명에서 읽고, 자동기 파일(…Rear_MÁY_TỰ_ĐỘNG_Máy_39_30_09_)은 파일명에서 설비 번호(39)와 생산일(30/09)을, “Auto Data” 시트 제목(“Khuôn V11”)에서 금형(V11)을 읽습니다. NG = 규격을 벗어난 치수가 1개 이상인 샘플. 5개 미만 설비/일자는 흐리게 표시하며 “최고” 집계에서 제외. 주간 07:00–19:00. “현재” = 최신 데이터 일자. 추가 파일에는 “ Auto Data” 시트가 필요합니다. 파일명 …Night-V08-1-2T_28-10… 또는 2026-10-30_Measuring-Data(DAY-V08-1-2t-29-10-huong_Front---User1) 은 측정 근무조(Day/Night), 금형(V08), 설비(1-2), 신규 JIG(T), 생산일(28/10, 29-10)을 나타냅니다. 측정일 = 파일명 앞의 날짜(예: 2026-10-30_…)이며, 측정일이 없으면 측정일 = 생산일입니다. 필터 바의 “측정일 / 생산일” 버튼으로 일자 기준을 선택합니다. 측정일은 파일이 들어 있는 폴더명(dd.mm, 예: 26.11) 기준이며, 근무조(Day/Night)는 파일명 기준입니다. 날짜 폴더가 없으면 예비 규칙: 19:00 이전에 저장된 Night 파일은 하루 앞당깁니다. 파일명에 적은 생산일(예: 25-11)은 그대로 유지합니다. 검사(Check) 데이터: 설비 번호 뒤에 C(예: 7C, M7C) 또는 “check”가 있으면 일반 데이터에도 포함(마킹 설비 기준)되며 Check 버튼에서 따로 C 옆 번호(없으면 파일명의 마킹 설비 번호) 기준입니다.')}
-$('lg').onclick=e=>{const b=e.target.closest('button');if(!b)return;LANG=b.dataset.l;try{localStorage.setItem('v710lang',LANG)}catch(x){}applyLang();render();cfgTab();if(typeof clUi=='function'&&$('clw'))clUi()};
+$('lg').onclick=e=>{const b=e.target.closest('button');if(!b)return;LANG=LANG=='vi'?'ko':'vi';if(typeof thUi=='function')try{thUi()}catch(x){}try{localStorage.setItem('v710lang',LANG)}catch(x){}applyLang();render();cfgTab();if(typeof clUi=='function'&&$('clw'))clUi()};
 function mk(id,cfg){ch[id]&&ch[id].destroy();Chart.defaults.animation=false;Chart.defaults.font.size=12;Chart.defaults.color=css('--mu');Chart.defaults.borderColor=css('--bd');ch[id]=new Chart($(id),cfg)}
 const agg=(rows,f)=>{const m={};rows.forEach(r=>{const k=f(r),o=m[k]=m[k]||{k,n:0,ok:0};o.n++;o.ok+=r.ok});return Object.values(m).map(o=>({...o,ng:o.n-o.ok,y:100*o.ok/o.n,e:100*(o.n-o.ok)/o.n}))};
 const MIN=5;const fC=x=>x.toLocaleString('en-US');function clrCh(p){Object.keys(ch).filter(k=>k.indexOf(p)==0).forEach(k=>{try{ch[k].destroy()}catch(e){}delete ch[k]})}
@@ -355,7 +376,7 @@ let RQ=0,RT=0;const later=f=>{const t=RT;setTimeout(()=>{if(t===RT)try{f()}catch
 function render(){if(RQ)return;RQ=1;const q=()=>{if(RQ){RQ=0;doRender()}};requestAnimationFrame(q);setTimeout(q,120)}
 function doRender(){RT++;JC={};
 if(st.mc.length!=1)st.det=0;if(!st.det)st.lot=null;
-bar();const V=R.filter(r=>fil(r)),n=V.length,ok=V.filter(r=>r.ok).length,ng=n-ok,avg=n?100*ng/n:0;
+bar();if(OVV){ovRender();updUi();return}$('ovw').style.display='none';$('kp').style.display='';const V=R.filter(r=>fil(r)),n=V.length,ok=V.filter(r=>r.ok).length,ng=n-ok,avg=n?100*ng/n:0;
 const M=agg(V,r=>r.k).map(o=>({...o,mc:o.k.slice(2),pt:o.k[0]=='F'?'Front':'Rear'})).sort((a,b)=>(a.n<MIN)-(b.n<MIN)||b.e-a.e||b.n-a.n);
 const Dd=agg(V,r=>r.d).sort((a,b)=>a.k<b.k?-1:1);
 const wm=M.filter(m=>m.n>=MIN),mx=wm[0],dx=Dd.filter(d=>d.n>=MIN).sort((a,b)=>b.e-a.e)[0];
@@ -980,5 +1001,78 @@ $('cls2').onclick=()=>{const r=$('clr').value.trim(),t=$('clt').value.trim();try
 clPSay(CLK.ps);clSay(CLK.st||(CLK.repo()?T('Kho: ','저장소: ')+CLK.repo():T('Chưa xác định kho (mở link GitHub Pages hoặc nhập owner/repo)','저장소 미지정')))}
 function clStart(){clUi();setInterval(()=>{if(CLK.tok()&&CLK.repo())clPush()},300000);if(CLK.repo())clPull(false,true).then(()=>{if(CLK.tok())clDirty()});setInterval(()=>{if(!document.hidden)clPull()},300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CLK.repo())clPull()})}
 
-applyLang();render();cfgTab();initUp().then(clStart,clStart);
+/* ===== Tổng quan: chỉ số theo mốc thời gian & loại hàng ===== */
+let OVV=false;const OVS=Object.assign({m:'e',g:'d',by:'p',r:'1'},(()=>{try{return JSON.parse(localStorage.getItem('v710ov')||'{}')}catch(e){return{}}})());
+const OVP={l:['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647'],d:['#338ced','#e76624','#00a888','#d28e05','#e24d8b','#0aac23','#9887ef','#eb6263']};
+const ovDark=()=>{const t=document.documentElement.dataset.theme;return t=='dark'||(t!='light'&&matchMedia('(prefers-color-scheme:dark)').matches)};
+const filO=(r,nm)=>(!st.p||r.p===st.p)&&(!st.ca||r.ca===st.ca)&&(!st.kh.length||st.kh.includes(r.kh))&&(nm||!st.mc.length||st.mc.includes(r.k))&&(!st.jg||r.jg===st.jg)&&(!st.ck||!!r.ck);
+const ovPk=(d,g)=>g=='d'?d:g=='w'?wkOf(d):d.slice(0,7);
+const ovGK={p:r=>r.p,kh:r=>r.kh||'–',jg:r=>r.jg,ca:r=>r.ca};
+function ovRender(){
+['ov','mp','kp','kp2'].forEach(i=>{const e=$(i);if(e)e.style.display='none'});$('ovw').style.display='';
+const g=OVS.g,by=OVS.by,mt=OVS.m,pal=ovDark()?OVP.d:OVP.l,rate=mt=='e'||mt=='y',fmt=x=>x.toLocaleString('vi-VN');
+const V=R.filter(r=>filO(r)),V2=R.filter(r=>filO(r,1));
+const bt=(k,L)=>`<div class="bt">${L.map(([v,t])=>`<button data-ov="${k}" data-v="${v}" class="${OVS[k]==v?'on':''}">${t}</button>`).join('')}</div>`;
+const lb=t=>`<span class="sub">${t}</span>`;
+$('ovctl').innerHTML=`<div>${lb(T('Chỉ số','지표'))}${bt('m',[['e',T('Tỷ lệ lỗi','불량률')],['y',T('Hiệu suất','효율')],['n',T('Số mẫu','샘플')],['g','NG']])}</div><div>${lb(T('Mốc','기간'))}${bt('g',[['d',T('Ngày','일')],['w',T('Tuần','주')],['m',T('Tháng','월')]])}</div><div>${lb(T('Chia theo','구분'))}${bt('by',[['',T('Tổng','전체')],['p',T('Loại hàng','제품')],['kh',T('Khuôn','금형')],['jg','JIG'],['ca',T('Ca','교대')]])}</div><div>${lb(T('Khoảng','범위'))}${bt('r',[['1',T('Gần đây','최근')],['2',T('Dài','장기')],['3',T('Tất cả','전체')]])}</div>`;
+const ttl={e:T('Tỷ lệ lỗi','불량률'),y:T('Hiệu suất','효율'),n:T('Số mẫu','샘플 수'),g:T('Số NG','NG 수')}[mt]+' · '+{d:T('theo ngày','일별'),w:T('theo tuần','주별'),m:T('theo tháng','월별')}[g];
+$('ovh').textContent=ttl+(st.mc.length==1?' · '+mcN(st.mc[0]):'');
+if(!V.length){$('ovk').innerHTML=`<div class="k" style="grid-column:1/-1">${T('Không có dữ liệu cho lựa chọn này','선택한 조건에 데이터가 없습니다')}</div>`;$('ovg').style.display='none';$('ovt').innerHTML='';$('ovgt').innerHTML='';$('ovth').textContent='';$('ovmt').innerHTML='';$('ovmh').textContent='';$('ovmc').innerHTML='';$('rng').textContent='';ch.ovc&&ch.ovc.destroy&&(ch.ovc.destroy(),delete ch.ovc);return}
+/* nhóm */
+const allKh=uniq(R.map(r=>r.kh||'–')).sort(num),GL={p:['Front','Rear'],jg:['NEW','OLD'],ca:['Ngày','Đêm']};
+let G;if(!by)G=[{k:'*',name:T('Tổng','전체'),col:mt=='y'?css('--ok'):mt=='e'?css('--ng'):css('--ac')}];
+else{const ks=by=='kh'?uniq(V.map(ovGK.kh)).sort(num):GL[by].filter(k=>V.some(r=>ovGK[by](r)===k));
+G=ks.map((k,i)=>({k,name:by=='kh'?khl(k=='–'?'':k):by=='ca'?(k=='Ngày'?T('☀ Ngày','☀ 주간'):T('☾ Đêm','☾ 야간')):k,col:pal[by=='kh'?allKh.indexOf(k)%8:by=='ca'?[3,6][GL.ca.indexOf(k)]:GL[by].indexOf(k)]}))}
+const A={},ad=(p,k,ok)=>{const m=A[p]||(A[p]={}),o=m[k]||(m[k]={n:0,ok:0});o.n++;o.ok+=ok?1:0};
+V.forEach(r=>{const p=ovPk(r.d,g);ad(p,'*',r.ok);if(by)ad(p,ovGK[by](r),r.ok)});
+let keys=Object.keys(A).sort();
+if(g=='d'){const a=[];const e=keys[keys.length-1];let t=new Date(keys[0]+'T00:00:00Z');for(let i=0;i<800;i++){const x=t.toISOString().slice(0,10);a.push(x);if(x>=e)break;t.setUTCDate(t.getUTCDate()+1)}keys=a}
+if(OVS.r!='3'){const N={d:[30,90],w:[12,26],m:[12,24]}[g][OVS.r=='2'?1:0];keys=keys.slice(-N)}
+const gOf=(p,k)=>(A[p]||{})[k],e100=o=>o&&o.n?100*(o.n-o.ok)/o.n:null;
+const val=o=>!o||!o.n?null:mt=='e'?100*(o.n-o.ok)/o.n:mt=='y'?100*o.ok/o.n:mt=='n'?o.n:o.n-o.ok;
+const sk=by?G.map(x=>x.k):['*'];
+const ds=G.map((x,i)=>({label:x.name,_k:by?x.k:'*',data:keys.map(p=>{const v=val(gOf(p,by?x.k:'*'));return v==null?null:+v.toFixed(rate?1:0)}),borderColor:x.col,backgroundColor:x.col,borderWidth:rate?2:0,tension:0,spanGaps:true,pointRadius:rate?3:0,pointHoverRadius:5,pointBackgroundColor:keys.map(p=>{const o=gOf(p,by?x.k:'*');return o&&o.n<MIN?'#9aa4b2':x.col}),type:rate?'line':'bar',stack:'s',borderRadius:rate?0:2}));
+if(rate&&by)ds.push({label:T('Tổng','전체'),_k:'*',data:keys.map(p=>{const v=val(gOf(p,'*'));return v==null?null:+v.toFixed(1)}),borderColor:css('--mu'),backgroundColor:css('--mu'),borderDash:[5,4],borderWidth:1.5,pointRadius:0,spanGaps:true,tension:0,type:'line'});
+const vals=ds.flatMap(d=>d.data).filter(v=>v!=null);const mx=Math.max(1,...vals),mn=Math.min(...vals);
+const ysc=mt=='e'?{min:0,suggestedMax:Math.max(10,Math.ceil(mx*1.15/5)*5),ticks:{callback:v=>v+'%'}}:mt=='y'?{min:Math.max(0,Math.floor((mn-5)/10)*10),max:100,ticks:{callback:v=>v+'%'}}:{min:0,stacked:!!by,ticks:{precision:0}};
+mk('ovc',{type:rate?'line':'bar',data:{labels:keys.map(k=>optL[g](k)),datasets:ds},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+plugins:{legend:{display:ds.length>1,align:'start',labels:{boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:'rectRounded'}},tooltip:{callbacks:{label:c=>{const o=gOf(keys[c.dataIndex],c.dataset._k);if(!o)return'';const ng=o.n-o.ok;return c.dataset.label+': '+(rate?pc(mt=='e'?100*ng/o.n:100*o.ok/o.n)+' ('+ng+'/'+o.n+')':fmt(c.parsed.y)+(mt=='g'?' / '+o.n:''))}}}},
+scales:{y:ysc,x:{stacked:!rate&&!!by,grid:{display:false},ticks:{maxRotation:0,autoSkip:true}}}}});
+CDATA.ovc=()=>({h:[optL[g]?T('Mốc','기간'):'',T('Mẫu','수량'),'OK','NG',T('Lỗi %','불량률 %')].concat(by?G.map(x=>x.name+' '+T('Lỗi %','불량률 %')):[]),r:keys.filter(p=>gOf(p,'*')).map(p=>{const o=gOf(p,'*'),ng=o.n-o.ok;return[optL[g](p),o.n,o.ok,ng,pc(100*ng/o.n)].concat(by?G.map(x=>{const q=gOf(p,x.k);return q?pc(e100(q))+' ('+q.n+')':'–'}):[])}),note:T('Chấm xám: dưới '+MIN+' mẫu','회색 점: '+MIN+'개 미만')});
+/* KPI tổng kết theo khoảng đã chọn */
+const live=keys.filter(p=>gOf(p,'*')),T0=live.reduce((a,p)=>({n:a.n+gOf(p,'*').n,ok:a.ok+gOf(p,'*').ok}),{n:0,ok:0}),NG0=T0.n-T0.ok,E0=T0.n?100*NG0/T0.n:0;
+const lastP=live[live.length-1],prevP=live[live.length-2],lo=gOf(lastP,'*'),po=prevP&&gOf(prevP,'*'),dl=po?e100(lo)-e100(po):null;
+const wp=live.filter(p=>gOf(p,'*').n>=MIN).sort((a,b)=>e100(gOf(b,'*'))-e100(gOf(a,'*')))[0];
+const bk=(cls,l,v,sb,x)=>`<div class="k ${cls}"><div class="l">${l}</div><b${x?' class="'+x+'"':''}>${v}</b><div class="s">${sb}</div></div>`;
+$('ovk').innerHTML=[bk('',T('Tổng mẫu','총 샘플 수'),fmt(T0.n),live.length+' '+{d:T('ngày','일'),w:T('tuần','주'),m:T('tháng','월')}[g]),
+bk('',T('Số lượng NG','NG 수량'),fmt(NG0),T('OK ','OK ')+fmt(T0.ok),'ng'),
+bk('big',T('Tỷ lệ lỗi','불량률'),E0.toFixed(1)+'<small>%</small>',T('cả khoảng','전체 구간'),'ng'),
+bk('',T('Mốc gần nhất','최근 기간'),optL[g](lastP),pc(e100(lo))+' · '+lo.n+T(' mẫu','개')+(dl==null?'':' · '+(dl>0?'▲':dl<0?'▼':'=')+Math.abs(dl).toFixed(1)),dl>0?'ng':dl<0?'ok':''),
+bk('',T('Mốc lỗi cao nhất','최고 불량 기간'),wp?optL[g](wp):'–',wp?pc(e100(gOf(wp,'*')))+' ('+gOf(wp,'*').n+')':T('cần ≥'+MIN+' mẫu',MIN+'개 이상 필요'),'ng')].join('');
+$('rng').textContent=T('Tổng quan · ','개요 · ')+dm(V.map(r=>r.d).sort()[0])+' – '+dm(V.map(r=>r.d).sort().pop())+' · '+uniq(V.map(r=>r.d)).length+T(' ngày dữ liệu','일 데이터');
+/* bảng so sánh nhóm */
+if(by){$('ovg').style.display='';$('ovgh').textContent=T('So sánh theo ','비교 · ')+{p:T('loại hàng','제품'),kh:T('khuôn','금형'),jg:'JIG',ca:T('ca','교대')}[by];
+const rows=G.map(x=>{const t=live.reduce((a,p)=>{const o=gOf(p,x.k);return o?{n:a.n+o.n,ok:a.ok+o.ok}:a},{n:0,ok:0}),ng=t.n-t.ok,gl=live.filter(p=>gOf(p,x.k)),l1=gl[gl.length-1],p1=gl[gl.length-2],d1=p1?e100(gOf(l1,x.k))-e100(gOf(p1,x.k)):null;return{x,t,ng,e:t.n?100*ng/t.n:0,l1,d1}});
+$('ovgt').innerHTML=`<table><thead><tr><th>${T('Nhóm','그룹')}</th><th>${T('Mẫu','수량')}</th><th>OK</th><th>NG</th><th class="ac">${T('Lỗi %','불량률')}</th><th></th><th>${T('Mốc gần nhất','최근')}</th></tr></thead><tbody>${rows.map(o=>`<tr><td><span class="ovd" style="background:${o.x.col}"></span>${o.x.name}</td><td>${fmt(o.t.n)}</td><td>${fmt(o.t.ok)}</td><td>${fmt(o.ng)}</td><td><b>${pc(o.e)}</b></td><td><span class="rb"><i style="width:${Math.min(100,o.e)}%;background:${o.x.col}"></i></span></td><td class="${o.d1>0?'up':o.d1<0?'dn':''}">${o.l1?pc(e100(gOf(o.l1,o.x.k)))+(o.d1==null?'':' '+(o.d1>0?'▲':o.d1<0?'▼':'=')+Math.abs(o.d1).toFixed(1)):'–'}</td></tr>`).join('')}</tbody></table>`}else $('ovg').style.display='none';
+/* bảng theo mốc */
+$('ovth').textContent=T('Bảng theo mốc ('+{d:'ngày',w:'tuần',m:'tháng'}[g]+')','기간별 표');
+const cols=by?G:[];
+$('ovt').innerHTML=`<table><thead><tr><th>${T('Mốc','기간')}</th><th>${T('Mẫu','수량')}</th><th>NG</th><th>${T('Lỗi %','불량률')}</th>${cols.map(x=>`<th><span class="ovd" style="background:${x.col}"></span>${x.name}</th>`).join('')}</tr></thead><tbody>${live.slice().reverse().map(p=>{const o=gOf(p,'*'),e=e100(o),c=(q,m)=>q?`<td class="${q.n<MIN?'sub':e100(q)>E0&&q.n>=MIN?'up':''}">${pc(e100(q))} <span class="sub">(${q.n})</span></td>`:'<td class="sub">–</td>';return`<tr><td>${optL[g](p)}</td><td>${fmt(o.n)}</td><td>${o.n-o.ok}</td>${c(o)}${cols.map(x=>c(gOf(p,x.k))).join('')}</tr>`}).join('')}</tbody></table>`;
+/* hiện trạng theo từng máy */
+const S=new Set(keys),MM={};V2.forEach(r=>{const p=ovPk(r.d,g);if(!S.has(p))return;const m=MM[r.k]||(MM[r.k]={k:r.k,P:{},n:0,ok:0});m.n++;m.ok+=r.ok?1:0;const o=m.P[p]||(m.P[p]={n:0,ok:0});o.n++;o.ok+=r.ok?1:0});
+const ML2=Object.values(MM).map(m=>{const ps=Object.keys(m.P).sort(),l=ps[ps.length-1],q=ps[ps.length-2];return{...m,l,e:100*(m.n-m.ok)/m.n,le:e100(m.P[l]),ln:m.P[l].n,d:q?e100(m.P[l])-e100(m.P[q]):null}}).sort((a,b)=>(a.n<MIN)-(b.n<MIN)||b.e-a.e||b.n-a.n);
+$('ovmh').textContent=T('Hiện trạng theo từng máy','설비별 현황');
+const sel1=st.mc.length==1?st.mc[0]:'';
+$('ovmc').innerHTML=`<div><button data-ovm="" class="ib${sel1?'':' on'}">${T('Tất cả máy','전체 설비')}</button><span class="sub">${T('Bấm vào một máy để lọc biểu đồ phía trên theo máy đó','설비를 누르면 위 차트가 해당 설비로 필터됩니다')}</span></div>`;
+$('ovmt').innerHTML=`<table><thead><tr><th>${T('Máy','설비')}</th><th>${T('Mẫu','수량')}</th><th>NG</th><th>${T('Lỗi %','불량률')}</th><th></th><th>${T('Mốc gần nhất','최근')} (${optL[g](ML2.map(x=>x.l).sort().pop())})</th><th></th></tr></thead><tbody>${ML2.map(m=>`<tr data-ovm="${m.k}" class="${sel1==m.k?'sel':''}"><td>${mcN(m.k)}</td><td>${fmt(m.n)}</td><td>${fmt(m.n-m.ok)}</td><td><b>${pc(m.e)}</b></td><td><span class="rb"><i style="width:${Math.min(100,m.e)}%;background:${m.e>E0?css('--ng'):css('--ac')}"></i></span></td><td class="${m.d>0?'up':m.d<0?'dn':''}">${m.n<MIN?'<span class="sub">'+T('ít mẫu','샘플 적음')+'</span>':pc(m.le)+' <span class="sub">('+m.ln+')</span>'+(m.d==null?'':' '+(m.d>0?'▲':m.d<0?'▼':'=')+Math.abs(m.d).toFixed(1))}</td><td><button data-ovd="${m.k}" title="${T('Xem chi tiết máy','설비 상세')}">›</button></td></tr>`).join('')}</tbody></table>`;
+}
+document.addEventListener('click',e=>{const d=e.target.closest('#ovw [data-ovd]');if(d){OVV=false;$('bov').classList.remove('on');$('fb').classList.remove('ovm');st.mc=[d.dataset.ovd];st.det=1;render();scrollTo(0,0);return}const mb=e.target.closest('#ovw [data-ovm]');if(mb){const k=mb.dataset.ovm;st.mc=k&&!(st.mc.length==1&&st.mc[0]==k)?[k]:[];render();return}});
+document.addEventListener('click',e=>{const b=e.target.closest('#ovw [data-ov]');if(!b)return;OVS[b.dataset.ov]=b.dataset.v;try{localStorage.setItem('v710ov',JSON.stringify(OVS))}catch(x){}render()});
+$('bov').onclick=()=>{OVV=!OVV;$('bov').classList.toggle('on',OVV);$('fb').classList.toggle('ovm',OVV);render();scrollTo(0,0)};
+
+const thUi=()=>{const b=$('thm');if(!b)return;const d=ovDark();b.textContent=d?'☀️':'🌙';b.title=d?T('Chuyển sang giao diện sáng','라이트 모드로'):T('Chuyển sang giao diện tối','다크 모드로');b.setAttribute('aria-label',b.title)};
+$('thm').onclick=()=>{const n=ovDark()?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('v710theme',n)}catch(e){}thUi();render()};
+try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',thUi)}catch(e){}
+
+applyLang();thUi();render();cfgTab();initUp().then(clStart,clStart);
 </script></body></html>

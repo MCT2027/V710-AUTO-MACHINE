@@ -1014,6 +1014,15 @@ const ovDark=()=>{const t=document.documentElement.dataset.theme;return t=='dark
 const filO=(r,nm)=>(!st.p||r.p===st.p)&&(!st.ca||r.ca===st.ca)&&(!st.kh.length||st.kh.includes(r.kh))&&(nm||!st.mc.length||st.mc.includes(r.k))&&(!st.jg||r.jg===st.jg)&&(!st.ck||!!r.ck);
 const ovPk=(d,g)=>g=='d'?d:g=='w'?wkOf(d):d.slice(0,7);
 const ovGK={p:r=>r.p,kh:r=>r.kh||'–',jg:r=>r.jg,ca:r=>r.ca};
+const ovLbIdx=v=>{const ix=[];v.forEach((x,i)=>{if(x!=null)ix.push(i)});if(ix.length<=8)return ix;const o=[];ix.forEach((i,k)=>{const p=k?v[ix[k-1]]:-Infinity,n=k<ix.length-1?v[ix[k+1]]:-Infinity;if(v[i]>=p&&v[i]>=n)o.push(i)});const L=ix[ix.length-1];if(!o.includes(L))o.push(L);return o};
+const ovPlug=(rate,stk)=>({id:'ovl',afterDatasetsDraw(c){try{const g=c.ctx,a=c.chartArea,fm=v=>rate?v.toFixed(1)+'%':v.toLocaleString('vi-VN'),C=[];
+const vis=c.data.datasets.map((d,i)=>i).filter(i=>c.isDatasetVisible(i));
+if(rate){vis.forEach(i=>{const d=c.data.datasets[i];if(d.borderDash)return;const m=c.getDatasetMeta(i);ovLbIdx(d.data).forEach(j=>{const e=m.data[j];if(e&&!e.skip)C.push({x:e.x,y:e.y,v:d.data[j],t:fm(d.data[j])})})})}
+else if(stk){const n=c.data.labels.length;for(let j=0;j<n;j++){let t=0,y=1e9,x=0,any=0;vis.forEach(i=>{const v=c.data.datasets[i].data[j];if(v!=null){const e=c.getDatasetMeta(i).data[j];if(e){t+=v;y=Math.min(y,e.y);x=e.x;any=1}}});if(any)C.push({x,y,v:t,t:fm(t)})}}
+else{vis.forEach(i=>{const d=c.data.datasets[i],m=c.getDatasetMeta(i);d.data.forEach((v,j)=>{const e=m.data[j];if(v!=null&&e)C.push({x:e.x,y:e.y,v,t:fm(v)})})})}
+C.sort((p,q)=>q.v-p.v);g.save();g.font='600 11px system-ui,sans-serif';g.textAlign='center';g.lineJoin='round';const P=[],bg=css('--card'),fg=css('--tx');
+for(const o of C){const w=g.measureText(o.t).width;let x=Math.min(Math.max(o.x,a.left+w/2),a.right-w/2),y=o.y-6;if(y-11<a.top-12)y=o.y+16;const r={l:x-w/2-2,r:x+w/2+2,t:y-12,b:y+3};if(P.some(q=>r.l<q.r&&r.r>q.l&&r.t<q.b&&r.b>q.t))continue;P.push(r);g.lineWidth=3;g.strokeStyle=bg;g.strokeText(o.t,x,y);g.fillStyle=fg;g.fillText(o.t,x,y)}
+g.restore()}catch(e){}}});
 function ovRender(){
 ['ov','mp','kp','kp2'].forEach(i=>{const e=$(i);if(e)e.style.display='none'});$('ovw').style.display='';$('ovk').style.display='';
 const g=OVS.g,by=OVS.by,mt=OVS.m,pal=ovDark()?OVP.d:OVP.l,rate=mt=='e'||mt=='y',fmt=x=>x.toLocaleString('vi-VN');
@@ -1040,7 +1049,7 @@ const vals=ds.flatMap(d=>d.data).filter(v=>v!=null);const mx=Math.max(1,...vals)
 const ysc=mt=='e'?{min:0,suggestedMax:Math.max(10,Math.ceil(mx*1.15/5)*5),ticks:{callback:v=>v+'%'}}:mt=='y'?{min:Math.max(0,Math.floor((mn-5)/10)*10),max:100,ticks:{callback:v=>v+'%'}}:{min:0,stacked:!!by,ticks:{precision:0}};
 mk('ovc',{type:rate?'line':'bar',data:{labels:keys.map(k=>optL[g](k)),datasets:ds},options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
 plugins:{legend:{display:ds.length>1,align:'start',labels:{boxWidth:10,boxHeight:10,usePointStyle:true,pointStyle:'rectRounded'}},tooltip:{callbacks:{label:c=>{const o=gOf(keys[c.dataIndex],c.dataset._k);if(!o)return'';const ng=o.n-o.ok;return c.dataset.label+': '+(rate?pc(mt=='e'?100*ng/o.n:100*o.ok/o.n)+' ('+ng+'/'+o.n+')':fmt(c.parsed.y)+(mt=='g'?' / '+o.n:''))}}}},
-scales:{y:ysc,x:{stacked:!rate&&!!by,grid:{display:false},ticks:{maxRotation:0,autoSkip:true}}}}});
+layout:{padding:{top:16,right:8}},scales:{y:ysc,x:{stacked:!rate&&!!by,grid:{display:false},ticks:{maxRotation:0,autoSkip:true}}}},plugins:[ovPlug(rate,!rate&&!!by)]});
 CDATA.ovc=()=>({h:[optL[g]?T('Mốc','기간'):'',T('Mẫu','수량'),'OK','NG',T('Lỗi %','불량률 %')].concat(by?G.map(x=>x.name+' '+T('Lỗi %','불량률 %')):[]),r:keys.filter(p=>gOf(p,'*')).map(p=>{const o=gOf(p,'*'),ng=o.n-o.ok;return[optL[g](p),o.n,o.ok,ng,pc(100*ng/o.n)].concat(by?G.map(x=>{const q=gOf(p,x.k);return q?pc(e100(q))+' ('+q.n+')':'–'}):[])}),note:T('Chấm xám: dưới '+MIN+' mẫu','회색 점: '+MIN+'개 미만')});
 /* KPI tổng kết theo khoảng đã chọn */
 const live=keys.filter(p=>gOf(p,'*')),T0=live.reduce((a,p)=>({n:a.n+gOf(p,'*').n,ok:a.ok+gOf(p,'*').ok}),{n:0,ok:0}),NG0=T0.n-T0.ok,E0=T0.n?100*NG0/T0.n:0;

@@ -537,6 +537,7 @@ const persist=async()=>{try{await idb('set','up',{rows:UP,ex:DIMS.map((D,i)=>[i,
 function afterData(nw){srt();const o=idx();['d','w','m'].forEach(k=>{if(st.pv[k]==o[k])st.pv[k]=LAT[k]});
 if(nw&&nw.length){const ks=new Set(nw.map(dk)),NR=R.filter(r=>ks.has(r.k+'|'+r.t));if(NR.length&&!NR.some(fil)){st.p='';st.ca='';st.jg='';st.kh=[];st.mc=[];const nd=NR.map(r=>r.d).sort().pop();st.pv.d=nd;st.pv.w=wkOf(nd);st.pv.m=nd.slice(0,7);logA('→ Đã chuyển bộ lọc để hiện dữ liệu mới ('+dm(nd)+')','→ 새 데이터가 보이도록 필터를 변경했습니다 ('+dm(nd)+')')}}
 render();cfgTab()}
+const MCLRE=/\d{1,2}-\d{1,2}\.((?:\d{2}-)+\d{2})(?=[\s_-]*check)/i;
 const FNR0=/(?:^|[_\s.\-(\[])(day|night|ngay|ngày|dem|đêm)?[-_ ]*V0*(\d{1,2})[\s_-]+([1-8](?:\s*-\s*[1-8])?)(T)?(?=$|[_\s.\-)\]])/i,TESTRE=/(^|[^a-z])test(?![a-z])/i;
 async function parseFile(f,path){const n0=(f.name||'').normalize('NFC');
 if(TESTRE.test(n0)||TESTRE.test((path||'').normalize('NFC')))return{skip:T('tên file có chữ “test” → bỏ qua','파일명에 “test” 포함 → 제외')};
@@ -571,6 +572,9 @@ if(ex)fi.mdate=ex[1]+'-'+ex[2]+'-'+ex[3];/* Ngày đo = tên thư mục dd.mm ch
 if(fdd)fi.mdate=fdd;else if(fi.ca===1&&fi.mdate&&f.lastModified&&new Date(f.lastModified).getHours()<19)fi.mdate=sd(fi.mdate,-1)}fi.date=fi.pdate||fi.mdate;const cm=b2.match(/(?:^|[-_.\s(])(m?\d{1,3}c|c\d{1,3}|check[-_ ]?\d{0,3})(?=$|[-_.\s)])/i);if(cm)fi.chk=cm[1].toUpperCase()}
 if(!fi.mcf||(!fi.mold&&!am))return{skip:T('thiếu số khuôn hoặc số máy → bỏ qua','금형/설비 번호 없음 → 제외')};
 const mc=fi.mcf.toUpperCase();
+/* File check ghi nhiều máy (vd V11-1-2t hoặc V11-1-2-4t): cứ 5 mẫu liên tiếp thuộc 1 máy theo thứ tự, hết vòng thì quay lại máy đầu */
+let mcL=null,rq=0;if(fi.chk&&!/\d/.test(fi.chk)){const lm=fnm.match(MCLRE);if(lm){const sf=/T$/i.test(mc)?'T':'';const L=lm[1].split('-').map(x=>x.charAt(0)).filter(x=>/[1-8]/.test(x)).map(x=>x+sf);if(L.length)mcL=L}}
+const mcX=()=>mcL?mcL[Math.floor(rq++/5)%mcL.length]:mc;
 /* ---- Spec (Max/Min/Nominal) từ sheet Auto Data = nền giữ nguyên; bố cục Front và Rear khác nhau ---- */
 const readSpec=()=>{const{rg,c}=A,lw=(r,k)=>String(c(r,k)==null?'':c(r,k)).trim().toLowerCase();
 let hr=-1,cMax=-1,cMin=-1,cNom=-1,cSL=-1;
@@ -591,7 +595,7 @@ const cnt=cd=>cd.filter(d=>hs.has(nz(d[0]))).length;let bn=cnt(dims);[SPEC[p],SP
 const key=sg(dims);let src=SIG[key];if(src==null){src=DIMS.push(dims)-1;SIG[key]=src;SRC[src]=(p?'Rear':'Front')+' · Auto'}
 const rows=[];let bad=0;const q2=n=>String(n).padStart(2,'0');
 const ptv=(c,r,M)=>{if(!M||!M.length)return null;const o={};M.forEach(([g,i,k])=>{const v=nu(c(r,k));if(v!=null){const a=o[g]||(o[g]=[]);while(a.length<i-1)a.push(null);a[i-1]=round4(v)}});return o},ptm=(c,hr,rg)=>{const M=[];for(let k=0;k<=rg.e.c;k++){const m2=String(c(hr,k)==null?'':c(hr,k)).trim().match(/^([A-Za-z0-9]+)_Pts\((\d+)\)$/);if(m2)M.push([m2[1].toUpperCase(),+m2[2],k])}return M};
-const push=(o,t,vals,pt)=>{const ca=fi.ca!=null?fi.ca:(t[2]>=7&&t[2]<19?0:1),dN=ca==1&&t[2]<7&&!fi.date?sd(t[0],-1):t[0];rows.push([p,fi.date||dN,ca,mc,o=='OK'?1:0,src,vals,t[0]+' '+t[1],fi.mold||'',pt||null,fi.mdate||fi.date||dN,fi.pdate?1:0,fi.chk||'']) };
+const push=(o,t,vals,pt)=>{const ca=fi.ca!=null?fi.ca:(t[2]>=7&&t[2]<19?0:1),dN=ca==1&&t[2]<7&&!fi.date?sd(t[0],-1):t[0];rows.push([p,fi.date||dN,ca,mcX(),o=='OK'?1:0,src,vals,t[0]+' '+t[1],fi.mold||'',pt||null,fi.mdate||fi.date||dN,fi.pdate?1:0,fi.chk||'']) };
 const fb=ix=>{if(!fi.date)return null;const h0=fi.ca==1?20:8;return[fi.date,q2(h0)+':'+q2(Math.floor(ix/60)%60)+':'+q2(ix%60),h0]};
 /* ---- Nguồn chính: sheet Data (mỗi hàng 1 mẫu: A = OK/NG, D = Date/Time, E… = giá trị theo tên cột) ---- */
 if(D){const{rg,c}=D;let hD=-1;for(let r=0;r<=Math.min(rg.e.r,8);r++){if(String(c(r,0)==null?'':c(r,0)).toLowerCase().replace(/[\s\/]/g,'')=='okng'){hD=r;break}}

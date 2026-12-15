@@ -258,7 +258,7 @@ h1{grid-column:1;grid-row:1;font-size:14px;line-height:1.2;margin:0}
 .kp>.k,.kp>.k:nth-child(n+4){grid-column:auto;padding:6px 8px}
 .k b{font-size:26px;line-height:1.15}.k .l,.k .s{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
-#bov.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+#bov.on,#ngo.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .ovc{display:flex;flex-wrap:wrap;gap:6px 14px;margin:6px 0 2px;align-items:center}.ovc>div{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 #fb.ovm>.fg:first-child{display:none}#fb .ovc{flex:0 0 100%;width:100%;margin:2px 0 0;padding-top:6px;border-top:1px solid var(--bd)}
 .ovd{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
@@ -278,7 +278,7 @@ h1{grid-column:1;grid-row:1;font-size:14px;line-height:1.2;margin:0}
 .ngs th.tc{line-height:1.2;padding:2px 4px;font-size:11px;height:auto}.ngs th.tc b{font-size:12px}.ngs tr.h2 th.tc{height:auto}.ngs td:not(:nth-child(-n+4)){padding:3px 5px;font-size:12px}
 </style></head><body>
 <main>
-<div class="top"><div><h1 data-t="AUTO MACHINE · Báo cáo chất lượng V710|AUTO MACHINE · V710 품질 리포트"></h1><div class="sub" id="rng"></div><div class="sub" id="lupd"></div><div class="sub" id="lsu"></div></div><div class="tb"><button id="bscan" class="ibn" title="Quét dữ liệu / 데이터 스캔" aria-label="Quét dữ liệu" data-t="⟳|⟳"></button><button id="bup" class="ibn" title="Lưu: tải xuống bản dữ liệu hiện tại để gửi máy khác / 현재 데이터 저장(다운로드)" aria-label="Lưu dữ liệu" data-t="💾|💾"></button><button id="bov" class="ibn" data-t="📈|📈" title="Tổng quan: biểu đồ theo mốc thời gian / 개요: 기간별 추이" aria-label="Tổng quan"></button><button id="gup" data-t="⚙ Cập nhật|⚙ 업데이트"></button><button id="thm" class="ibn" type="button"></button><div class="lg" id="lg"><button data-l="vi">Tiếng Việt</button><button data-l="ko">한국어</button></div></div></div>
+<div class="top"><div><h1 data-t="AUTO MACHINE · Báo cáo chất lượng V710|AUTO MACHINE · V710 품질 리포트"></h1><div class="sub" id="rng"></div><div class="sub" id="lupd"></div><div class="sub" id="lsu"></div></div><div class="tb"><button id="bscan" class="ibn" title="Quét dữ liệu / 데이터 스캔" aria-label="Quét dữ liệu" data-t="⟳|⟳"></button><button id="bup" class="ibn" title="Lưu: tải xuống bản dữ liệu hiện tại để gửi máy khác / 현재 데이터 저장(다운로드)" aria-label="Lưu dữ liệu" data-t="💾|💾"></button><button id="bov" class="ibn" data-t="📈|📈" title="Tổng quan: biểu đồ theo mốc thời gian / 개요: 기간별 추이" aria-label="Tổng quan"></button><button id="ngo" class="ibn" type="button" data-t="📋|📋" title="Thống kê cây NG (chi tiết)" aria-label="NG"></button><button id="gup" data-t="⚙ Cập nhật|⚙ 업데이트"></button><button id="thm" class="ibn" type="button"></button><div class="lg" id="lg"><button data-l="vi">Tiếng Việt</button><button data-l="ko">한국어</button></div></div></div>
 <div class="kp" id="ovk" style="display:none"></div>
 <div class="kp" id="kp"></div>
 <div class="kp2" id="kp2"></div>
@@ -291,7 +291,6 @@ h1{grid-column:1;grid-row:1;font-size:14px;line-height:1.2;margin:0}
 <div class="card" style="margin-top:12px"><div class="ch"><h2 id="ovmh"></h2></div><div class="ovc" id="ovmc"></div><div class="sc" id="ovmt"></div></div>
 </div>
 <div id="ov">
-<div class="ngob"><button id="ngo" type="button" class="lotbt"></button></div>
 <div class="lay">
 <div class="lc">
 <div class="g2 w2 ra">
@@ -411,7 +410,7 @@ $('kp2').innerHTML=n?[
 bk('',T('Máy có lỗi','불량 발생 설비'),M.filter(m=>m.ng).length+'<small>/'+M.length+'</small>',T('máy có ≥1 mẫu NG','NG 1건 이상')),
 bk('',T('Máy lỗi cao nhất','최고 불량 설비'),mx?mx.mc:'–',mx?(st.p?'':mx.pt+' · ')+pc(mx.e)+' ('+mx.ng+'/'+mx.n+')':need,'ng'),
 bk('',T('Ngày lỗi cao nhất','최고 불량 일자'),dx?dm(dx.k):'–',dx?pc(dx.e)+' ('+dx.ng+'/'+dx.n+')':need,'ng')].join(''):'';
-const mv=st.det&&st.mc.length==1;if(mv)st.ngo=0;const nv=!!st.ngo&&!mv;$('ngo').textContent='📋 '+T('Thống kê cây NG (chi tiết) →','NG 개체 통계 (상세) →');document.body.classList.toggle('ngw',!!((mv&&st.ngm)||nv));$('ov').style.display=(mv||nv)?'none':'';$('mp').style.display=(mv||nv)?'':'none';$('kp2').style.display=(mv||nv)?'none':'';
+const mv=st.det&&st.mc.length==1;if(mv)st.ngo=0;const nv=!!st.ngo&&!mv;$('ngo').title=T('Thống kê cây NG (chi tiết)','NG 개체 통계 (상세)');$('ngo').classList.toggle('on',nv);document.body.classList.toggle('ngw',!!((mv&&st.ngm)||nv));$('ov').style.display=(mv||nv)?'none':'';$('mp').style.display=(mv||nv)?'':'none';$('kp2').style.display=(mv||nv)?'none':'';
 if(mv){mpage(V,st.mc[0]);updUi();return}
 if(nv){ngoPage(V);updUi();return}
 clrCh('mt');$('mp').innerHTML='';
@@ -958,7 +957,7 @@ h+=`<div class="dts">${SRC[s]}<span class="sub">${Vs.length} ${T('mẫu','샘플
 const onlyNg=st.ngm&&srcs.length;box.innerHTML=HH+(onlyNg?ngMatrix(V,srcs):h);if(!onlyNg){balMp();jobs.forEach(f=>later(f))}}
 
 document.addEventListener('click',e=>{if(e.target.closest('[data-ngx]'))ngExcel().catch(er=>alert(er.message||er))});
-$('ngo').onclick=()=>{st.ngo=1;render();scrollTo(0,0)};
+$('ngo').onclick=()=>{const was=OVV;if(was)$('bov').click();st.ngo=(!was&&st.ngo)?0:1;st.det=0;render();scrollTo(0,0)};
 $('mp').onclick=e=>{if(e.target.closest('[data-zt]')){ZOPEN=!ZOPEN;document.querySelectorAll('#mp tr.zr').forEach(x=>{x.hidden=!ZOPEN});document.querySelectorAll('#mp .zl').forEach(x=>{x.textContent=zlab(+x.dataset.n)});return}if(e.target.closest('[data-lotx]')){st.lot=null;render();return}if(e.target.closest('[data-ngm]')){st.ngm=st.ngm?0:1;render();return}if(e.target.closest('[data-ngoback]')){st.ngo=0;render();scrollTo(0,0);return}if(e.target.closest('[data-back]')){const L=st.lot;st.lot=null;st.mc=L?L.pm:[];st.det=0;render();scrollTo(0,0)}};
 document.addEventListener('click',e=>{const r=e.target.closest('.hr[data-mk],#tm tr[data-mk]');if(!r)return;const k=r.dataset.mk;st.mc=[k];st.det=0;st.p=k[0]=='F'?'Front':'Rear';render();scrollTo(0,0)});
 function tt(){const u=$('upb').style.display=='none',n=$('note').style.display=='none';$('upcc').title=T(u?'Mở rộng':'Thu gọn',u?'펼치기':'접기');$('ncc').title=T(n?'Mở rộng':'Thu gọn',n?'펼치기':'접기')}

@@ -436,9 +436,9 @@ const ymax=Math.max(10,Math.ceil(Math.max(avg,...Dd.map(d=>d.e),1)*1.15/10)*10),
 mk('c3',{type:'line',data:{labels:days.map(dm),datasets:[
 {label:T('Tỷ lệ lỗi %','불량률 %'),data:days.map(k=>dmp[k]?+dmp[k].e.toFixed(1):null),borderColor:css('--ng'),backgroundColor:css('--ng'),borderWidth:2,tension:0,spanGaps:true,pointRadius:4,pointBackgroundColor:days.map(k=>dmp[k]&&dmp[k].n<MIN?'#9aa4b2':css('--ng'))},
 {label:'TB',data:days.map(()=>+avg.toFixed(1)),borderColor:css('--mu'),borderDash:[5,4],borderWidth:1.2,pointRadius:0}]},
-options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{if(c.datasetIndex)return 'TB '+avg.toFixed(1)+'%';const d=dmp[days[c.dataIndex]];return d?pc(d.e)+' ('+d.ng+'/'+d.n+')':''}}}},
+options:{maintainAspectRatio:false,layout:{padding:{top:16,right:8}},interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{if(c.datasetIndex)return 'TB '+avg.toFixed(1)+'%';const d=dmp[days[c.dataIndex]];return d?pc(d.e)+' ('+d.ng+'/'+d.n+')':''}}}},
 scales:{y:{min:0,max:ymax,ticks:{stepSize:ymax/4,callback:v=>Math.round(v)+'%'}},x:{grid:{display:false},ticks:{maxRotation:0,autoSkip:true,color:c=>days[c.index]&&wkd(days[c.index])?css('--ng'):css('--mu')}}}},
-plugins:[{id:'tb',afterDatasetsDraw(c){const y=c.scales.y.getPixelForValue(avg),a=c.chartArea,g=c.ctx;g.save();g.fillStyle=css('--mu');g.font='12px system-ui,sans-serif';g.textAlign='right';g.fillText('TB '+avg.toFixed(1)+'%',a.right,y-6);g.restore()}}]});
+plugins:[ovPlug(true,false),{id:'tb',afterDatasetsDraw(c){const y=c.scales.y.getPixelForValue(avg),a=c.chartArea,g=c.ctx;g.save();g.fillStyle=css('--mu');g.font='12px system-ui,sans-serif';g.textAlign='right';g.fillText('TB '+avg.toFixed(1)+'%',a.right,y-6);g.restore()}}]});
 CDATA.c3=()=>({h:[T('Ngày','일자'),T('Mẫu','수량'),'OK','NG',T('Lỗi %','불량률 %')],r:days.filter(k=>dmp[k]).map(k=>{const d=dmp[k];return[dm(k),d.n,d.ok,d.ng,{v:d.e.toFixed(1)+'%',ng:d.n>=MIN&&d.e>avg}]}),note:'TB '+avg.toFixed(1)+'%'});
 const KM={};V.forEach(r=>{(KM[r.k]=KM[r.k]||new Set()).add(r.kh)});const kmS=k=>[...(KM[k]||[])].filter(Boolean).sort(num).join(', ')||T('Chưa ghi','미기재');
 const pb=(v,c)=>`<span class="rb"><i style="width:${Math.min(100,v)}%;background:${c}"></i></span>`;

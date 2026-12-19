@@ -346,7 +346,7 @@ let JC={};const jigOf=k=>JC[k]||(JC[k]=/t$/i.test(k)||/jig/i.test(noteOf(k))?'NE
 let DL,WL,ML,YL;const LAT={d:'',w:'',m:'',y:''};
 function idx(){const o={...LAT},td=new Date().toISOString().slice(0,10);DL=uniq(R.map(r=>r.d)).sort().reverse();WL=uniq(R.map(r=>wkOf(r.d))).sort().reverse();ML=uniq(R.map(r=>r.d.slice(0,7))).sort().reverse();YL=uniq(R.map(r=>r.d.slice(0,4))).sort().reverse();if(!DL.length){DL=[td];WL=[wkOf(td)];ML=[td.slice(0,7)];YL=[td.slice(0,4)]}LAT.d=DL[0];LAT.w=WL[0];LAT.m=ML[0];LAT.y=YL[0];return o}
 idx();
-const st={pm:'m',pv:{...LAT},p:'',md:'',ca:'',kh:[],mc:[],jg:'',det:0,lot:null,ck:0,ngo:0},ch={};let ddOpen='';
+const st={pm:'d',pv:{...LAT},p:'',md:'',ca:'',kh:[],mc:[],jg:'',det:0,lot:null,ck:0,ngo:0},ch={};let ddOpen='';
 const inP=r=>st.pm=='r'?(!st.pv.r||(r.d>=st.pv.r.a&&r.d<=st.pv.r.b)):st.pm=='d'?r.d===st.pv.d:st.pm=='w'?wkOf(r.d)===st.pv.w:st.pm=='y'?r.d.slice(0,4)===st.pv.y:r.d.slice(0,7)===st.pv.m;
 const fil=r=>inP(r)&&(!st.p||r.p===st.p)&&(!st.ca||r.ca===st.ca)&&(!st.kh.length||st.kh.includes(r.kh))&&(!st.mc.length||st.mc.includes(r.k))&&(!st.jg||r.jg===st.jg)&&(!st.ck||!!r.ck)&&(!st.lot||(r.pd===st.lot.k&&(!st.lot.md||r.md===st.lot.md)));
 const num=(a,b)=>a.localeCompare(b,0,{numeric:true});
@@ -366,17 +366,19 @@ const lb=t=>`<span class="sub">${t}</span>`;
 return `<div class="ovc" id="ovctl"><div>${lb(T('Chỉ số','지표'))}${bt('m',[['e',T('Tỷ lệ lỗi','불량률')],['y',T('Hiệu suất','효율')],['n',T('Số mẫu','샘플')],['g','NG']])}</div><div>${lb(T('Mốc','기간'))}${bt('g',[['d',T('Ngày','일')],['w',T('Tuần','주')],['m',T('Tháng','월')]])}</div><div>${lb(T('Chia theo','구분'))}${bt('by',[['',T('Tổng','전체')],['p',T('Loại hàng','제품')],['kh',T('Khuôn','금형')],['jg','JIG'],['ca',T('Ca','교대')]])}</div><div>${lb(T('Khoảng','범위'))}${bt('r',[['1',T('Gần đây','최근')],['2',T('Dài','장기')],['3',T('Tất cả','전체')]])}</div></div>`}
 const rgDef=()=>({a:sd(LAT.d,-6),b:LAT.d});
 function rgSeg(){const r=st.pv.r||rgDef(),ds=R.length?R.map(x=>x.d).sort():[],mn=ds[0]||'',mx=ds[ds.length-1]||'';return `<div class="seg rgs ${st.pm=='r'?'on':''}"><button data-pm="r">${T('Từ–đến','기간')}</button><input type="date" data-rg="a" value="${r.a}" min="${mn}" max="${mx}"><span>–</span><input type="date" data-rg="b" value="${r.b}" min="${mn}" max="${mx}"></div>`}
-function bar(){
+const fbSave=()=>[...document.querySelectorAll('#fb .fg,#fb .mr')].map(x=>x.scrollLeft);
+function fbRestore(v){[...document.querySelectorAll('#fb .fg,#fb .mr')].forEach((x,i)=>{if(v[i])x.scrollLeft=v[i];if(x.classList.contains('mr')&&x.scrollWidth>x.clientWidth+2){const b=x.querySelector('button[data-mk].on');if(b){const br=b.getBoundingClientRect(),xr=x.getBoundingClientRect();if(br.left<xr.left+10||br.right>xr.right-10)x.scrollLeft+=(br.left+br.right)/2-(xr.left+xr.right)/2}}})}
+function bar(){const _sv=fbSave();
 const seg=(k,lab,L)=>`<div class="seg ${st.pm==k?'on':''}"><button data-pm="${k}">${lab}</button><select data-pv="${k}">${L.map(v=>`<option value="${v}"${st.pv[k]==v?' selected':''}>${optL[k](v)}${v==LAT[k]?' ★':''}</option>`).join('')}</select></div>`;
 const tg=(k,o)=>`<div class="bt">${[['',T('Tất cả','전체')]].concat(o).map(([v,t])=>`<button data-k="${k}" data-v="${v}" class="${st[k]==v?'on':''}">${t}</button>`).join('')}</div>`;
 const dtb=`<div class="lg">${[['m',T('Ngày đo','측정일')],['p',T('Ngày SX','생산일')]].map(([v,t])=>`<button data-dt="${v}" class="${DT==v?'on':''}">${t}</button>`).join('')}</div><i class="vs"></i>`;
 const NCK=R.filter(r=>r.ck&&inP(r)).length,tgp=()=>`<div class="bt">${[['',T('Tất cả','전체')],['Front','Front'],['Rear','Rear']].map(([v,t])=>`<button data-k="p" data-v="${v}" class="${st.p==v?'on':''}">${t}</button>`).join('')}<button data-ck="1" class="ck${st.ck?' on':''}"${NCK||st.ck?'':' disabled'} title="${T('Xem dữ liệu kiểm tra (file có M7C, M5C… trong tên)','검사 데이터 보기(파일명에 M7C 등 포함)')}">Check${NCK?` <span class="sub">${NCK}</span>`:''}</button></div>`;
-const xa=['w','y','r'].includes(st.pm)||(st.pm=='m'&&st.pv.m!=LAT.m)||!!st.jg||(st.kh&&st.kh.length>0),xo=h=>'<span class="xo">'+h+'</span>',
+const xa=st.pm!='d'||!!st.jg||(st.kh&&st.kh.length>0),xo=h=>'<span class="xo">'+h+'</span>',
 fxb=`<button type="button" class="fxb${FX?' open':''}${xa&&!FX?' act':''}" data-fx="1" title="${FX?T('Thu gọn bộ lọc','필터 접기'):T('Mở rộng: Tuần · Tháng · Năm · Từ–đến · NEW/OLD · Khuôn','펼치기: 주·월·연·기간·NEW/OLD·금형')}">${FX?'◂':'▸'}</button>`;
 $('fb').classList.toggle('fxo',FX);
 $('fb').innerHTML='<div class="fg">'+dtb+seg('d',T('Ngày','일'),DL)+fxb+xo(seg('w',T('Tuần','주'),WL)+seg('m',T('Tháng','월'),ML)+seg('y',T('Năm','년'),YL)+rgSeg())+'<i class="vs"></i></div><div class="fg">'+
 tgp()+tg('ca',[['Ngày',T('☀ Ngày','☀ 주간')],['Đêm',T('☾ Đêm','☾ 야간')]])+xo(tg('jg',[['NEW','NEW'],['OLD','OLD']]).replace('class="bt"','class="bt" title="JIG"')+
-dd('kh',T('Khuôn','금형'),T(' khuôn',' 금형'),khl))+'</div>'+mrow()+(OVV?ovCtl():'')}
+dd('kh',T('Khuôn','금형'),T(' khuôn',' 금형'),khl))+'</div>'+mrow()+(OVV?ovCtl():'');fbRestore(_sv)}
 $('fb').onclick=e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.fx){FX=!FX;bar();return}
 if(b.dataset.ck){st.ck=st.ck?0:1;CKM=st.ck;st.mc=[];st.det=0;render();return}

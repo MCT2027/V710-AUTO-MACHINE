@@ -234,6 +234,9 @@ h1{font-size:16px;line-height:1.25}.top{gap:6px;margin-bottom:6px}.top .sub{font
 .ur input[type=text]{min-width:0;flex:1 1 100%}
 .pp{width:min(320px,86vw)}
 }
+/* bộ lọc: nhóm phụ (.xo) gom vào mũi tên mở rộng trên điện thoại */
+.xo{display:contents}.fxb{display:none!important}
+@media(max-width:700px){#fb .fxb{display:inline-flex!important;align-items:center;justify-content:center;min-width:38px;font-weight:700}#fb .fxb.act{background:var(--ac);color:#fff;border-color:var(--ac)}#fb:not(.fxo) .xo{display:none}#fb .xo>*{flex:0 0 auto}#fb.fxo .fg{flex-wrap:wrap;overflow:visible}#fb:not(.fxo) .fg:nth-child(2){gap:3px}#fb:not(.fxo) .fg:nth-child(2) .bt{gap:3px}#fb:not(.fxo) .fg:nth-child(2) button{padding:2px 4px;font-size:11.5px}}
 @media(max-width:700px){
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 6px;align-items:center;margin-bottom:4px}
 .top>div:first-child{display:contents}
@@ -357,7 +360,7 @@ const num2=(a,b)=>num(a.slice(2),b.slice(2));
 function mrow(){if(!st.p&&!st.mc.length&&!st.ck)return'';const mm=R.filter(r=>inP(r)&&(!st.p||r.p===st.p)&&(!st.ck||!!r.ck)),bd={},ct={};mm.forEach(r=>{if(r.ck)(ct[r.k]=ct[r.k]||new Set()).add(r.ck)});mm.forEach(r=>{if(!r.ok)bd[r.k]=1});
 const gp=pt=>{if(st.p&&st.p!=pt)return'';const ks=uniq(mm.filter(r=>r.p==pt).map(r=>r.k)).sort(num2);return ks.length?`<div class="mg"><span>${pt}</span>${ks.map(k=>`<button data-mk="${k}"${ct[k]?` title="${[...ct[k]].join(', ')}"`:''} class="${st.mc.length==1&&st.mc[0]==k?'on':''}">${k.slice(2)}${bd[k]?'<i class="nd"></i>':''}</button>`).join('')}</div>`:''};
 return `<div class="mr"><span class="sub">${T('Máy','설비')}</span><button data-mk="" class="${st.mc.length?'':'on'}">${T('Tất cả máy','전체 설비')}</button>${gp('Front')}${gp('Rear')}<button data-det="1" class="ib${st.det?' on':''}" title="${T('Xem chi tiết máy đang chọn','선택한 설비 상세 보기')}"${st.mc.length==1?'':' disabled'}>→</button></div>`}
-let OVV=false;
+let OVV=false,FX=false;
 function ovCtl(){const bt=(k,L)=>`<div class="bt">${L.map(([v,t])=>`<button data-ov="${k}" data-v="${v}" class="${OVS[k]==v?'on':''}">${t}</button>`).join('')}</div>`;
 const lb=t=>`<span class="sub">${t}</span>`;
 return `<div class="ovc" id="ovctl"><div>${lb(T('Chỉ số','지표'))}${bt('m',[['e',T('Tỷ lệ lỗi','불량률')],['y',T('Hiệu suất','효율')],['n',T('Số mẫu','샘플')],['g','NG']])}</div><div>${lb(T('Mốc','기간'))}${bt('g',[['d',T('Ngày','일')],['w',T('Tuần','주')],['m',T('Tháng','월')]])}</div><div>${lb(T('Chia theo','구분'))}${bt('by',[['',T('Tổng','전체')],['p',T('Loại hàng','제품')],['kh',T('Khuôn','금형')],['jg','JIG'],['ca',T('Ca','교대')]])}</div><div>${lb(T('Khoảng','범위'))}${bt('r',[['1',T('Gần đây','최근')],['2',T('Dài','장기')],['3',T('Tất cả','전체')]])}</div></div>`}
@@ -368,10 +371,14 @@ const seg=(k,lab,L)=>`<div class="seg ${st.pm==k?'on':''}"><button data-pm="${k}
 const tg=(k,o)=>`<div class="bt">${[['',T('Tất cả','전체')]].concat(o).map(([v,t])=>`<button data-k="${k}" data-v="${v}" class="${st[k]==v?'on':''}">${t}</button>`).join('')}</div>`;
 const dtb=`<div class="lg">${[['m',T('Ngày đo','측정일')],['p',T('Ngày SX','생산일')]].map(([v,t])=>`<button data-dt="${v}" class="${DT==v?'on':''}">${t}</button>`).join('')}</div><i class="vs"></i>`;
 const NCK=R.filter(r=>r.ck&&inP(r)).length,tgp=()=>`<div class="bt">${[['',T('Tất cả','전체')],['Front','Front'],['Rear','Rear']].map(([v,t])=>`<button data-k="p" data-v="${v}" class="${st.p==v?'on':''}">${t}</button>`).join('')}<button data-ck="1" class="ck${st.ck?' on':''}"${NCK||st.ck?'':' disabled'} title="${T('Xem dữ liệu kiểm tra (file có M7C, M5C… trong tên)','검사 데이터 보기(파일명에 M7C 등 포함)')}">Check${NCK?` <span class="sub">${NCK}</span>`:''}</button></div>`;
-$('fb').innerHTML='<div class="fg">'+dtb+seg('d',T('Ngày','일'),DL)+seg('w',T('Tuần','주'),WL)+seg('m',T('Tháng','월'),ML)+seg('y',T('Năm','년'),YL)+rgSeg()+'<i class="vs"></i></div><div class="fg">'+
-tgp()+tg('ca',[['Ngày',T('☀ Ngày','☀ 주간')],['Đêm',T('☾ Đêm','☾ 야간')]])+tg('jg',[['NEW','NEW'],['OLD','OLD']]).replace('class="bt"','class="bt" title="JIG"')+
-dd('kh',T('Khuôn','금형'),T(' khuôn',' 금형'),khl)+'</div>'+mrow()+(OVV?ovCtl():'')}
+const xa=['w','y','r'].includes(st.pm)||(st.pm=='m'&&st.pv.m!=LAT.m)||!!st.jg||(st.kh&&st.kh.length>0),xo=h=>'<span class="xo">'+h+'</span>',
+fxb=`<button type="button" class="fxb${FX?' open':''}${xa&&!FX?' act':''}" data-fx="1" title="${FX?T('Thu gọn bộ lọc','필터 접기'):T('Mở rộng: Tuần · Tháng · Năm · Từ–đến · NEW/OLD · Khuôn','펼치기: 주·월·연·기간·NEW/OLD·금형')}">${FX?'◂':'▸'}</button>`;
+$('fb').classList.toggle('fxo',FX);
+$('fb').innerHTML='<div class="fg">'+dtb+seg('d',T('Ngày','일'),DL)+fxb+xo(seg('w',T('Tuần','주'),WL)+seg('m',T('Tháng','월'),ML)+seg('y',T('Năm','년'),YL)+rgSeg())+'<i class="vs"></i></div><div class="fg">'+
+tgp()+tg('ca',[['Ngày',T('☀ Ngày','☀ 주간')],['Đêm',T('☾ Đêm','☾ 야간')]])+xo(tg('jg',[['NEW','NEW'],['OLD','OLD']]).replace('class="bt"','class="bt" title="JIG"')+
+dd('kh',T('Khuôn','금형'),T(' khuôn',' 금형'),khl))+'</div>'+mrow()+(OVV?ovCtl():'')}
 $('fb').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.fx){FX=!FX;bar();return}
 if(b.dataset.ck){st.ck=st.ck?0:1;CKM=st.ck;st.mc=[];st.det=0;render();return}
 if(b.dataset.dt){if(DT!=b.dataset.dt){DT=b.dataset.dt;try{localStorage.setItem('v710dt',DT)}catch(x){}srt();idx();st.pv={...LAT};render()}return}
 if(b.dataset.det){if(st.mc.length==1){st.det=st.det?0:1;render();scrollTo(0,0)}return}

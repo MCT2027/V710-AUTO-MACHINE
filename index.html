@@ -288,7 +288,7 @@ h1{grid-column:1/-1;grid-row:1;font-size:15px;line-height:1.25;margin:0;white-sp
 
 /* PC: đầu trang gọn + trang tự co để thấy đủ các bảng trong 1 màn hình */
 @media(min-width:1400px){
-.top>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px}.top>div:first-child>h1{flex:0 0 100%}
+.top{flex-wrap:nowrap;align-items:flex-start}.top>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px;flex:1 1 0;min-width:0}.top>div:first-child>h1{flex:0 0 100%}.top>.tb{flex:none;flex-wrap:nowrap}.top .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .g2.m3 .cv.s{height:var(--cs,260px)!important;min-height:120px!important}
 .g2.m3 .cv.t,.g2.m3 .cv.gm{height:var(--cs,260px)!important}
 }

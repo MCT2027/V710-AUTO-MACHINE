@@ -163,7 +163,7 @@ body.ngw main{max-width:none}
 .ngs th,.ngs td{padding:3px 8px;text-align:right;border-bottom:1px solid var(--bd);border-right:1px solid var(--bd);background:var(--card)}
 .ngs thead th{position:sticky;z-index:3;text-align:center}
 .ngs tr.h1 th{top:0;height:26px}.ngs tr.h2 th{top:26px;height:26px}
-.ngs th.ngh,.ngs td.ngc{background:#f8c9cf;color:#b3261e;font-weight:700}.ngs th.okh{background:#d6f0e0;color:#12703f;font-weight:700}.nsel{display:inline-flex;gap:0;margin-left:auto;margin-right:8px}.nsel button{padding:2px 12px;min-height:26px;border-radius:0;border:1px solid var(--bd,#888)}.nsel button:first-child{border-radius:8px 0 0 8px}.nsel button:last-child{border-radius:0 8px 8px 0}.nsel button+button{margin-left:-1px}.nsel button.on{background:var(--ac,#3b82f6);color:#fff;border-color:var(--ac,#3b82f6)}
+.ngs th.ngh,.ngs td.ngc{background:#f8c9cf;color:#b3261e;font-weight:700}
 .ngs th.tc{font-weight:500;font-size:11.5px}
 .ngs td.nm{text-align:left;font-weight:600}
 .ngs tr.zb td{cursor:pointer;user-select:none}.ngs tr.zb td.zbt{min-width:402px;max-width:402px;text-align:left;font-weight:600;color:var(--ac);background:var(--card)}.ngs tr.zb td.zbf{position:static;min-width:0;max-width:none;background:var(--card)}.ngs tr.zb:hover td{filter:brightness(.97)}
@@ -234,20 +234,16 @@ h1{font-size:16px;line-height:1.25}.top{gap:6px;margin-bottom:6px}.top .sub{font
 .ur input[type=text]{min-width:0;flex:1 1 100%}
 .pp{width:min(320px,86vw)}
 }
-/* bộ lọc: nhóm phụ (.xo) gom vào mũi tên mở rộng trên điện thoại */
-.xo{display:contents}.fxb{display:none!important}
-@media(max-width:700px){#fb .fxb{display:inline-flex!important;align-items:center;justify-content:center;min-width:38px;font-weight:700}#fb .fxb.act{background:var(--ac);color:#fff;border-color:var(--ac)}#fb:not(.fxo) .xo{display:none}#fb .xo>*{flex:0 0 auto}#fb.fxo .fg{flex-wrap:wrap;overflow:visible}#fb:not(.fxo) .fg:nth-child(2){gap:3px}#fb:not(.fxo) .fg:nth-child(2) .bt{gap:3px}#fb:not(.fxo) .fg:nth-child(2) button{padding:2px 4px;font-size:11.5px}}
 @media(max-width:700px){
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 6px;align-items:center;margin-bottom:4px}
 .top>div:first-child{display:contents}
-h1{grid-column:1/-1;grid-row:1;font-size:15px;line-height:1.25;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tb{grid-column:1/-1;grid-row:2;width:100%;gap:5px;flex-wrap:nowrap;margin:3px 0 2px}
-.tb>*{flex:1 1 0;min-width:0}.tb>.lg{display:flex}.tb>.lg button{width:100%}
+h1{grid-column:1;grid-row:1;font-size:14px;line-height:1.2;margin:0}
+.tb{grid-column:2;grid-row:1;width:auto;gap:4px;flex-wrap:nowrap}
 .top .sub{grid-column:1/-1;font-size:10.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #lsu:empty{display:none}
-.tb .ibn{min-width:0;width:100%;height:36px;padding:0;font-size:17px}
-#gup{width:100%;height:36px;padding:0;font-size:0}#gup::before{content:'⚙';font-size:17px}
-#lg button{min-height:36px}
+.tb .ibn{min-width:30px;height:30px;padding:0 6px;font-size:14px}
+#gup{width:30px;height:30px;padding:0;font-size:0}#gup::before{content:'⚙';font-size:15px}
+#lg button{min-height:30px}
 .kp{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:5px}
 .kp>.k,.kp>.k:nth-child(n+4){grid-column:auto;padding:4px 5px;border-radius:8px}
 .k b{font-size:17px;margin:0;line-height:1.15}.k b small{font-size:10px}
@@ -281,21 +277,10 @@ h1{grid-column:1/-1;grid-row:1;font-size:15px;line-height:1.25;margin:0;white-sp
 .rgs{align-items:center;gap:4px;padding-right:4px}.rgs button{border:0}.rgs input{font:inherit;font-size:12px;background:transparent;color:inherit;border:0;border-bottom:1px solid var(--bd);width:112px;padding:2px 2px}.rgs.on{border-color:var(--ac)}
 .ngs th.tc{line-height:1.2;padding:2px 4px;font-size:11px;height:auto}.ngs th.tc b{font-size:12px}.ngs tr.h2 th.tc{height:auto}.ngs td:not(:nth-child(-n+4)){padding:3px 5px;font-size:12px}
 
-.bar3{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:0 0 12px}.bar3>.card{flex:0 1 auto;margin:0!important;padding:8px 14px}.bar3>.card:has(#upb:not([style*=none])),.bar3>.card:has(details[open]),.bar3>.card:has(#note:not([style*=none])){flex:1 1 100%}.bar3 #upc .uph{flex-wrap:nowrap;white-space:nowrap}.bar3 #upc .uph .sub{overflow:hidden;text-overflow:ellipsis;max-width:46vw}.bar3 summary{white-space:nowrap}@media(max-width:700px){.bar3>.card{flex:1 1 100%}}
-@media(min-width:1400px){html.ft1 .g2 th,html.ft1 .g2 td{padding-top:3px!important;padding-bottom:3px!important}html.ft1 .g2 .card{padding-top:10px!important;padding-bottom:10px!important}html.ft2 .g2 th,html.ft2 .g2 td{padding-top:1px!important;padding-bottom:1px!important;font-size:.93em}html.ft2 .g2 .card{padding-top:7px!important;padding-bottom:7px!important}html.ft2 .g2 h2{margin-bottom:4px!important}}
 /* cỡ chữ cho màn hình rộng */@media(min-width:1800px){body{font-size:15.5px}h1{font-size:24.5px}.sub{font-size:13.5px}.kp2 .k b{font-size:24.5px}.mg>span{font-size:13.5px}.k .l{font-size:14px}.k b{font-size:42.5px}.k b small{font-size:20px}.k .s{font-size:13.5px}.seg select{font-size:14.5px}.pn .ac button{font-size:13.5px}button{font-size:14.5px}h2{font-size:17px}table{font-size:14.5px}th{font-size:13.5px}.tag{font-size:13px}summary{font-size:14.5px}.th h2{font-size:18px}.uph .cl{font-size:14.5px}.ur select{font-size:14.5px}.hr{font-size:14.5px}.mph h2{font-size:20px}.mct{font-size:14.5px}.ib{font-size:15.5px}.k b{font-size:36px}.lc table{font-size:14px}#dk table{font-size:13.5px}details.nt>summary{font-size:13.5px}.ra h2{font-size:19px}.ra #tm table,.ra #dk table{font-size:15.5px}.ra #tm th,.ra #dk th{font-size:14px}h1{font-size:22.5px}.k b{font-size:29px}.k b small{font-size:17px}.k .l,.k .s{font-size:13.5px}details.nt>summary{font-size:13.5px}.g2.ra.dn1 #tm table,.g2.ra.dn1 #dk table{font-size:14.5px}.g2.ra.dn2 #tm table,.g2.ra.dn2 #dk table{font-size:13.5px}.g2.ra.dn3 #tm table,.g2.ra.dn3 #dk table{font-size:12.5px}.g2.ra.dn2 #tm .tag{font-size:12px}.sb{font-size:14.5px}#lsu button{font-size:13.5px}.tb .ibn{font-size:19px}.ngs table{font-size:14px}.ngs th.tc{font-size:13px}.dar{font-size:12.5px}.dsr td{font-size:13.5px}.cdb{font-size:11px}.cdp table{font-size:13px}.lotb{font-size:12.5px}.lotbt{font-size:13.5px}.stb{font-size:12.5px}.stt{font-size:13.5px}#fb button{font-size:13.5px}#fb .seg select{font-size:13.5px}#lg button::after{font-size:20px}.shb{font-size:13.5px}.dgh{font-size:17px}.dgctl{font-size:13.5px}.dgctl button{font-size:13.5px}.dgctl input{font-size:13.5px}.dgv{font-size:11px}.dgx{font-size:11px}.dgn{font-size:10px}.rgs input{font-size:13.5px}.ngs th.tc{font-size:12.5px}.ngs th.tc b{font-size:13.5px}.ngs td:not(:nth-child(-n+4)){font-size:13.5px}}@media(min-width:2300px){body{font-size:17.5px}h1{font-size:27.5px}.sub{font-size:15px}.kp2 .k b{font-size:27.5px}.mg>span{font-size:15px}.k .l{font-size:15.5px}.k b{font-size:47.5px}.k b small{font-size:22.5px}.k .s{font-size:15px}.seg select{font-size:16px}.pn .ac button{font-size:15px}button{font-size:16px}h2{font-size:19px}table{font-size:16px}th{font-size:15px}.tag{font-size:14.5px}summary{font-size:16px}.th h2{font-size:20px}.uph .cl{font-size:16px}.ur select{font-size:16px}.hr{font-size:16px}.mph h2{font-size:22.5px}.mct{font-size:16px}.ib{font-size:17.5px}.k b{font-size:40px}.lc table{font-size:15.5px}#dk table{font-size:15px}details.nt>summary{font-size:15px}.ra h2{font-size:21px}.ra #tm table,.ra #dk table{font-size:17.5px}.ra #tm th,.ra #dk th{font-size:15.5px}h1{font-size:25px}.k b{font-size:32.5px}.k b small{font-size:19px}.k .l,.k .s{font-size:15px}details.nt>summary{font-size:15px}.g2.ra.dn1 #tm table,.g2.ra.dn1 #dk table{font-size:16px}.g2.ra.dn2 #tm table,.g2.ra.dn2 #dk table{font-size:15px}.g2.ra.dn3 #tm table,.g2.ra.dn3 #dk table{font-size:14px}.g2.ra.dn2 #tm .tag{font-size:13px}.sb{font-size:16px}#lsu button{font-size:15px}.tb .ibn{font-size:21px}.ngs table{font-size:15.5px}.ngs th.tc{font-size:14.5px}.dar{font-size:14px}.dsr td{font-size:15px}.cdb{font-size:12.5px}.cdp table{font-size:14.5px}.lotb{font-size:14px}.lotbt{font-size:15px}.stb{font-size:14px}.stt{font-size:15px}#fb button{font-size:15px}#fb .seg select{font-size:15px}#lg button::after{font-size:22.5px}.shb{font-size:15px}.dgh{font-size:19px}.dgctl{font-size:15px}.dgctl button{font-size:15px}.dgctl input{font-size:15px}.dgv{font-size:12.5px}.dgx{font-size:12.5px}.dgn{font-size:11px}.rgs input{font-size:15px}.ngs th.tc{font-size:14px}.ngs th.tc b{font-size:15px}.ngs td:not(:nth-child(-n+4)){font-size:15px}}
-/* màn hình rộng: chiều cao biểu đồ tăng theo bề ngang để không bị dẹp */
-@media(min-width:1500px){.cv.s{height:clamp(260px,14.5vw,440px)}.cv.t{height:clamp(300px,15vw,460px)}.cv.gm{height:clamp(270px,14vw,420px)}.cv.m{height:clamp(150px,7.5vw,230px)}}
-
-/* PC: đầu trang gọn + trang tự co để thấy đủ các bảng trong 1 màn hình */
-@media(min-width:1400px){
-.top{flex-wrap:nowrap;align-items:flex-start}.top>div:first-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 18px;flex:1 1 0;min-width:0}.top>div:first-child>h1{flex:0 0 100%}.top>.tb{flex:none;flex-wrap:nowrap}.top .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.g2.m3 .cv.s{height:var(--cs,260px)!important;min-height:120px!important}
-.g2.m3 .cv.t,.g2.m3 .cv.gm{height:var(--cs,260px)!important}
-}
 </style></head><body>
 <main>
-<div class="top"><div><h1 data-t="AUTO MACHINE · Báo cáo chất lượng V710|AUTO MACHINE · V710 품질 리포트"></h1><div class="sub" id="rng"></div><div class="sub" id="lupd"></div><div class="sub" id="lsu"></div></div><div class="tb"><button id="bscan" class="ibn" title="Quét dữ liệu / 데이터 스캔" aria-label="Quét dữ liệu" data-t="⟳|⟳"></button><button id="bup" class="ibn" title="Lưu: tải xuống bản dữ liệu hiện tại để gửi máy khác / 현재 데이터 저장(다운로드)" aria-label="Lưu dữ liệu" data-t="💾|💾"></button><button id="bov" class="ibn" data-t="📈|📈" title="Tổng quan: biểu đồ theo mốc thời gian / 개요: 기간별 추이" aria-label="Tổng quan"></button><button id="ngo" class="ibn" type="button" data-t="📋|📋" title="Thống kê cây NG (chi tiết)" aria-label="NG"></button><button id="bchk" class="ibn" type="button" data-t="🔍|🔍" title="Kiểm tra dữ liệu: dòng trùng / dòng lỗi / 데이터 점검: 중복·오류" aria-label="Kiểm tra"></button><button id="gup" data-t="⚙ Cập nhật|⚙ 업데이트"></button><button id="thm" class="ibn" type="button"></button><button id="bcmm" class="ibn" type="button" title="Chuyển sang CMM" aria-label="CMM" onclick="v710go('cmm')">📐</button><div class="lg" id="lg"><button data-l="vi">Tiếng Việt</button><button data-l="ko">한국어</button></div></div></div>
+<div class="top"><div><h1 data-t="AUTO MACHINE · Báo cáo chất lượng V710|AUTO MACHINE · V710 품질 리포트"></h1><div class="sub" id="rng"></div><div class="sub" id="lupd"></div><div class="sub" id="lsu"></div></div><div class="tb"><button id="bscan" class="ibn" title="Quét dữ liệu / 데이터 스캔" aria-label="Quét dữ liệu" data-t="⟳|⟳"></button><button id="bup" class="ibn" title="Lưu: tải xuống bản dữ liệu hiện tại để gửi máy khác / 현재 데이터 저장(다운로드)" aria-label="Lưu dữ liệu" data-t="💾|💾"></button><button id="bov" class="ibn" data-t="📈|📈" title="Tổng quan: biểu đồ theo mốc thời gian / 개요: 기간별 추이" aria-label="Tổng quan"></button><button id="ngo" class="ibn" type="button" data-t="📋|📋" title="Thống kê cây NG (chi tiết)" aria-label="NG"></button><button id="bchk" class="ibn" type="button" data-t="🔍|🔍" title="Kiểm tra dữ liệu: dòng trùng / dòng lỗi / 데이터 점검: 중복·오류" aria-label="Kiểm tra"></button><button id="gup" data-t="⚙ Cập nhật|⚙ 업데이트"></button><button id="thm" class="ibn" type="button"></button><div class="lg" id="lg"><button data-l="vi">Tiếng Việt</button><button data-l="ko">한국어</button></div></div></div>
 <div class="kp" id="ovk" style="display:none"></div>
 <div class="kp" id="kp"></div>
 <div class="kp2" id="kp2"></div>
@@ -324,7 +309,7 @@ h1{grid-column:1/-1;grid-row:1;font-size:15px;line-height:1.25;margin:0;white-sp
 <div id="top3"></div>
 </div>
 <div id="mp" style="display:none"></div>
-<div class="bar3"><div class="card" id="upc"><div class="uph"><h2 data-t="Cập nhật dữ liệu|데이터 업데이트"></h2><button id="upcc" class="ib">▾</button><div class="sub" id="fdt"></div><div class="sub" id="fst"></div></div>
+<div class="card" id="upc" style="margin-bottom:12px"><div class="uph"><h2 data-t="Cập nhật dữ liệu|데이터 업데이트"></h2><button id="upcc" class="ib">▾</button><div class="sub" id="fdt"></div><div class="sub" id="fst"></div></div>
 <div id="upb">
 <div class="sub" data-t="Chọn thư mục chung chứa file Excel (có sheet “ Auto Data”) hoặc file CSV (dữ liệu dùng làm sheet “Auto Data”). Trang tự quét tối đa 4 cấp thư mục con (file sửa trong 30 ngày), tự quét lại khi mở trang và mỗi 5 phút (Chrome/Edge).|“ Auto Data” 시트가 있는 엑셀 파일 또는 CSV 파일(Auto Data 시트용 데이터)이 들어 있는 공유 폴더를 선택하세요. 하위 폴더 최대 4단계(최근 30일 수정 파일)를 자동으로 스캔하며, 페이지를 열 때와 5분마다 다시 스캔합니다(Chrome/Edge)."></div>
 <div class="ur"><span class="sub" data-t="Link / đường dẫn thư mục chung|공유 폴더 링크/경로"></span><input type="text" id="lk"><button id="lko" data-t="Mở link|링크 열기"></button><button id="lkc" data-t="Sao chép|복사"></button></div>
@@ -332,10 +317,10 @@ h1{grid-column:1/-1;grid-row:1;font-size:15px;line-height:1.25;margin:0;white-sp
 <input type="file" id="ff" multiple accept=".xlsx,.xlsm,.xls,.csv" hidden><input type="file" id="fd" webkitdirectory multiple hidden></div>
 <div class="ur"><span class="sub" data-t="Tự động quét (khi mở trang và theo chu kỳ)|자동 스캔(열 때 및 주기적으로)"></span><select id="fiv"><option value="1">1 phút</option><option value="5">5 phút</option><option value="10">10 phút</option><option value="15">15 phút</option><option value="30">30 phút</option><option value="60">60 phút</option><option value="0">Tắt / 끔</option></select><span class="sub" id="fnote"></span></div>
 <div class="sub" id="flog" style="margin-top:4px;line-height:1.7"></div></div></div>
-<div class="card" id="cfc"><details><summary data-t="Cấu hình máy: khuôn, ghi chú JIG|설비 설정: 금형, JIG 메모"></summary>
+<div class="card"><details><summary data-t="Cấu hình máy: khuôn, ghi chú JIG|설비 설정: 금형, JIG 메모"></summary>
 <div class="sub" data-t="Khuôn lấy từ tên file (vd …Night-V08-1-2T_28-10… hoặc 2026-10-30_Measuring-Data(DAY-V08-1-2t-29-10-huong_Front---User1): DAY/Night = ca, V08 = khuôn, 1-2T = máy, chữ T = JIG mới, 29-10 = ngày sản xuất; ngày ở đầu tên file = ngày đo); không có thì ghi “Chưa ghi”. Máy có chữ T ở cuối hoặc ghi chú có chữ JIG → JIG NEW, còn lại JIG OLD. Lưu trên trình duyệt này.|금형은 파일명에서 읽음(예: …Night-V08-1-2T_28-10… 또는 2026-10-30_Measuring-Data(DAY-V08-1-2t-29-10-huong_Front---User1): DAY/Night = 근무조, V08 = 금형, 1-2T = 설비, T = 신규 JIG, 29-10 = 생산일; 파일명 앞의 날짜 = 측정일). 없으면 “미기재”. 설비명이 T로 끝나거나 메모에 JIG가 있으면 JIG NEW, 나머지는 JIG OLD. 이 브라우저에 저장됩니다."></div>
 <div class="sc cf" id="cf"></div><button id="rs" style="margin-top:8px" data-t="Về mặc định|초기화"></button></details></div>
-<div class="card" id="ntc"><div class="uph"><h2 data-t="Ghi chú|메모"></h2><button id="ncc" class="ib">▾</button></div><div class="sub" id="note" style="margin-top:6px"></div></div></div>
+<div class="card" style="margin-top:8px;padding:8px 16px"><div class="uph"><h2 data-t="Ghi chú|메모"></h2><button id="ncc" class="ib">▾</button></div><div class="sub" id="note" style="margin-top:6px"></div></div>
 </main>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
 <script>
@@ -357,7 +342,7 @@ let JC={};const jigOf=k=>JC[k]||(JC[k]=/t$/i.test(k)||/jig/i.test(noteOf(k))?'NE
 let DL,WL,ML,YL;const LAT={d:'',w:'',m:'',y:''};
 function idx(){const o={...LAT},td=new Date().toISOString().slice(0,10);DL=uniq(R.map(r=>r.d)).sort().reverse();WL=uniq(R.map(r=>wkOf(r.d))).sort().reverse();ML=uniq(R.map(r=>r.d.slice(0,7))).sort().reverse();YL=uniq(R.map(r=>r.d.slice(0,4))).sort().reverse();if(!DL.length){DL=[td];WL=[wkOf(td)];ML=[td.slice(0,7)];YL=[td.slice(0,4)]}LAT.d=DL[0];LAT.w=WL[0];LAT.m=ML[0];LAT.y=YL[0];return o}
 idx();
-const st={pm:'d',pv:{...LAT},p:'',md:'',ca:'',kh:[],mc:[],jg:'',det:0,lot:null,ck:0,ngo:0},ch={};let ddOpen='';
+const st={pm:'m',pv:{...LAT},p:'',md:'',ca:'',kh:[],mc:[],jg:'',det:0,lot:null,ck:0,ngo:0},ch={};let ddOpen='';
 const inP=r=>st.pm=='r'?(!st.pv.r||(r.d>=st.pv.r.a&&r.d<=st.pv.r.b)):st.pm=='d'?r.d===st.pv.d:st.pm=='w'?wkOf(r.d)===st.pv.w:st.pm=='y'?r.d.slice(0,4)===st.pv.y:r.d.slice(0,7)===st.pv.m;
 const fil=r=>inP(r)&&(!st.p||r.p===st.p)&&(!st.ca||r.ca===st.ca)&&(!st.kh.length||st.kh.includes(r.kh))&&(!st.mc.length||st.mc.includes(r.k))&&(!st.jg||r.jg===st.jg)&&(!st.ck||!!r.ck)&&(!st.lot||(r.pd===st.lot.k&&(!st.lot.md||r.md===st.lot.md)));
 const num=(a,b)=>a.localeCompare(b,0,{numeric:true});
@@ -371,27 +356,21 @@ const num2=(a,b)=>num(a.slice(2),b.slice(2));
 function mrow(){if(!st.p&&!st.mc.length&&!st.ck)return'';const mm=R.filter(r=>inP(r)&&(!st.p||r.p===st.p)&&(!st.ck||!!r.ck)),bd={},ct={};mm.forEach(r=>{if(r.ck)(ct[r.k]=ct[r.k]||new Set()).add(r.ck)});mm.forEach(r=>{if(!r.ok)bd[r.k]=1});
 const gp=pt=>{if(st.p&&st.p!=pt)return'';const ks=uniq(mm.filter(r=>r.p==pt).map(r=>r.k)).sort(num2);return ks.length?`<div class="mg"><span>${pt}</span>${ks.map(k=>`<button data-mk="${k}"${ct[k]?` title="${[...ct[k]].join(', ')}"`:''} class="${st.mc.length==1&&st.mc[0]==k?'on':''}">${k.slice(2)}${bd[k]?'<i class="nd"></i>':''}</button>`).join('')}</div>`:''};
 return `<div class="mr"><span class="sub">${T('Máy','설비')}</span><button data-mk="" class="${st.mc.length?'':'on'}">${T('Tất cả máy','전체 설비')}</button>${gp('Front')}${gp('Rear')}<button data-det="1" class="ib${st.det?' on':''}" title="${T('Xem chi tiết máy đang chọn','선택한 설비 상세 보기')}"${st.mc.length==1?'':' disabled'}>→</button></div>`}
-let OVV=false,FX=false;
+let OVV=false;
 function ovCtl(){const bt=(k,L)=>`<div class="bt">${L.map(([v,t])=>`<button data-ov="${k}" data-v="${v}" class="${OVS[k]==v?'on':''}">${t}</button>`).join('')}</div>`;
 const lb=t=>`<span class="sub">${t}</span>`;
 return `<div class="ovc" id="ovctl"><div>${lb(T('Chỉ số','지표'))}${bt('m',[['e',T('Tỷ lệ lỗi','불량률')],['y',T('Hiệu suất','효율')],['n',T('Số mẫu','샘플')],['g','NG']])}</div><div>${lb(T('Mốc','기간'))}${bt('g',[['d',T('Ngày','일')],['w',T('Tuần','주')],['m',T('Tháng','월')]])}</div><div>${lb(T('Chia theo','구분'))}${bt('by',[['',T('Tổng','전체')],['p',T('Loại hàng','제품')],['kh',T('Khuôn','금형')],['jg','JIG'],['ca',T('Ca','교대')]])}</div><div>${lb(T('Khoảng','범위'))}${bt('r',[['1',T('Gần đây','최근')],['2',T('Dài','장기')],['3',T('Tất cả','전체')]])}</div></div>`}
 const rgDef=()=>({a:sd(LAT.d,-6),b:LAT.d});
 function rgSeg(){const r=st.pv.r||rgDef(),ds=R.length?R.map(x=>x.d).sort():[],mn=ds[0]||'',mx=ds[ds.length-1]||'';return `<div class="seg rgs ${st.pm=='r'?'on':''}"><button data-pm="r">${T('Từ–đến','기간')}</button><input type="date" data-rg="a" value="${r.a}" min="${mn}" max="${mx}"><span>–</span><input type="date" data-rg="b" value="${r.b}" min="${mn}" max="${mx}"></div>`}
-const fbSave=()=>[...document.querySelectorAll('#fb .fg,#fb .mr')].map(x=>x.scrollLeft);
-function fbRestore(v){[...document.querySelectorAll('#fb .fg,#fb .mr')].forEach((x,i)=>{if(v[i])x.scrollLeft=v[i];if(x.classList.contains('mr')&&x.scrollWidth>x.clientWidth+2){const b=x.querySelector('button[data-mk].on');if(b){const br=b.getBoundingClientRect(),xr=x.getBoundingClientRect();if(br.left<xr.left+10||br.right>xr.right-10)x.scrollLeft+=(br.left+br.right)/2-(xr.left+xr.right)/2}}})}
-function bar(){const _sv=fbSave();
+function bar(){
 const seg=(k,lab,L)=>`<div class="seg ${st.pm==k?'on':''}"><button data-pm="${k}">${lab}</button><select data-pv="${k}">${L.map(v=>`<option value="${v}"${st.pv[k]==v?' selected':''}>${optL[k](v)}${v==LAT[k]?' ★':''}</option>`).join('')}</select></div>`;
 const tg=(k,o)=>`<div class="bt">${[['',T('Tất cả','전체')]].concat(o).map(([v,t])=>`<button data-k="${k}" data-v="${v}" class="${st[k]==v?'on':''}">${t}</button>`).join('')}</div>`;
 const dtb=`<div class="lg">${[['m',T('Ngày đo','측정일')],['p',T('Ngày SX','생산일')]].map(([v,t])=>`<button data-dt="${v}" class="${DT==v?'on':''}">${t}</button>`).join('')}</div><i class="vs"></i>`;
 const NCK=R.filter(r=>r.ck&&inP(r)).length,tgp=()=>`<div class="bt">${[['',T('Tất cả','전체')],['Front','Front'],['Rear','Rear']].map(([v,t])=>`<button data-k="p" data-v="${v}" class="${st.p==v?'on':''}">${t}</button>`).join('')}<button data-ck="1" class="ck${st.ck?' on':''}"${NCK||st.ck?'':' disabled'} title="${T('Xem dữ liệu kiểm tra (file có M7C, M5C… trong tên)','검사 데이터 보기(파일명에 M7C 등 포함)')}">Check${NCK?` <span class="sub">${NCK}</span>`:''}</button></div>`;
-const xa=st.pm!='d'||!!st.jg||(st.kh&&st.kh.length>0),xo=h=>'<span class="xo">'+h+'</span>',
-fxb=`<button type="button" class="fxb${FX?' open':''}${xa&&!FX?' act':''}" data-fx="1" title="${FX?T('Thu gọn bộ lọc','필터 접기'):T('Mở rộng: Tuần · Tháng · Năm · Từ–đến · NEW/OLD · Khuôn','펼치기: 주·월·연·기간·NEW/OLD·금형')}">${FX?'◂':'▸'}</button>`;
-$('fb').classList.toggle('fxo',FX);
-$('fb').innerHTML='<div class="fg">'+dtb+seg('d',T('Ngày','일'),DL)+fxb+xo(seg('w',T('Tuần','주'),WL)+seg('m',T('Tháng','월'),ML)+seg('y',T('Năm','년'),YL)+rgSeg())+'<i class="vs"></i></div><div class="fg">'+
-tgp()+tg('ca',[['Ngày',T('☀ Ngày','☀ 주간')],['Đêm',T('☾ Đêm','☾ 야간')]])+xo(tg('jg',[['NEW','NEW'],['OLD','OLD']]).replace('class="bt"','class="bt" title="JIG"')+
-dd('kh',T('Khuôn','금형'),T(' khuôn',' 금형'),khl))+'</div>'+mrow()+(OVV?ovCtl():'');fbRestore(_sv)}
+$('fb').innerHTML='<div class="fg">'+dtb+seg('d',T('Ngày','일'),DL)+seg('w',T('Tuần','주'),WL)+seg('m',T('Tháng','월'),ML)+seg('y',T('Năm','년'),YL)+rgSeg()+'<i class="vs"></i></div><div class="fg">'+
+tgp()+tg('ca',[['Ngày',T('☀ Ngày','☀ 주간')],['Đêm',T('☾ Đêm','☾ 야간')]])+tg('jg',[['NEW','NEW'],['OLD','OLD']]).replace('class="bt"','class="bt" title="JIG"')+
+dd('kh',T('Khuôn','금형'),T(' khuôn',' 금형'),khl)+'</div>'+mrow()+(OVV?ovCtl():'')}
 $('fb').onclick=e=>{const b=e.target.closest('button');if(!b)return;
-if(b.dataset.fx){FX=!FX;bar();return}
 if(b.dataset.ck){st.ck=st.ck?0:1;CKM=st.ck;st.mc=[];st.det=0;render();return}
 if(b.dataset.dt){if(DT!=b.dataset.dt){DT=b.dataset.dt;try{localStorage.setItem('v710dt',DT)}catch(x){}srt();idx();st.pv={...LAT};render()}return}
 if(b.dataset.det){if(st.mc.length==1){st.det=st.det?0:1;render();scrollTo(0,0)}return}
@@ -419,7 +398,7 @@ function doRender(){RT++;JC={};
 if(st.mc.length!=1)st.det=0;if(!st.det)st.lot=null;
 bar();if(OVV){ovRender();updUi();return}$('ovw').style.display='none';$('ovk').style.display='none';$('kp').style.display='';const V=R.filter(r=>fil(r)),n=V.length,ok=V.filter(r=>r.ok).length,ng=n-ok,avg=n?100*ng/n:0;
 const M=agg(V,r=>r.k).map(o=>({...o,mc:o.k.slice(2),pt:o.k[0]=='F'?'Front':'Rear'})).sort((a,b)=>(a.n<MIN)-(b.n<MIN)||b.e-a.e||b.n-a.n);
-const Dd=agg(V,r=>r.d).sort((a,b)=>a.k<b.k?-1:1);const YM=st.pm=='y',gk=r=>YM?r.d.slice(0,7):r.d,dmk=k=>YM?k.slice(5)+'/'+k.slice(0,4):dm(k),Dg=YM?agg(V,gk).sort((a,b)=>a.k<b.k?-1:1):Dd;
+const Dd=agg(V,r=>r.d).sort((a,b)=>a.k<b.k?-1:1);
 const wm=M.filter(m=>m.n>=MIN),mx=wm[0],dx=Dd.filter(d=>d.n>=MIN).sort((a,b)=>b.e-a.e)[0];
 const ds=V.map(r=>r.d).sort();const pl={d:T('Ngày','일')+' '+dm(st.pv.d),w:T('Tuần','주')+' '+optL.w(st.pv.w),m:T('Tháng','월')+' '+optL.m(st.pv.m),y:T('Năm','년')+' '+optL.y(st.pv.y),r:T('Khoảng chọn','선택 기간')}[st.pm];$('rng').textContent=n?T('Đang xem: ','보기: ')+pl+' · '+dm(ds[0])+' – '+dm(ds[n-1])+' · '+uniq(ds).length+T(' ngày','일'):'';
 const fmt=x=>x.toLocaleString('vi-VN'),bk=(cls,l,v,sb,x)=>`<div class="k ${cls}"><div class="l">${l}</div><b${x?' class="'+x+'"':''}>${v}</b><div class="s">${sb}</div></div>`,none=T('Không có dữ liệu cho lựa chọn này','선택한 조건에 데이터가 없습니다'),need=T('cần ≥'+MIN+' mẫu',MIN+'개 이상 필요');
@@ -452,24 +431,24 @@ $('tj').innerHTML=`<table><thead><tr><th>JIG</th><th>${T('Đầu vào','투입')
 +(df!=null?`<div class="sub" style="margin-top:6px">${T('Chênh lệch JIG mới − JIG cũ: ','JIG 신 − 구 차이: ')}<b class="${df>0?'ng':'ok'}">${df>0?'+':''}${df.toFixed(1)} ${T('điểm %','%p')}</b></div>`:'')
 +`<div class="sub" style="margin-top:4px">${T('JIG mới: máy có hậu tố T hoặc ghi chú có chữ “JIG”.','신 JIG: 설비명 T 접미사 또는 메모에 “JIG” 포함.')}</div>`}
 /* --- tỷ lệ lỗi theo ngày (đường + TB nét đứt) --- */
-const days=(()=>{const a=[];if(st.pm=='r'&&st.pv.r){for(let q=st.pv.r.a,n=0;q<=st.pv.r.b&&n<400;q=sd(q,1),n++)a.push(q)}else if(st.pm=='d')a.push(st.pv.d);else if(st.pm=='w'){const y=+st.pv.w.slice(0,4),wk=+st.pv.w.slice(4),j4=new Date(Date.UTC(y,0,4)),mon=j4.getTime()+((wk-1)*7-((j4.getUTCDay()+6)%7))*864e5;for(let q=0;q<7;q++)a.push(new Date(mon+q*864e5).toISOString().slice(0,10))}else if(st.pm=='y'){Dg.forEach(d=>a.push(d.k))}else{const y=+st.pv.m.slice(0,4),mo=+st.pv.m.slice(5)-1,nd=new Date(Date.UTC(y,mo+1,0)).getUTCDate();for(let q=1;q<=nd;q++)a.push(st.pv.m+'-'+String(q).padStart(2,'0'))}return a})();
-const dmp={};Dg.forEach(d=>dmp[d.k]=d);{const h=document.querySelector('#c3')&&document.querySelector('#c3').closest('.card')&&document.querySelector('#c3').closest('.card').querySelector('h2');if(h)h.textContent=YM?T('Tỷ lệ lỗi theo tháng','월별 불량률'):T('Tỷ lệ lỗi theo ngày','일자별 불량률');const t2=$('td').closest('.card').querySelector('h2');t2.textContent=YM?T('Bảng theo tháng','월별 표'):T('Bảng theo ngày','일자별 표')}
+const days=(()=>{const a=[];if(st.pm=='r'&&st.pv.r){for(let q=st.pv.r.a,n=0;q<=st.pv.r.b&&n<400;q=sd(q,1),n++)a.push(q)}else if(st.pm=='d')a.push(st.pv.d);else if(st.pm=='w'){const y=+st.pv.w.slice(0,4),wk=+st.pv.w.slice(4),j4=new Date(Date.UTC(y,0,4)),mon=j4.getTime()+((wk-1)*7-((j4.getUTCDay()+6)%7))*864e5;for(let q=0;q<7;q++)a.push(new Date(mon+q*864e5).toISOString().slice(0,10))}else if(st.pm=='y'){Dd.forEach(d=>a.push(d.k))}else{const y=+st.pv.m.slice(0,4),mo=+st.pv.m.slice(5)-1,nd=new Date(Date.UTC(y,mo+1,0)).getUTCDate();for(let q=1;q<=nd;q++)a.push(st.pv.m+'-'+String(q).padStart(2,'0'))}return a})();
+const dmp={};Dd.forEach(d=>dmp[d.k]=d);
 $('c3s').textContent=T('Đường nét đứt là tỷ lệ lỗi trung bình kỳ này '+avg.toFixed(1)+'%','점선은 이 기간의 평균 불량률 '+avg.toFixed(1)+'%');
-const ymax=Math.max(10,Math.ceil(Math.max(avg,...Dg.map(d=>d.e),1)*1.15/10)*10),wkd=k=>{if(YM)return false;const w=new Date(k+'T00:00:00Z').getUTCDay();return w==0||w==6};
-mk('c3',{type:'line',data:{labels:days.map(dmk),datasets:[
+const ymax=Math.max(10,Math.ceil(Math.max(avg,...Dd.map(d=>d.e),1)*1.15/10)*10),wkd=k=>{const w=new Date(k+'T00:00:00Z').getUTCDay();return w==0||w==6};
+mk('c3',{type:'line',data:{labels:days.map(dm),datasets:[
 {label:T('Tỷ lệ lỗi %','불량률 %'),data:days.map(k=>dmp[k]?+dmp[k].e.toFixed(1):null),borderColor:css('--ng'),backgroundColor:css('--ng'),borderWidth:2,tension:0,spanGaps:true,pointRadius:4,pointBackgroundColor:days.map(k=>dmp[k]&&dmp[k].n<MIN?'#9aa4b2':css('--ng'))},
 {label:'TB',data:days.map(()=>+avg.toFixed(1)),borderColor:css('--mu'),borderDash:[5,4],borderWidth:1.2,pointRadius:0}]},
 options:{maintainAspectRatio:false,layout:{padding:{top:16,right:8}},interaction:{mode:'index',intersect:false},plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>{if(c.datasetIndex)return 'TB '+avg.toFixed(1)+'%';const d=dmp[days[c.dataIndex]];return d?pc(d.e)+' ('+d.ng+'/'+d.n+')':''}}}},
 scales:{y:{min:0,max:ymax,ticks:{stepSize:ymax/4,callback:v=>Math.round(v)+'%'}},x:{grid:{display:false},ticks:{maxRotation:0,autoSkip:true,color:c=>days[c.index]&&wkd(days[c.index])?css('--ng'):css('--mu')}}}},
 plugins:[ovPlug(true,false),{id:'tb',afterDatasetsDraw(c){const y=c.scales.y.getPixelForValue(avg),a=c.chartArea,g=c.ctx;g.save();g.fillStyle=css('--mu');g.font=Math.round(12*FSC())+'px system-ui,sans-serif';g.textAlign='right';g.fillText('TB '+avg.toFixed(1)+'%',a.right,y-6);g.restore()}}]});
-CDATA.c3=()=>({h:[YM?T('Tháng','월'):T('Ngày','일자'),T('Mẫu','수량'),'OK','NG',T('Lỗi %','불량률 %')],r:days.filter(k=>dmp[k]).map(k=>{const d=dmp[k];return[dmk(k),d.n,d.ok,d.ng,{v:d.e.toFixed(1)+'%',ng:d.n>=MIN&&d.e>avg}]}),note:'TB '+avg.toFixed(1)+'%'});
+CDATA.c3=()=>({h:[T('Ngày','일자'),T('Mẫu','수량'),'OK','NG',T('Lỗi %','불량률 %')],r:days.filter(k=>dmp[k]).map(k=>{const d=dmp[k];return[dm(k),d.n,d.ok,d.ng,{v:d.e.toFixed(1)+'%',ng:d.n>=MIN&&d.e>avg}]}),note:'TB '+avg.toFixed(1)+'%'});
 const KM={};V.forEach(r=>{(KM[r.k]=KM[r.k]||new Set()).add(r.kh)});const kmS=k=>[...(KM[k]||[])].filter(Boolean).sort(num).join(', ')||T('Chưa ghi','미기재');
 const pb=(v,c)=>`<span class="rb"><i style="width:${Math.min(100,v)}%;background:${c}"></i></span>`;
 $('tm').innerHTML=`<table><thead><tr><th>${T('Máy','설비')}</th><th>JIG</th><th>${T('Mẫu','수량')}</th><th>OK</th><th>NG</th><th class="hs">${T('Hiệu suất','효율')}</th><th>${T('Tỷ lệ lỗi','불량률')}</th><th class="bc"></th></tr></thead><tbody>`+M.map(m=>{const k=m.k,mx2=Math.max(0.1,...M.map(x=>x.e)),tp2=M.find(x=>x.n>=MIN),w2=Math.min(100,100*m.e/(mx2*1.12)),c2=m.n<MIN?'#9aa4b2':m===tp2?css('--ng'):css('--ac');return `<tr class="${m.n<MIN?'lo':''}" data-mk="${m.k}" style="cursor:pointer"><td><b>${m.mc}</b>${st.p?'':' <span class="sub">'+m.pt+'</span>'}</td><td><span class="tag ${jigOf(k)=='NEW'?'new':''}">JIG ${jigOf(k)}</span></td><td>${m.n}</td><td class="ok">${m.ok}</td><td class="${m.ng?'ng':''}">${m.ng}</td><td class="hs">${pc(m.y)}</td><td class="${m.n>=MIN&&m.e>avg?'ng':''}"><b>${pc(m.e)}</b></td><td class="bc"><span class="ht"><i style="width:${w2}%;background:${c2}"></i></span></td></tr>`}).join('')+'</tbody></table>';
 {const ds2=dimSum(V);$('dk').innerHTML=ds2.h||'<div class="sub">'+none+'</div>';const nt=ds2.note||'',ix2=nt.indexOf('Cpk = ');$('dks').textContent=(ix2>=0?nt.slice(0,ix2):nt).trim()+(ds2.ne?' · '+ds2.ne+T(' hạng mục chưa có dữ liệu đo',' 항목 측정 데이터 없음'):'');$('dkc').textContent=ix2>=0?nt.slice(ix2):'';$('dkh').hidden=!nt;fitDk()}
-{const dsm={};V.forEach(r=>{const o=dsm[gk(r)]||(dsm[gk(r)]={a:new Set(),b:new Set()});o.a.add(r.md);if(r.hp)o.b.add(r.pd)});const rg=S=>{const a=[...S].sort();return !a.length?'':a.length==1?dm(a[0]):dm(a[0])+'–'+dm(a[a.length-1])};const SUB={};if(!YM)V.forEach(r=>{const g=r.d,o=SUB[g]||(SUB[g]={}),kx=DT=='m'?(r.hp?r.pd:''):r.md,e=o[kx]||(o[kx]={k:kx,n:0,ok:0,ng:0});e.n++;if(r.ok)e.ok++;else e.ng++});
+{const dsm={};V.forEach(r=>{const o=dsm[r.d]||(dsm[r.d]={a:new Set(),b:new Set()});o.a.add(r.md);if(r.hp)o.b.add(r.pd)});const rg=S=>{const a=[...S].sort();return !a.length?'':a.length==1?dm(a[0]):dm(a[0])+'–'+dm(a[a.length-1])};const SUB={};V.forEach(r=>{const g=r.d,o=SUB[g]||(SUB[g]={}),kx=DT=='m'?(r.hp?r.pd:''):r.md,e=o[kx]||(o[kx]={k:kx,n:0,ok:0,ng:0});e.n++;if(r.ok)e.ok++;else e.ng++});
 const SUBL=g=>Object.values(SUB[g]||{}).sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0).map(x=>({...x,e:100*x.ng/x.n}));
-DAYS_CTX={ym:YM,rw:Dg.slice().reverse().map(d=>{const o=dsm[d.k]||{a:new Set(),b:new Set()};return Object.assign({},d,{c1:YM?dmk(d.k):rg(o.a),c2:rg(o.b),sub:SUBL(d.k)})}),avg,MIN}}drawDays();
+DAYS_CTX={rw:Dd.slice().reverse().map(d=>{const o=dsm[d.k]||{a:new Set(),b:new Set()};return Object.assign({},d,{c1:rg(o.a),c2:rg(o.b),sub:SUBL(d.k)})}),avg,MIN}}drawDays();
 top3(V);updUi();
 }
 
@@ -575,7 +554,7 @@ const persist=async()=>{try{await idb('set','up',{rows:UP,ex:DIMS.map((D,i)=>[i,
 function afterData(nw){srt();const o=idx();['d','w','m'].forEach(k=>{if(st.pv[k]==o[k])st.pv[k]=LAT[k]});
 if(nw&&nw.length){const ks=new Set(nw.map(dk)),NR=R.filter(r=>ks.has(r.k+'|'+r.t));if(NR.length&&!NR.some(fil)){st.p='';st.ca='';st.jg='';st.kh=[];st.mc=[];const nd=NR.map(r=>r.d).sort().pop();if(st.pm=='r')st.pm='d';st.pv.d=nd;st.pv.w=wkOf(nd);st.pv.m=nd.slice(0,7);logA('→ Đã chuyển bộ lọc để hiện dữ liệu mới ('+dm(nd)+')','→ 새 데이터가 보이도록 필터를 변경했습니다 ('+dm(nd)+')')}}
 render();cfgTab()}
-const MCLRE=/\d{1,2}-\d{1,2}\.((?:\d{2}-)+\d{2})(?=[\s_-]*check)/i;
+const MCLRE=/\d{1,2}-\d{1,2}\.(\d{2}(?:[.-]\d{2})*)(?=[\s_-]*check)/i;
 const FNR0=/(?:^|[_\s.\-(\[])(day|night|ngay|ngày|dem|đêm)?[-_ ]*V0*(\d{1,2})[\s_-]+([1-8](?:\s*-\s*[1-8])?)(T)?(?=$|[_\s.\-)\]])/i,TESTRE=/(^|[^a-z])test(?![a-z])/i;
 async function parseFile(f,path){const n0=(f.name||'').normalize('NFC');
 if(TESTRE.test(n0)||TESTRE.test((path||'').normalize('NFC')))return{skip:T('tên file có chữ “test” → bỏ qua','파일명에 “test” 포함 → 제외')};
@@ -611,8 +590,8 @@ if(fdd)fi.mdate=fdd;else if(fi.ca===1&&fi.mdate&&f.lastModified&&new Date(f.last
 if(!fi.mcf||(!fi.mold&&!am))return{skip:T('thiếu số khuôn hoặc số máy → bỏ qua','금형/설비 번호 없음 → 제외')};
 const mc=fi.mcf.toUpperCase();
 /* File check ghi nhiều máy (vd V11-1-2t hoặc V11-1-2-4t): cứ 5 mẫu liên tiếp thuộc 1 máy theo thứ tự, hết vòng thì quay lại máy đầu */
-let mcL=null,rq=0;if(fi.chk&&!/\d/.test(fi.chk)){const lm=fnm.match(MCLRE);if(lm){const sf=/T$/i.test(mc)?'T':'';const L=lm[1].split('-').map(x=>x.charAt(0)).filter(x=>/[1-8]/.test(x)).map(x=>x+sf);if(L.length)mcL=L}}
-const mcX=()=>mcL?mcL[Math.floor(rq++/5)%mcL.length]:mc;
+let mcL=null,rq=0;if(fi.chk&&!/\d/.test(fi.chk)){const lm=fnm.match(MCLRE);if(lm){const sf=/T$/i.test(mc)?'T':'';const L=lm[1].split(/[.-]/).map(x=>x.charAt(0)).filter(x=>/[1-8]/.test(x)).map(x=>x+sf);if(L.length)mcL=L}}
+const mcX=()=>{if(!mcL)return mc;const g=Math.floor(rq++/5);return g<mcL.length?mcL[g]:mc};
 /* ---- Spec (Max/Min/Nominal) từ sheet Auto Data = nền giữ nguyên; bố cục Front và Rear khác nhau ---- */
 const readSpec=()=>{const{rg,c}=A,lw=(r,k)=>String(c(r,k)==null?'':c(r,k)).trim().toLowerCase();
 let hr=-1,cMax=-1,cMin=-1,cNom=-1,cSL=-1;
@@ -824,14 +803,14 @@ const t0=e.getBoundingClientRect().top;let best=0;e.querySelectorAll('tbody tr')
 if(best>=60)lim=Math.ceil(best)+1;e.style.maxHeight=lim+'px';e.classList.add('cl')});
 if(wide){[...ra.children].forEach(c=>c.style.minHeight=rowA+'px');[...rb.children].forEach(c=>c.style.minHeight=rowB+'px');ra.style.alignItems=rb.style.alignItems='stretch'}
 }finally{FIT=0}}
-function drawDays(){const c=DAYS_CTX,td=$('td'),b=$('tdx');if(!c||!td)return;const{rw,avg,MIN}=c,all=DAYALL||rw.length<=7||c.ym,rows=all?rw:rw.slice(0,7),wd=td.clientWidth||520,nb=all?Math.max(1,Math.min(4,Math.floor((wd+14)/300))):1,per=Math.max(1,Math.ceil(rows.length/nb)),bl=[];for(let q=0;q<rows.length;q+=per)bl.push(rows.slice(q,q+per));
-const th=`<thead><tr><th>${c.ym?T('Tháng','월'):T('Ngày đo','측정일')}</th><th>${T('Ngày SX','생산일')}</th><th>${T('Mẫu','수량')}</th><th>OK</th><th>NG</th><th>${T('Lỗi','불량')}</th></tr></thead>`;
+function drawDays(){const c=DAYS_CTX,td=$('td'),b=$('tdx');if(!c||!td)return;const{rw,avg,MIN}=c,all=DAYALL||rw.length<=7,rows=all?rw:rw.slice(0,7),wd=td.clientWidth||520,nb=all?Math.max(1,Math.min(4,Math.floor((wd+14)/300))):1,per=Math.max(1,Math.ceil(rows.length/nb)),bl=[];for(let q=0;q<rows.length;q+=per)bl.push(rows.slice(q,q+per));
+const th=`<thead><tr><th>${T('Ngày đo','측정일')}</th><th>${T('Ngày SX','생산일')}</th><th>${T('Mẫu','수량')}</th><th>OK</th><th>NG</th><th>${T('Lỗi','불량')}</th></tr></thead>`;
 const LB=(k,m)=>`<button class="lotb" data-lot="${k}"${m?` data-lmd="${m}"`:''} title="${T('Xem chi tiết Lot này','이 Lot 상세 보기')}">→</button>`;
 const rowH=d=>{const sb=d.sub||[],ex=sb.length>1,key=DT+'|'+d.k,op=ex&&DEXP.has(key);
-let h=`<tr class="${d.n<MIN?'lo':''}"><td>${ex?`<span class="dar${op?' on':''}" data-dx="${key}" title="${T('Xem chi tiết từng ngày','일자별 상세')}">${op?'▾':'▸'}</span>`:'<span class="dar0"></span>'}<b>${d.c1}</b></td><td class="pdc">${d.c2||'–'}${c.ym?'':DT=='p'?LB(d.k,''):(!ex&&sb.length==1&&sb[0].k?LB(sb[0].k,d.k):'')}</td><td>${d.n}</td><td class="ok">${d.ok}</td><td class="${d.ng?'ng':''}">${d.ng}</td><td class="${d.n>=MIN&&d.e>avg?'ng':''}"><b>${pc(d.e)}</b></td></tr>`;
+let h=`<tr class="${d.n<MIN?'lo':''}"><td>${ex?`<span class="dar${op?' on':''}" data-dx="${key}" title="${T('Xem chi tiết từng ngày','일자별 상세')}">${op?'▾':'▸'}</span>`:'<span class="dar0"></span>'}<b>${d.c1}</b></td><td class="pdc">${d.c2||'–'}${DT=='p'?LB(d.k,''):(!ex&&sb.length==1&&sb[0].k?LB(sb[0].k,d.k):'')}</td><td>${d.n}</td><td class="ok">${d.ok}</td><td class="${d.ng?'ng':''}">${d.ng}</td><td class="${d.n>=MIN&&d.e>avg?'ng':''}"><b>${pc(d.e)}</b></td></tr>`;
 if(ex)sb.forEach(x=>{const a=DT=='m'?dm(d.k):dm(x.k),b2=DT=='m'?(x.k?dm(x.k):'–'):dm(d.k);h+=`<tr class="dsr" data-of="${key}"${op?'':' hidden'}><td>↳ ${a}${DT=='p'?LB(d.k,x.k):(x.k?LB(x.k,d.k):'')}</td><td class="pdc">${b2}</td><td>${x.n}</td><td class="ok">${x.ok}</td><td class="${x.ng?'ng':''}">${x.ng}</td><td class="${x.n>=MIN&&x.e>avg?'ng':''}"><b>${pc(x.e)}</b></td></tr>`});return h};
 td.innerHTML='<div class="dtb">'+bl.map(k=>`<table>${th}<tbody>`+k.map(rowH).join('')+'</tbody></table>').join('')+'</div>';
-b.hidden=rw.length<=7||c.ym;b.textContent=DAYALL?T('Thu gọn (1 tuần) ▴','접기(1주) ▴'):T('Xem hết '+rw.length+' ngày ▾','전체 '+rw.length+'일 보기 ▾');fitAll()}
+b.hidden=rw.length<=7;b.textContent=DAYALL?T('Thu gọn (1 tuần) ▴','접기(1주) ▴'):T('Xem hết '+rw.length+' ngày ▾','전체 '+rw.length+'일 보기 ▾');fitAll()}
 {[['dkx','dk'],['tmx','tm'],['tkx','tk']].forEach(([bi,k])=>{const x=$(bi);if(x)x.onclick=()=>{OPEN[k]=!OPEN[k];fitAll()}});const tdE=$('td');if(tdE)tdE.addEventListener('click',e=>{const lb=e.target.closest('[data-lot]');if(lb){openLot(lb.dataset.lot,lb.dataset.lmd||'',lb);return}const a=e.target.closest('[data-dx]');if(!a)return;const k=a.dataset.dx,on=!DEXP.has(k);if(on)DEXP.add(k);else DEXP.delete(k);a.textContent=on?'▾':'▸';a.classList.toggle('on',on);tdE.querySelectorAll('tr.dsr').forEach(r=>{if(r.dataset.of==k)r.hidden=!on});fitAll()});
 const y=$('tdx');if(y)y.onclick=()=>{DAYALL=!DAYALL;OPEN.td=DAYALL;drawDays()};window.addEventListener('resize',()=>{clearTimeout(window._rt);window._rt=setTimeout(()=>{fitAll();drawDays()},120)});window.addEventListener('load',()=>{[100,400,1200].forEach(t=>setTimeout(fitAll,t))});if(window.ResizeObserver){let rq=0;const ro=new ResizeObserver(()=>{cancelAnimationFrame(rq);rq=requestAnimationFrame(fitAll)});['.top','kp','fb'].forEach(x=>{const e=x[0]=='.'?document.querySelector(x):$(x);if(e)ro.observe(e)});ro.observe(document.documentElement)}if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>setTimeout(fitAll,50))}
 
@@ -880,34 +859,33 @@ m.data.forEach((e,q)=>{const b=BS[q];if(!b)return;const x=e.x,w=e.width/2;g.stro
 g.fillStyle=css('--tx');g.beginPath();g.arc(x,P(b.m),2.5,0,7);g.fill();g.strokeStyle=css('--ng');b.o.forEach(v=>{g.beginPath();g.arc(x,P(v),2.2,0,7);g.stroke()})});g.restore()}}]})}
 /* Thống kê cây NG: cột = từng cây NG, hàng = hạng mục, ô đỏ = ngoài spec */
 let ZOPEN=false;const zlab=n=>(ZOPEN?'▾ ':'▸ ')+(ZOPEN?T('Thu gọn '+n+' hạng mục không NG','NG 없는 '+n+'개 항목 접기'):T(n+' hạng mục không NG · bấm để mở','NG 없는 '+n+'개 항목 · 눌러서 펼치기'));
-let NGX=null,NGSEL='ng';
+let NGX=null;
 async function ngExcelX(){if(!NGX)return;const X=await loadX(),{V,srcs,all}=NGX,wb=X.utils.book_new(),used=new Set(),rng=($('rng')&&$('rng').textContent||'').trim();
-srcs.forEach(s=>{const D=DIMS[s],Vs=V.filter(r=>r.s==s),isN=r=>r.ok==0||D.some((d,i)=>r.v[i]!=null&&outS(r.v[i],d[2],d[3])),tsrt=(a,b)=>(a.t>b.t)-(a.t<b.t),CN=Vs.filter(isN).sort(tsrt),C=NGSEL=='ng'?CN:NGSEL=='ok'?Vs.filter(r=>!isN(r)).sort(tsrt):Vs.slice().sort(tsrt);
-const rows=[];D.forEach((d,i)=>{if(!Vs.some(r=>r.v[i]!=null))return;let n=0;CN.forEach(r=>{if(r.v[i]!=null&&outS(r.v[i],d[2],d[3]))n++});rows.push({d,i,n})});rows.sort(NGSEL=='ng'?((a,b)=>(b.n>0)-(a.n>0)||b.n-a.n||a.i-b.i):((a,b)=>a.i-b.i));
-const a=[[T('Thống kê cây NG','NG 개체 통계')+' · '+(NGSEL=='ng'?'NG':NGSEL=='ok'?'OK':T('Tất cả','전체'))+' · '+SRC[s]],[rng+(C.length?'':' · '+T('không có dữ liệu','데이터 없음'))],[T('Số cây NG / tổng mẫu','NG 개체 / 총 샘플'),CN.length+'/'+Vs.length],[],
-[T('Hạng mục','항목'),'Max','Min',T('SL NG','NG 수'),...C.map(r=>mcN(r.k)+(NGSEL=='ng'?'':isN(r)?' · NG':' · OK'))],['','','','',...C.map(r=>r.t)],
+srcs.forEach(s=>{const D=DIMS[s],Vs=V.filter(r=>r.s==s),C=Vs.filter(r=>r.ok==0||D.some((d,i)=>r.v[i]!=null&&outS(r.v[i],d[2],d[3]))).sort((a,b)=>(a.t>b.t)-(a.t<b.t));
+const rows=[];D.forEach((d,i)=>{if(!Vs.some(r=>r.v[i]!=null))return;let n=0;C.forEach(r=>{if(r.v[i]!=null&&outS(r.v[i],d[2],d[3]))n++});rows.push({d,i,n})});rows.sort((a,b)=>(b.n>0)-(a.n>0)||b.n-a.n||a.i-b.i);
+const a=[[T('Thống kê cây NG','NG 개체 통계')+' · '+SRC[s]],[rng+(C.length?'':' · '+T('không có cây NG','NG 개체 없음'))],[T('Số cây NG / tổng mẫu','NG 개체 / 총 샘플'),C.length+'/'+Vs.length],[],
+[T('Hạng mục','항목'),'Max','Min',T('SL NG','NG 수'),...C.map(r=>mcN(r.k))],['','','','',...C.map(r=>r.t)],
 ...rows.map(({d,i,n})=>[dn(d),d[3],d[2],n,...C.map(r=>{const v=r.v[i];return v==null?'':v})])];
 const ws=X.utils.aoa_to_sheet(a);ws['!cols']=[{wch:34},{wch:8},{wch:8},{wch:8},...C.map(()=>({wch:16}))];
 let nm=String(SRC[s]||'Sheet'+s).replace(/[\\/?*\[\]:]/g,'-').slice(0,28),q=nm,z=1;while(used.has(q))q=nm+'_'+(++z);used.add(q);X.utils.book_append_sheet(wb,ws,q)});
-if(!wb.SheetNames.length)return;X.writeFile(wb,'NG_'+(NGSEL=='ng'?'':NGSEL=='ok'?'OK_':'tat-ca_')+(all?'tong-the':'may')+'_'+new Date().toISOString().slice(0,10)+'.xlsx')}
+if(!wb.SheetNames.length)return;X.writeFile(wb,'NG_'+(all?'tong-the':'may')+'_'+new Date().toISOString().slice(0,10)+'.xlsx')}
 function ngMatrix(V,srcs){
 const fv=v=>v==null?'':String(+(+v).toFixed(3)),tm=t=>{const m=/(\d{4})-(\d\d)-(\d\d)[ T](\d\d):(\d\d)/.exec(t||'');return m?m[2]+'.'+m[3]+' '+m[4]+':'+m[5]:(t||'')};
 let tot=0,pcs=0,body='';NGX={V,srcs,all:NGALL};
 srcs.forEach(s=>{const D=DIMS[s],Vs=V.filter(r=>r.s==s);
-const isN=r=>r.ok==0||D.some((d,i)=>r.v[i]!=null&&outS(r.v[i],d[2],d[3])),tsrt=(a,b)=>(a.t>b.t)-(a.t<b.t),CN=Vs.filter(isN).sort(tsrt),C=NGSEL=='ng'?CN:NGSEL=='ok'?Vs.filter(r=>!isN(r)).sort(tsrt):Vs.slice().sort(tsrt);
-tot+=Vs.length;pcs+=CN.length;
-if(!C.length){body+=`<div class="sub" style="margin-top:8px">${SRC[s]}: ${NGSEL=='ng'?T('không có cây NG','NG 개체 없음'):NGSEL=='ok'?T('không có cây OK','OK 개체 없음'):T('không có mẫu','샘플 없음')}</div>`;return}
-const rows=[];D.forEach((d,i)=>{if(!Vs.some(r=>r.v[i]!=null))return;let n=0;CN.forEach(r=>{if(r.v[i]!=null&&outS(r.v[i],d[2],d[3]))n++});rows.push({d,i,n})});
-rows.sort(NGSEL=='ng'?((a,b)=>(b.n>0)-(a.n>0)||b.n-a.n||a.i-b.i):((a,b)=>a.i-b.i));
-const mx=Math.max(1,...rows.map(r=>r.n)),nz0=NGSEL=='ng'?rows.filter(r=>!r.n).length:0,fz=NGSEL=='ng'?rows.findIndex(r=>!r.n):-1,zbar=nz0?`<tr class="zb" data-zt="1"><td class="zbt" colspan="4"><span class="zl" data-n="${nz0}">${zlab(nz0)}</span></td><td class="zbf" colspan="${C.length}"></td></tr>`:'';
-const h1=`<tr class="h1"><th colspan="4">OK/NG</th>${C.map(r=>isN(r)?'<th class="ngh">NG</th>':'<th class="okh">OK</th>').join('')}</tr>`;
+const C=Vs.filter(r=>r.ok==0||D.some((d,i)=>r.v[i]!=null&&outS(r.v[i],d[2],d[3]))).sort((a,b)=>(a.t>b.t)-(a.t<b.t));
+tot+=Vs.length;pcs+=C.length;
+if(!C.length){body+=`<div class="sub" style="margin-top:8px">${SRC[s]}: ${T('không có cây NG','NG 개체 없음')}</div>`;return}
+const rows=[];D.forEach((d,i)=>{if(!Vs.some(r=>r.v[i]!=null))return;let n=0;C.forEach(r=>{if(r.v[i]!=null&&outS(r.v[i],d[2],d[3]))n++});rows.push({d,i,n})});
+rows.sort((a,b)=>(b.n>0)-(a.n>0)||b.n-a.n||a.i-b.i);
+const mx=Math.max(1,...rows.map(r=>r.n)),nz0=rows.filter(r=>!r.n).length,fz=rows.findIndex(r=>!r.n),zbar=nz0?`<tr class="zb" data-zt="1"><td class="zbt" colspan="4"><span class="zl" data-n="${nz0}">${zlab(nz0)}</span></td><td class="zbf" colspan="${C.length}"></td></tr>`:'';
+const h1=`<tr class="h1"><th colspan="4">OK/NG</th>${C.map(()=>'<th class="ngh">NG</th>').join('')}</tr>`;
 const h2=`<tr class="h2"><th>${T('Hạng mục','항목')}</th><th>Max</th><th>Min</th><th>${T('SL NG','NG 수')}</th>${C.map(r=>{const q=tm(r.t).split(' ');return `<th class="tc" title="${r.t}${NGALL?' · '+mcN(r.k):''}">${NGALL?'<b>'+r.k.slice(2)+'</b><br>':''}${q[0]}<br>${q[1]||''}</th>`}).join('')}</tr>`;
-const tr=rows.map(({d,i,n},q)=>(q==fz?zbar:'')+`<tr${n||NGSEL!='ng'?'':' class="zr"'+(ZOPEN?'':' hidden')}><td class="nm" title="${dn(d)}">${dn(d)}</td><td>${fv(d[3])}</td><td>${fv(d[2])}</td><td class="sl"${n?` style="background:rgba(26,157,92,${(.18+.5*n/mx).toFixed(2)})"`:''}>${n||'-'}</td>${C.map(r=>{const v=r.v[i];return `<td${v!=null&&outS(v,d[2],d[3])?' class="ngc"':''}>${fv(v)}</td>`}).join('')}</tr>`).join('');
+const tr=rows.map(({d,i,n},q)=>(q==fz?zbar:'')+`<tr${n?'':' class="zr"'+(ZOPEN?'':' hidden')}><td class="nm" title="${dn(d)}">${dn(d)}</td><td>${fv(d[3])}</td><td>${fv(d[2])}</td><td class="sl"${n?` style="background:rgba(26,157,92,${(.18+.5*n/mx).toFixed(2)})"`:''}>${n||'-'}</td>${C.map(r=>{const v=r.v[i];return `<td${v!=null&&outS(v,d[2],d[3])?' class="ngc"':''}>${fv(v)}</td>`}).join('')}</tr>`).join('');
 const spp=(Vs[0]||{}).p,sn=rows.filter(r=>r.n>0),st0=sn.reduce((t,r)=>t+r.n,0),TOPN=10,sh=sn.slice(0,TOPN).map(r=>({l:dn(r.d),n:r.n,p:spp}));if(sn.length>TOPN)sh.push({l:T('Khác ('+(sn.length-TOPN)+' hạng mục)','기타 ('+(sn.length-TOPN)+'개 항목)'),n:st0-sn.slice(0,TOPN).reduce((t,r)=>t+r.n,0),o:1});
 const shr=st0?`<div class="shr"><div class="sub"><b>${T('Tỉ trọng lỗi theo hạng mục kích thước','치수 항목별 불량 비중')}</b> · ${T('tổng '+st0+' lần ngoài spec','규격 초과 총 '+st0+'회')}</div>`+sh.map((r,q)=>{const pcn=100*r.n/st0;return `<div class="shb${r.o?' o':' clk'}"${r.o?'':` data-shp="${r.p}" data-shn="${String(r.l).replace(/"/g,'&quot;')}"`} title="${r.l}: ${r.n}/${st0}"><span class="shl">${r.l}</span><span class="sht"><i style="width:${Math.max(1.5,pcn).toFixed(1)}%;${r.o?'':'background:rgba(229,72,77,'+(q<3?'.95':q<6?'.7':'.5')+')'}"></i></span><span class="shv"><b>${pcn.toFixed(1)}%</b> <small>${r.n}</small></span></div>`}).join('')+`</div>`:'';
 body+=(srcs.length>1?`<div class="dts">${SRC[s]}<span class="sub">${C.length} ${T('cây NG','NG 개체')}</span></div>`:'')+shr+`<div class="ngs"><table><thead>${h1}${h2}</thead><tbody>${tr}</tbody></table></div>`});
-return `<div class="card ngm">${NGALL?'':`<div class="mct"><b>${T('Thống kê cây NG','NG 개체 통계')}</b><span class="${pcs?'ng':'sub'}">${pcs}/${tot}</span><span class="nsel">${[['ng','NG'],['ok','OK'],['all',T('Tất cả','전체')]].map(([k,t])=>`<button type="button" data-nsel="${k}" class="${NGSEL==k?'on':''}">${t}</button>`).join('')}</span><button class="lotbt" data-ngx="1" type="button">⬇ Excel</button></div>`}<div class="sub">${NGSEL!='ng'?T('Mỗi cột là 1 cây '+(NGSEL=='ok'?'OK':'(OK / NG)')+' theo thời gian · hạng mục xếp theo thứ tự D1 → hết · ô đỏ = ngoài spec · kéo ngang để xem thêm','각 열 = 개체('+(NGSEL=='ok'?'OK':'OK/NG')+', 시간순) · 항목은 D1부터 순서대로 · 빨강 = 규격 초과 · 가로로 스크롤'):''}${NGSEL!='ng'?'':T('Mỗi cột là 1 cây NG theo thời gian · ô đỏ = ngoài spec · SL NG = số cây NG của hạng mục · kéo ngang để xem thêm','각 열 = NG 개체(시간순) · 빨강 = 규격 초과 · NG 수 = 항목별 NG 개수 · 가로로 스크롤')}</div>${body}</div>`}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-nsel]');if(!b)return;NGSEL=b.dataset.nsel;render()});
+return `<div class="card ngm"><div class="mct"><b>${T('Thống kê cây NG','NG 개체 통계')}</b><span class="${pcs?'ng':'sub'}">${pcs}/${tot}</span><button class="lotbt" data-ngx="1" type="button">⬇ Excel</button></div><div class="sub">${T('Mỗi cột là 1 cây NG theo thời gian · ô đỏ = ngoài spec · SL NG = số cây NG của hạng mục · kéo ngang để xem thêm','각 열 = NG 개체(시간순) · 빨강 = 규격 초과 · NG 수 = 항목별 NG 개수 · 가로로 스크롤')}</div>${body}</div>`}
 const STR={},SORT={};
 function statDim(s,i,pts){const d=DIMS[s][i],rw=rawOf(d),rows=[{lab:dn(d),vals:pts.map(r=>r.v[i]).filter(v=>v!=null),lo:d[2],hi:d[3],nom:d[4]}];
 if(rw){const ser=rw.idx.map((ix,n)=>({lab:rw.lab?rw.lab[n]:rw.g+ix,vals:pts.map(r=>r.pt&&r.pt[rw.g]&&r.pt[rw.g][ix-1]!=null?r.pt[rw.g][ix-1]:null).filter(v=>v!=null)})).filter(q=>q.vals.length);
@@ -966,7 +944,7 @@ window.addEventListener('resize',()=>{clearTimeout(window._bt);window._bt=setTim
 let NGALL=false;
 function ngoPage(V){const box=$('mp');clrCh('mt');['tr','ds','sp'].forEach(x=>clrCh(x+'m'));const srcs=uniq(V.map(r=>r.s)).sort((a,b)=>a-b);
 const nM=uniq(V.map(r=>r.k)).length,ng=V.filter(r=>!r.ok).length;
-let h=`<div class="card mph"><button data-ngoback="1">${T('← Tổng thể','← 전체 보기')}</button><h2>${T('Thống kê cây NG','NG 개체 통계')}</h2><span class="tag">${nM} ${T('máy','설비')}</span><span class="${ng?'ng':'sub'}"><b>${ng}</b> NG / ${V.length}</span><span class="sub">${T('theo bộ lọc thời gian / ca / máy đang chọn · tiêu đề cột có số máy','현재 기간/근무조/설비 필터 기준 · 열 제목에 설비 표시')}</span><span class="nsel">${[['ng','NG'],['ok','OK'],['all',T('Tất cả','전체')]].map(([k,t])=>`<button type="button" data-nsel="${k}" class="${NGSEL==k?'on':''}">${t}</button>`).join('')}</span><button class="lotbt" data-ngx="1" type="button">⬇ Excel</button></div>`;
+let h=`<div class="card mph"><button data-ngoback="1">${T('← Tổng thể','← 전체 보기')}</button><h2>${T('Thống kê cây NG','NG 개체 통계')}</h2><span class="tag">${nM} ${T('máy','설비')}</span><span class="${ng?'ng':'sub'}"><b>${ng}</b> NG / ${V.length}</span><span class="sub">${T('theo bộ lọc thời gian / ca / máy đang chọn · tiêu đề cột có số máy','현재 기간/근무조/설비 필터 기준 · 열 제목에 설비 표시')}</span></div>`;
 if(!srcs.length)h+=`<div class="card">${T('Không có dữ liệu cho lựa chọn này','선택한 조건에 데이터가 없습니다')}</div>`;
 NGALL=true;try{box.innerHTML=h+(srcs.length?ngMatrix(V,srcs):'')}finally{NGALL=false}}
 function mpage(V,k){const box=$('mp');clrCh('mt');['tr','ds','sp'].forEach(x=>clrCh(x+'m'));const pt=k[0]=='F'?'Front':'Rear';
@@ -1232,14 +1210,14 @@ const files=[['[Content_Types].xml',H+'<Types xmlns="http://schemas.openxmlforma
 const bl=zipStore(files),u=URL.createObjectURL(bl),a=document.createElement('a');a.href=u;a.download=fname;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(u)},3000)}
 async function dlSave(sheets,name){const fn=dlSlug(name)+'_'+new Date().toISOString().slice(0,10)+'.xlsx';try{await xlWrite(sheets.map(sh=>{const keep=(sh.a[0]||[]).map((_,j)=>sh.a.some(r=>r[j]!==''&&r[j]!=null)),A=sh.a.map(r=>r.filter((_,j)=>keep[j]));let chart=null;if(sh.chart){const mp=[];let k=0;keep.forEach((x,j)=>{mp[j]=x?k++:-1});const ser=sh.chart.ser.map(q=>({...q,col:mp[q.col]})).filter(q=>q.col>=0);if(mp[sh.chart.cat]>=0&&ser.length)chart={...sh.chart,cat:mp[sh.chart.cat],ser}}let red=null;if(sh.red){const mp2=[];let k2=0;keep.forEach((x,j)=>{mp2[j]=x?k2++:-1});red=new Set();sh.red.forEach(q=>{const[a,b]=q.split(',');if(mp2[+b]>=0)red.add(a+','+mp2[+b])})}return{red,stats:sh.stats,nf3:!!(sh.chart&&sh.chart.dec),n:sh.n,title:sh.n,head:A.slice(0,1),body:A.slice(1),leftN:1,minw:9,boldCols:[],chart}}),fn)}catch(e){await dlSaveX(sheets,name)}}
 async function ngExcel(){if(!NGX)return;const {V,srcs,all}=NGX,specs=[];
-srcs.forEach(s=>{const D=DIMS[s],Vs=V.filter(r=>r.s==s),isN=r=>r.ok==0||D.some((d,i)=>r.v[i]!=null&&outS(r.v[i],d[2],d[3])),tsrt=(a,b)=>(a.t>b.t)-(a.t<b.t),CN=Vs.filter(isN).sort(tsrt),C=NGSEL=='ng'?CN:NGSEL=='ok'?Vs.filter(r=>!isN(r)).sort(tsrt):Vs.slice().sort(tsrt),rows=[];
-D.forEach((d,i)=>{if(!Vs.some(r=>r.v[i]!=null))return;let n=0;CN.forEach(r=>{if(r.v[i]!=null&&outS(r.v[i],d[2],d[3]))n++});rows.push({d,i,n})});rows.sort(NGSEL=='ng'?((a,b)=>(b.n>0)-(a.n>0)||b.n-a.n||a.i-b.i):((a,b)=>a.i-b.i));
+srcs.forEach(s=>{const D=DIMS[s],Vs=V.filter(r=>r.s==s),C=Vs.filter(r=>r.ok==0||D.some((d,i)=>r.v[i]!=null&&outS(r.v[i],d[2],d[3]))).sort((a,b)=>(a.t>b.t)-(a.t<b.t)),rows=[];
+D.forEach((d,i)=>{if(!Vs.some(r=>r.v[i]!=null))return;let n=0;C.forEach(r=>{if(r.v[i]!=null&&outS(r.v[i],d[2],d[3]))n++});rows.push({d,i,n})});rows.sort((a,b)=>(b.n>0)-(a.n>0)||b.n-a.n||a.i-b.i);
 const red=new Set(),body=rows.map(({d,i,n},ri)=>[dn(d),d[3],d[2],n,...C.map((r,ci)=>{const v=r.v[i];if(v!=null&&outS(v,d[2],d[3]))red.add(ri+','+(4+ci));return v==null?'':v})]);
 const share=rows.filter(x=>x.n>0),tt=share.reduce((t,x)=>t+x.n,0);
-specs.push({n:String(SRC[s]||'Sheet'+s),title:T('THỐNG KÊ CÂY NG','NG 개체 통계')+' · '+(NGSEL=='ng'?'NG':NGSEL=='ok'?'OK':T('Tất cả','전체'))+' · '+SRC[s],sub:[T('Số cây NG / tổng mẫu: ','NG 개체 / 총 샘플: ')+CN.length+' / '+Vs.length+(NGSEL!='ng'?' · '+T('đang xuất ','내보내기 ')+C.length+' '+T('cột','열')+' ('+(NGSEL=='ng'?'NG':NGSEL=='ok'?'OK':T('Tất cả','전체'))+')':'')+(tt?' · '+T('Hạng mục lỗi nhiều nhất: ','최다 불량 항목: ')+dn(share.reduce((x,y)=>y.n>x.n?y:x,share[0]).d)+' ('+(100*share.reduce((x,y)=>y.n>x.n?y:x,share[0]).n/tt).toFixed(1)+'%)':'')],
-head:[[T('Hạng mục','항목'),'Max','Min',T('SL NG','NG 수'),...C.map(r=>r.k.slice(2)+(NGSEL=='ng'?'':isN(r)?' · NG':' · OK'))],['','','','',...C.map(r=>r.t.slice(5,16))]],body,red,fz:4,leftN:1,minw:9,hh:20,boldCols:[3],
-foot:[NGSEL=='ng'?T('Ô tô đỏ = kích thước ngoài spec (NG). Mỗi cột là 1 cây NG, tiêu đề cột: máy / ngày giờ đo.','빨간 셀 = 규격 초과(NG). 각 열은 NG 개체 1개, 제목: 설비 / 측정 일시.'):T('Ô tô đỏ = kích thước ngoài spec (NG). Mỗi cột là 1 cây '+(NGSEL=='ok'?'OK':'(OK / NG)')+', hạng mục theo thứ tự D1 → hết.','빨간 셀 = 규격 초과(NG). 각 열은 '+(NGSEL=='ok'?'OK':'OK/NG')+' 개체 1개, 항목은 D1부터 순서대로.')]})});
-try{await xlWrite(specs,'NG_'+(NGSEL=='ng'?'':NGSEL=='ok'?'OK_':'tat-ca_')+(all?'tong-the':'may')+'_'+new Date().toISOString().slice(0,10)+'.xlsx')}catch(e){await ngExcelX()}}
+specs.push({n:String(SRC[s]||'Sheet'+s),title:T('THỐNG KÊ CÂY NG','NG 개체 통계')+' · '+SRC[s],sub:[T('Số cây NG / tổng mẫu: ','NG 개체 / 총 샘플: ')+C.length+' / '+Vs.length+(tt?' · '+T('Hạng mục lỗi nhiều nhất: ','최다 불량 항목: ')+dn(share[0].d)+' ('+(100*share[0].n/tt).toFixed(1)+'%)':'')],
+head:[[T('Hạng mục','항목'),'Max','Min',T('SL NG','NG 수'),...C.map(r=>r.k.slice(2))],['','','','',...C.map(r=>r.t.slice(5,16))]],body,red,fz:4,leftN:1,minw:9,hh:20,boldCols:[3],
+foot:[T('Ô tô đỏ = kích thước ngoài spec (NG). Mỗi cột là 1 cây NG, tiêu đề cột: máy / ngày giờ đo.','빨간 셀 = 규격 초과(NG). 각 열은 NG 개체 1개, 제목: 설비 / 측정 일시.')]})});
+try{await xlWrite(specs,'NG_'+(all?'tong-the':'may')+'_'+new Date().toISOString().slice(0,10)+'.xlsx')}catch(e){await ngExcelX()}}
 function ovShare(V){const both=uniq(V.map(r=>r.p)).length>1,M=new Map();let tot=0;
 V.forEach(r=>{const D=DIMS[r.s];if(!D)return;D.forEach((d,i)=>{const v=r.v[i];if(v!=null&&outS(v,d[2],d[3])){const k=r.p+'|'+dn(d);M.set(k,(M.get(k)||0)+1);tot++}})});
 const L=[...M].sort((a,b)=>b[1]-a[1]).map(([k,n])=>{const i=k.indexOf('|'),pp=k.slice(0,i),nm=k.slice(i+1);return [(both?(pp=='Rear'?'R ':'F '):'')+nm,n,0,pp,nm]}),TOPN=10,top=L.slice(0,TOPN);if(L.length>TOPN)top.push([T('Khác ('+(L.length-TOPN)+' hạng mục)','기타 ('+(L.length-TOPN)+'개 항목)'),tot-top.reduce((t,x)=>t+x[1],0),1]);
@@ -1310,10 +1288,4 @@ $('thm').onclick=()=>{const n=ovDark()?'light':'dark';document.documentElement.d
 try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',thUi)}catch(e){}
 
 applyLang();thUi();render();cfgTab();initUp().then(clStart,clStart);
-</script><script>function v710go(t){if(window.parent!==window){try{parent.postMessage({v710nav:t},'*');return}catch(e){}}if(t==='home')return;window.open('https://mct2027.github.io/V710-CMM/','_blank','noopener')}
-/* tự co giãn trang (PC): chỉnh chiều cao biểu đồ hàng 2 cho vừa màn hình */
-(function(){const root=document.documentElement;let tq=0;function fitA(){try{if(innerWidth<1400){root.style.removeProperty('--cs');return}const m=document.querySelector('.g2.m3');if(!m||m.offsetParent===null){return}let k=parseFloat(root.style.getPropertyValue('--cs'))||260;const run=()=>{for(let i=0;i<5;i++){root.style.setProperty('--cs',k+'px');const b=m.getBoundingClientRect().bottom+scrollY,d=b-(innerHeight-10);if(Math.abs(d)<3)break;k=Math.max(110,Math.min(420,k-d))}root.style.setProperty('--cs',k+'px');return m.getBoundingClientRect().bottom+scrollY-(innerHeight-10)};root.classList.remove('ft1','ft2');let d=run();if(d>3){root.classList.add('ft1');k=Math.max(k,200);d=run()}if(d>3){root.classList.add('ft2');k=Math.max(k,200);run()}}catch(e){}}
-window.fitA=fitA;const q=()=>{clearTimeout(tq);tq=setTimeout(fitA,80)};addEventListener('resize',q);
-if(window.ResizeObserver){const ro=new ResizeObserver(q);const t=document.querySelector('.top'),r=document.querySelector('.g2.ra'),f=document.getElementById('fb');[t,r,f].forEach(x=>x&&ro.observe(x))}
-if(typeof render==='function'){const r0=render;render=function(){const x=r0.apply(this,arguments);q();return x}}q()})();
 </script></body></html>

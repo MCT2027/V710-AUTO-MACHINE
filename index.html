@@ -728,7 +728,7 @@ if(!confirm(msg)){logA('– Giữ nguyên '+gone.length+' mẫu không còn file
 const n=rmRows(new Set(gone.map(dk)));const FZ=clForce();ds.forEach(d=>FZ.add(d));clForceSet(FZ);
 logA('🗑 Đã xóa '+n+' mẫu không còn file nguồn ('+ds.map(dm).join(', ')+')','🗑 '+n+'건 삭제');await persist();afterData(null);render();clDirty()}
 /* Dọn mẫu check cũ: cùng phần/giờ/giá trị nhưng khác máy = bản gán máy theo quy tắc cũ → bỏ bản ở máy bị dồn nhiều nhất */
-function chkClean(){const G=new Map();UP.forEach(x=>{if(!x[12]||!Array.isArray(x[6]))return;if(x[6].filter(q=>q!=null).length<3)return;const g=x[0]+'|'+x[7]+'|'+x[6].filter(q=>q!=null).length;(G.get(g)||G.set(g,[]).get(g)).push(x)});
+function chkClean(){const G=new Map();UP.forEach(x=>{if(!x[12]||!Array.isArray(x[6]))return;if(x[6].filter(q=>q!=null).length<3)return;const g=x[0]+'|'+x[7]+'|'+x[6].map(q=>q==null?'':Math.round(q*1e3)).join(',');(G.get(g)||G.set(g,[]).get(g)).push(x)});
 const cf=[],K=x=>(x[0]?'R':'F')+mcNm(x[3]);G.forEach(a=>{if(new Set(a.map(K)).size>1)cf.push(a)});if(!cf.length)return 0;
 const cnt={};cf.forEach(a=>new Set(a.map(K)).forEach(m=>cnt[m]=(cnt[m]||0)+1));const rm=new Set(),ds=new Set();
 cf.forEach(a=>{const ms=[...new Set(a.map(K))].sort((m,n)=>cnt[n]-cnt[m]);if(cnt[ms[0]]===cnt[ms[1]])return;a.forEach(x=>{if(K(x)===ms[0]){rm.add(dk(x));ds.add(clDay(x))}})});
@@ -738,7 +738,7 @@ function chkFind(){const A=[...RAW.map(x=>({x,u:0})),...UP.map(x=>({x,u:1}))].so
 A.forEach(o=>{const x=o.x,v=x[6];if(o.u&&(!x[3]||!(x[7]||x[1])||!Array.isArray(v)||v.every(q=>q==null))){bad.push(o);return}
 if(!Array.isArray(v))return;const nn=v.filter(q=>q!=null);if(nn.length<3||new Set(nn).size<2)return;const sg=String(x[7]||x[1]).slice(0,10)+'|'+(x[0]?'R':'F')+mcNm(x[3])+'|'+v.join(',');if(seen.has(sg)){if(o.u)dup.push(o)}else seen.add(sg)});return{dup,bad}}
 $('bchk').onclick=async()=>{if(chkClean()){await persist();afterData(null);render();clDirty()}const{dup,bad}=chkFind(),n=dup.length+bad.length;
-if(!n){sbShow('ok','🔍 '+T('Không thấy vấn đề: ','문제 없음: ')+(RAW.length+UP.length)+T(' mẫu, 0 dòng trùng, 0 dòng lỗi · v5.3',' 건, 중복 0, 오류 0 · v5.3'));return}
+if(!n){sbShow('ok','🔍 '+T('Không thấy vấn đề: ','문제 없음: ')+(RAW.length+UP.length)+T(' mẫu, 0 dòng trùng, 0 dòng lỗi · v5.4',' 건, 중복 0, 오류 0 · v5.4'));return}
 const by={};dup.concat(bad).forEach(o=>{const d=clDay(o.x);if(d)by[d]=(by[d]||0)+1});const ds=Object.keys(by).sort(),lst=ds.slice(-12).map(d=>dm(d)+': '+by[d]).join(', ')+(ds.length>12?' …':'');
 if(!confirm(T('Tìm thấy ','발견: ')+dup.length+T(' dòng trùng, ',' 중복, ')+bad.length+T(' dòng lỗi dữ liệu.',' 오류.')+'\n'+T('Theo ngày: ','날짜별: ')+lst+'.\n\n'+T('Xóa các dòng này? (có thể hoàn tác ngay sau đó)','삭제할까요? (바로 되돌릴 수 있음)')))return;
 const rows=dup.concat(bad).map(o=>o.x),FZ=clForce(),FZ0=[...FZ];ds.forEach(d=>FZ.add(d));clForceSet(FZ);const k=rmRows(new Set(rows.map(dk)));CHKU={rows,FZ0};

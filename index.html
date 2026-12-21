@@ -967,8 +967,8 @@ closeViews(cb);
 const p=document.createElement('div');p.className='cdp';p.dataset.for=id;p.innerHTML=cdHtml(id);const row=cv.parentElement&&cv.parentElement.parentElement;(row&&/\b(g3|g3m)\b/.test(row.className)?row:cv).after(p);cb.classList.add('on');syncOpen(card);fitTbl(p)});
 let LOTPOP=null;
 function lotPopX(){if(LOTPOP){LOTPOP.remove();LOTPOP=null}}
-function goLot(k,md,mk){st.lot={k,md,pm:st.mc.slice()};st.mc=[mk];st.det=1;st.ngm=0;render();scrollTo(0,0)}
-function openLot(k,md,a){const rows=R.filter(r=>fil(r)&&r.pd===k&&(!md||r.md===md)),M={};rows.forEach(r=>{const o=M[r.k]||(M[r.k]={k:r.k,n:0,ng:0});o.n++;if(!r.ok)o.ng++});const L=Object.values(M).sort((x,y)=>num(x.k,y.k));
+function goLot(k,md,mk){/* Lot nằm ngoài kỳ đang chọn (bảng nay liệt kê cả các ngày khác của tháng/tuần/năm) → chuyển kỳ xem sang đúng ngày/khoảng của Lot */const lr=R.filter(r=>filX(r)&&r.pd===k&&(!md||r.md===md));if(lr.some(r=>!inP(r))){const ds=lr.map(r=>r.d).sort();if(ds[0]===ds[ds.length-1]){st.pm='d';st.pv.d=ds[0]}else{st.pm='r';st.pv.r={a:ds[0],b:ds[ds.length-1]}}}st.lot={k,md,pm:st.mc.slice()};st.mc=[mk];st.det=1;st.ngm=0;render();scrollTo(0,0)}
+function openLot(k,md,a){const rows=R.filter(r=>filX(r)&&r.pd===k&&(!md||r.md===md)),M={};rows.forEach(r=>{const o=M[r.k]||(M[r.k]={k:r.k,n:0,ng:0});o.n++;if(!r.ok)o.ng++});const L=Object.values(M).sort((x,y)=>num(x.k,y.k));
 lotPopX();if(!L.length)return;if(L.length==1){goLot(k,md,L[0].k);return}
 const b=a.getBoundingClientRect(),d=document.createElement('div');d.className='lotpop';d.innerHTML=`<div class="sub">${T('Lot có nhiều máy — chọn máy để xem','여러 설비 Lot — 설비 선택')}</div>`+L.map(o=>`<button data-lm="${o.k}">${mcN(o.k)} <span class="sub">${o.n} ${T('mẫu','샘플')} · NG ${o.ng}</span></button>`).join('');
 d.style.left=Math.max(4,Math.min(b.left,innerWidth-240))+'px';d.style.top=(b.bottom+4)+'px';d.onclick=e=>{const x=e.target.closest('[data-lm]');if(x){const mk=x.dataset.lm;lotPopX();goLot(k,md,mk)}};document.body.appendChild(d);LOTPOP=d}

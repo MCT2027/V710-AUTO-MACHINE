@@ -330,7 +330,7 @@ h1{grid-column:1/-1;grid-row:1;font-size:15px;line-height:1.25;margin:0;white-sp
 <div id="upb">
 <div class="sub" data-t="Chọn thư mục chung chứa file Excel (có sheet “ Auto Data”) hoặc file CSV (dữ liệu dùng làm sheet “Auto Data”). Trang tự quét tối đa 4 cấp thư mục con (file sửa trong 30 ngày), tự quét lại khi mở trang và mỗi 5 phút (Chrome/Edge).|“ Auto Data” 시트가 있는 엑셀 파일 또는 CSV 파일(Auto Data 시트용 데이터)이 들어 있는 공유 폴더를 선택하세요. 하위 폴더 최대 4단계(최근 30일 수정 파일)를 자동으로 스캔하며, 페이지를 열 때와 5분마다 다시 스캔합니다(Chrome/Edge)."></div>
 <div class="ur"><span class="sub" data-t="Link / đường dẫn thư mục chung|공유 폴더 링크/경로"></span><input type="text" id="lk"><button id="lko" data-t="Mở link|링크 열기"></button><button id="lkc" data-t="Sao chép|복사"></button></div>
-<div class="ur"><button id="fpick" class="on" data-t="Chọn thư mục (4 cấp)|폴더 선택(4단계)"></button><button id="fscan" data-t="Quét file mới / Kết nối lại|새 파일 스캔 / 다시 연결"></button><button id="fall" data-t="Quét lại toàn bộ|전체 다시 스캔"></button><button id="fdrop" data-t="Bỏ kết nối|연결 해제"></button><button id="ffile" data-t="Chọn file|파일 선택"></button><button id="fclr" data-t="Xóa dữ liệu đã nạp|업로드 데이터 삭제"></button>
+<div class="ur"><button id="fpick" class="on" data-t="Chọn thư mục (4 cấp)|폴더 선택(4단계)"></button><button id="fadd" style="display:none" data-t="＋ Thêm thư mục|＋ 폴더 추가"></button><button id="fscan" data-t="Quét file mới / Kết nối lại|새 파일 스캔 / 다시 연결"></button><button id="fall" data-t="Quét lại toàn bộ|전체 다시 스캔"></button><button id="fdrop" data-t="Bỏ kết nối|연결 해제"></button><button id="ffile" data-t="Chọn file|파일 선택"></button><button id="fclr" data-t="Xóa dữ liệu đã nạp|업로드 데이터 삭제"></button>
 <input type="file" id="ff" multiple accept=".xlsx,.xlsm,.xls,.csv" hidden><input type="file" id="fd" webkitdirectory multiple hidden></div>
 <div class="ur"><span class="sub" data-t="Tự động quét (khi mở trang và theo chu kỳ)|자동 스캔(열 때 및 주기적으로)"></span><select id="fiv"><option value="1">1 phút</option><option value="5">5 phút</option><option value="10">10 phút</option><option value="15">15 phút</option><option value="30">30 phút</option><option value="60">60 phút</option><option value="0">Tắt / 끔</option></select><span class="sub" id="fnote"></span></div>
 <div class="sub" id="flog" style="margin-top:4px;line-height:1.7"></div></div></div>
@@ -547,7 +547,7 @@ matchMedia('(prefers-color-scheme:dark)').onchange=render;
 /* ===== Cập nhật dữ liệu: thư mục chung (tối đa 4 cấp), file Excel có sheet Auto Data ===== */
 const FS_DEP=4,FS_DAYS=30,FSA=!!window.showDirectoryPicker,round4=x=>Math.round(x*1e4)/1e4;
 const REAR_AUTO=[["Profile J1~J5 [10] 0.3", "", 0, 0.27, 0.135], ["Profile L1~L2 [6] 0.3", "", 0, 0.27, 0.135], ["Profile W1_W3_W5_W7 [247] 0.2", "", 0, 0.165, 0.0825], ["Profile W2_W4_W6_W8 [114] 0.2", "", 0, 0.185, 0.0925], ["Profile G1~G4 [8] 0.3", "", 0, 0.28, 0.14], ["D10.2 [CIR-7]", "", 10.1, 10.275, 10.2], ["D10.2 True Position [CIR-7]", "", 0, 0.175, 0.0875], ["D10.2 [CIR-8]", "", 10.1, 10.25, 10.2], ["D10.2 True Position [CIR-8]", "", 0, 0.145, 0.0725], ["Datum-B- D11", "", 10.9, 11.08, 11], ["D11 Hole [CIR-3]", "", 10.9, 11.08, 11], ["D11 Hole True Position [CIR-3]", "", 0, 0.18, 0.09], ["Datum-C- Slot L 9.6", "", 9.5, 9.68, 9.6], ["Datum-C- Slot W 6.44", "", 6.4, 6.58, 6.44], ["Datum-C- True Position", "", 0, 0.055, 0.0275], ["Profile P8~P11 [37.5] 0.3 U 0.3", "", 0, 0.28, 0.14], ["Profile K1~K6 [6] 0.2", "", 0, 0.18, 0.09], ["Profile P12~P15 [81] 0.3", "", 0, 0.28, 0.14], ["Profile H1~H10 [2.5] 0.4 U 0.3", "", 0, 0.365, 0.1825], ["Datum-A- Flatness", "", 0, 0.09, 0.045], ["Profile E1~E5 [3.9] 0.2", "", 0, 0.185, 0.0925], ["Profile D1~D8 [18.5] 0.3", "", 0, 0.245, 0.1225], ["Datum-D- Flatness", "", 0, 0.15, 0.075], ["Profile P31~P34 [35.4] 0.2 U 0.2", "", 0, 0.165, 0.0825], ["Profile P17~P20 [79] 0.3 U 0.1", "", 0, 0.27, 0.135], ["Profile F1~F5 [4.4] 0.2", "", 0, 0.175, 0.0875], ["Profile P27~P28 [243.9] 0.2", "", 0, 0.175, 0.0875], ["Profile P29~P30 [243.8] 0.2", "", 0, 0.165, 0.0825], ["Profile P22~P23 [110.9] 0.2", "", 0, 0.15, 0.075], ["Profile P24~P25 [110.8] 0.2", "", 0, 0.18, 0.09], ["Distance 4X 361 [W1-W2]", "", 360.7, 361.3, 361], ["Distance 4X 361 [W3-W4]", "", 360.7, 361.3, 361], ["Distance 4X 361 [W5-W6]", "", 360.7, 361.3, 361], ["Distance 4X 361 [W7-W8]", "", 360.7, 361.3, 361], ["Distance 5.4 [M2-M5]", "", 5.2, 5.6, 5.4], ["Distance 5.4 [M4-M6]", "", 5.2, 5.6, 5.4]];
-let LS=0,IVT=null,FSH=null,FSB=0,UP=[],DONE={},SPEC={},MSG=['',''],LOG=[],XL;
+let LS=0,IVT=null,FSL=[],FSB=0,UP=[],DONE={},SPEC={},MSG=['',''],LOG=[],XL;
 /* ===== V27: thanh thông báo quét + nhớ trạng thái quét giữa các lần mở trang ===== */
 let META={};try{META=JSON.parse(localStorage.getItem('v710meta')||'{}')}catch(e){}
 const saveMeta=()=>{try{localStorage.setItem('v710meta',JSON.stringify(META))}catch(e){}};
@@ -569,7 +569,11 @@ const sg=D=>D.map(d=>d[0]+'|'+d[2]+'|'+d[3]).join('~'),SIG={};DIMS.forEach((D,i)
 const setMsg=(vi,ko)=>{MSG=[vi,ko];updUi()},logA=(vi,ko)=>{LOG.unshift([vi,ko]);if(LOG.length>12)LOG.pop()};
 function updUi(){const e=$('fst');if(!e)return;e.textContent=T(MSG[0],MSG[1]);$('flog').innerHTML=LOG.slice(0,8).map(x=>T(x[0],x[1])).join('<br>');
 $('fdt').textContent=T('Dữ liệu hiện có đến ','현재 데이터 기준일: ')+(R.length&&DL[0]?dm(DL[0]):'–')+' · '+R.length.toLocaleString('vi-VN')+T(' mẫu',' 샘플')+(UP.length?' · '+T('đã nạp thêm '+UP.length+' mẫu','추가 업로드 '+UP.length+'건'):'')+((LS||META.scan)?' · '+T('Quét lần cuối ','마지막 스캔 ')+fDT(LS||META.scan):'');$('fnote').textContent=FSA?'':T('Trình duyệt này không hỗ trợ tự quét thư mục — dùng nút “Tải dữ liệu lên”.','이 브라우저는 폴더 자동 스캔을 지원하지 않습니다 — “데이터 업로드”를 사용하세요.');
-$('fscan').style.display=$('fall').style.display=$('fdrop').style.display=FSH?'':'none';lsuUi();stampUi()}
+$('fscan').style.display=$('fall').style.display=$('fdrop').style.display=FSL.length?'':'none';fldUi();lsuUi();stampUi()}
+/* nhiều thư mục: danh sách + nút “＋ Thêm thư mục” */
+function fldUi(){const a=$('fadd');if(a)a.style.display=FSA&&FSL.length?'':'none';let d=$('fdl');if(!d){d=document.createElement('div');d.id='fdl';d.style.cssText='display:flex;flex-wrap:wrap;gap:6px;margin:6px 0';const u=$('fpick').parentNode;u.parentNode.insertBefore(d,u.nextSibling);d.onclick=async e=>{const c=e.target.closest('[data-fi]');if(!c)return;const h=FSL[+c.dataset.fi];if(!h||!confirm(T('Bỏ thư mục “'+h.name+'” khỏi danh sách quét? (dữ liệu đã nạp vẫn giữ)','“'+h.name+'” 폴더를 스캔 목록에서 제거할까요? (이미 불러온 데이터는 유지)')))return;FSL.splice(+c.dataset.fi,1);await fsSave();updUi();sched()}}
+d.innerHTML='';d.style.display=FSL.length>1?'flex':'none';FSL.forEach((h,i)=>{const c=document.createElement('span');c.className='tag';c.style.cursor='pointer';c.dataset.fi=i;c.title=T('Bấm để bỏ thư mục này','눌러서 이 폴더 제거');c.textContent='📁 '+h.name+'  ✕';d.appendChild(c)})}
+async function fsSave(){try{if(FSL.length){await idb('set','dirs',FSL.slice());await idb('set','dir',FSL[0])}else{await idb('del','dirs');await idb('del','dir')}}catch(e){}}
 let _nm=[-1,''];const newestM=()=>{if(_nm[0]!==R.length){_nm=[R.length,newestT()]}return _nm[1]};
 document.addEventListener('change',e=>{if(e.target&&e.target.id=='qwin'){try{localStorage.setItem('v710a_cl_win',e.target.value)}catch(x){}clPull(true)}});
 function stampUi(){const e=$('lupd');if(!e)return;let a=0;try{a=Math.max(META.add||0,CLK.at||0)}catch(x){a=META.add||0}const nt=newestM(),ps=[];
@@ -753,16 +757,19 @@ logA('🔍 Đã xóa '+k+' dòng ('+dup.length+' trùng, '+bad.length+' lỗi)',
 sbShow('ok','🔍 '+T('Đã xóa ','삭제: ')+k+T(' dòng ('+dup.length+' trùng, '+bad.length+' lỗi) ',' 건 (중복 '+dup.length+', 오류 '+bad.length+') ')+'<button data-chu="1">↶ '+T('Hoàn tác','되돌리기')+'</button>','🔍 ✓',1)};
 async function chkUndo(){if(!CHKU)return;let k=0;CHKU.rows.forEach(x=>{const q=dk(x);if(DEDUP.has(q))return;DEDUP.add(q);UP.push(x);R.push(mkR(x));k++});clForceSet(new Set(CHKU.FZ0));CHKU=null;srt();idx();await persist();afterData(null);render();clDirty();sbShow('ok','↶ '+T('Đã hoàn tác, khôi phục ','되돌림: ')+k+T(' dòng',' 건'))}
 async function fsList(h,path,dep,out){for await(const[nm,e]of h.entries()){if(e.kind=='file'){if(/\.(xlsx|xlsm|xls|csv)$/i.test(nm)&&!/^~\$/.test(nm))out.push({e,path:path+nm})}else if(dep<FS_DEP)await fsList(e,path+nm+'/',dep+1,out)}return out}
-async function scan(manual,full){if(!FSH||FSB)return;FSB=1;
-try{if(FSH.queryPermission&&await FSH.queryPermission({mode:'read'})!=='granted'&&!(manual&&await FSH.requestPermission({mode:'read'})==='granted')){setMsg('Cần cấp quyền đọc lại thư mục “'+FSH.name+'” — bấm “Quét lại / Kết nối lại”.','폴더 “'+FSH.name+'” 읽기 권한이 필요합니다 — “다시 스캔 / 다시 연결”을 누르세요.');sbShow('wn','<span>⚠ '+T('Cần cấp quyền đọc lại thư mục','폴더 읽기 권한이 필요합니다')+' “'+FSH.name+'” — '+T('dữ liệu đã lưu vẫn hiển thị bình thường, chỉ file mới chưa được quét','저장된 데이터는 정상 표시되며 새 파일만 아직 스캔되지 않았습니다')+'</span><button data-sbgo="1">'+T('Cấp quyền & quét file mới','권한 허용 및 새 파일 스캔')+'</button>');FSB=0;return}
-setMsg('Đang quét thư mục “'+FSH.name+'” (tối đa '+FS_DEP+' cấp)…','폴더 “'+FSH.name+'” 스캔 중(최대 '+FS_DEP+'단계)…');
-sbShow('','<span>⟳ '+T('Đang liệt kê file trong thư mục…','폴더 파일 목록 읽는 중…')+'</span>');const fl=await fsList(FSH,'',0,[]),seen=full?new Set():null,res=await ingest(fl.map(x=>({get:()=>x.e.getFile(),path:FSH.name+'/'+x.path})),full?1:0,seen);if(full&&manual)await prune(seen,res);updUi()}
+async function scan(manual,full){if(!FSL.length||FSB)return;FSB=1;
+try{const ok=[],bad=[];for(const h of FSL){let g=true;try{if(h.queryPermission&&await h.queryPermission({mode:'read'})!=='granted'&&!(manual&&await h.requestPermission({mode:'read'})==='granted'))g=false}catch(e){g=false}(g?ok:bad).push(h)}
+if(bad.length){const nm=bad.map(h=>'“'+h.name+'”').join(', ');setMsg('Cần cấp quyền đọc lại thư mục '+nm+' — bấm “Quét file mới / Kết nối lại”.','폴더 '+nm+' 읽기 권한이 필요합니다 — “새 파일 스캔 / 다시 연결”을 누르세요.');sbShow('wn','<span>⚠ '+T('Cần cấp quyền đọc lại thư mục','폴더 읽기 권한이 필요합니다')+' '+nm+' — '+T('dữ liệu đã lưu vẫn hiển thị bình thường, chỉ file mới chưa được quét','저장된 데이터는 정상 표시되며 새 파일만 아직 스캔되지 않았습니다')+'</span><button data-sbgo="1">'+T('Cấp quyền & quét file mới','권한 허용 및 새 파일 스캔')+'</button>');if(!ok.length){FSB=0;return}}
+const nmo=ok.map(h=>'“'+h.name+'”').join(', ');setMsg('Đang quét '+nmo+' (tối đa '+FS_DEP+' cấp)…',nmo+' 스캔 중(최대 '+FS_DEP+'단계)…');
+sbShow('','<span>⟳ '+T('Đang liệt kê file trong thư mục…','폴더 파일 목록 읽는 중…')+'</span>');const fl=[];let fail=0;for(const h of ok){try{(await fsList(h,'',0,[])).forEach(x=>fl.push({h,x}))}catch(e){fail++;logA('✗ '+h.name+': '+e.message,'✗ '+h.name+': '+e.message)}}
+const seen=full?new Set():null,res=await ingest(fl.map(({h,x})=>({get:()=>x.e.getFile(),path:h.name+'/'+x.path})),full?1:0,seen);if(full&&manual&&!bad.length&&!fail)await prune(seen,res);updUi()}
 catch(e){setMsg('✗ '+e.message,'✗ '+e.message)}FSB=0}
-$('fpick').onclick=async()=>{if(!FSA){$('fd').click();return}try{const h=await showDirectoryPicker({id:'v710',mode:'read'});FSH=h;try{await idb('set','dir',h)}catch(e){}updUi();sched();scan(1,true)}catch(e){if(e.name=='AbortError')return;if(e.name=='SecurityError'||e.name=='TypeError')$('fd').click();else setMsg('✗ '+e.message,'✗ '+e.message)}};
+$('fpick').onclick=async()=>{if(!FSA){$('fd').click();return}try{const h=await showDirectoryPicker({id:'v710',mode:'read'});FSL=[h];await fsSave();updUi();sched();scan(1,true)}catch(e){if(e.name=='AbortError')return;if(e.name=='SecurityError'||e.name=='TypeError')$('fd').click();else setMsg('✗ '+e.message,'✗ '+e.message)}};
 $('fd').onchange=e=>{const fs=[...e.target.files].filter(f=>/\.(xlsx|xlsm|xls|csv)$/i.test(f.name)&&!/^~\$/.test(f.name)&&(f.webkitRelativePath||f.name).split('/').length-2<=FS_DEP);e.target.value='';ingest(fs.map(f=>({get:()=>Promise.resolve(f),path:f.webkitRelativePath||f.name})),1)};
 $('ffile').onclick=()=>$('ff').click();$('ff').onchange=e=>{const fs=[...e.target.files];e.target.value='';ingest(fs.map(f=>({get:()=>Promise.resolve(f),path:f.name})),2);};
 $('fscan').onclick=()=>scan(1);$('fall').onclick=()=>scan(1,true);
-$('fdrop').onclick=async()=>{FSH=null;sched();try{await idb('del','dir')}catch(e){}setMsg('Đã bỏ kết nối thư mục.','폴더 연결을 해제했습니다.')};
+$('fadd').onclick=async()=>{if(!FSA)return;try{const h=await showDirectoryPicker({id:'v710b',mode:'read'});for(const o of FSL){try{if(await o.isSameEntry(h)){setMsg('Thư mục “'+h.name+'” đã có trong danh sách.','“'+h.name+'” 폴더는 이미 목록에 있습니다.');return}}catch(e){}}FSL.push(h);await fsSave();updUi();sched();scan(1,false)}catch(e){if(e.name=='AbortError')return;setMsg('✗ '+e.message,'✗ '+e.message)}};
+$('fdrop').onclick=async()=>{FSL=[];sched();await fsSave();setMsg('Đã bỏ kết nối thư mục.','폴더 연결을 해제했습니다.')};
 $('fclr').onclick=async()=>{try{localStorage.removeItem('v710meta')}catch(e){}try{await idb('del','up');await idb('del','done')}catch(e){}location.reload()};
 $('gup').onclick=()=>{upCollapse(false);$('upc').scrollIntoView({behavior:'smooth'})};
 try{$('lk').value=localStorage.getItem('v710lnk')||''}catch(e){}
@@ -775,19 +782,19 @@ try{if(!localStorage.getItem('v710nt2')){localStorage.setItem('v710nt2','1');awa
 try{if(!localStorage.getItem('v710nt1')){localStorage.setItem('v710nt1','1');await idb('del','done')}}catch(e){}
 try{if(!localStorage.getItem('v710md1')){localStorage.setItem('v710md1','1');await idb('del','done')}}catch(e){}
 try{const u=await idb('get','up');if(u&&u.rows){const mp={};(u.ex||[]).forEach(([i,D,nm])=>{const k=sg(D);let ns=SIG[k];if(ns==null){ns=DIMS.push(D)-1;SIG[k]=ns;SRC[ns]=nm}mp[i]=ns});
-u.rows.forEach(x=>{if(mp[x[5]]!=null)x[5]=mp[x[5]];const q=dk(x);if(DEDUP.has(q))return;DEDUP.add(q);UP.push(x);R.push(mkR(x))})}DONE=(await idb('get','done'))||{};SPEC=(await idb('get','spec'))||{};FSH=(await idb('get','dir'))||null}catch(e){}
+u.rows.forEach(x=>{if(mp[x[5]]!=null)x[5]=mp[x[5]];const q=dk(x);if(DEDUP.has(q))return;DEDUP.add(q);UP.push(x);R.push(mkR(x))})}DONE=(await idb('get','done'))||{};SPEC=(await idb('get','spec'))||{};{const ds=await idb('get','dirs'),d1=await idb('get','dir');FSL=Array.isArray(ds)&&ds.length?ds:(d1?[d1]:[])}}catch(e){}
 if(UP.length)afterData();else updUi();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
-upInit();sched();if(FSH)scan(0)}
+upInit();sched();if(FSL.length)scan(0)}
 const IV=()=>{let v=10;try{const q=localStorage.getItem('v710iv');if(q!=null&&!isNaN(+q))v=+q}catch(e){}return v};
-function sched(){if(IVT){clearInterval(IVT);IVT=null}const m=IV();if(FSH&&m>0)IVT=setInterval(()=>{if(!document.hidden)scan(0)},m*6e4)}
+function sched(){if(IVT){clearInterval(IVT);IVT=null}const m=IV();if(FSL.length&&m>0)IVT=setInterval(()=>{if(!document.hidden)scan(0)},m*6e4)}
 function upCollapse(c){$('upb').style.display=c?'none':'';$('upcc').textContent=c?'▸':'▾';tt();try{localStorage.setItem('v710upc',c?'1':'0')}catch(e){}}
 function upInit(){let c=!!R.length;try{const q=localStorage.getItem('v710upc');if(q!=null)c=q=='1'}catch(e){}upCollapse(c);$('upcc').onclick=()=>upCollapse($('upb').style.display!='none');
 $('fiv').value=String(IV());$('fiv').onchange=()=>{try{localStorage.setItem('v710iv',$('fiv').value)}catch(e){}sched()};
 $('bup').onclick=()=>saveSend();
-$('bscan').onclick=async()=>{const b=$('bscan');if(FSH){b.classList.add('bz');try{await scan(1)}finally{b.classList.remove('bz')}}else if(FSA)$('fpick').click();else $('ffile').click()};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&FSH&&Date.now()-LS>6e4)scan(0)});
-let PGR=0;document.addEventListener('click',async()=>{if(PGR||!FSH)return;PGR=1;try{if(await FSH.queryPermission({mode:'read'})!=='granted'&&await FSH.requestPermission({mode:'read'})==='granted')scan(1)}catch(e){}},true)}
+$('bscan').onclick=async()=>{const b=$('bscan');if(FSL.length){b.classList.add('bz');try{await scan(1)}finally{b.classList.remove('bz')}}else if(FSA)$('fpick').click();else $('ffile').click()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&FSL.length&&Date.now()-LS>6e4)scan(0)});
+let PGR=0;document.addEventListener('click',async()=>{if(PGR||!FSL.length)return;PGR=1;try{for(const h of FSL){if(await h.queryPermission({mode:'read'})!=='granted'&&await h.requestPermission({mode:'read'})==='granted')PGR=2}if(PGR==2)scan(1)}catch(e){}},true)}
 
 /* ===== Bảng tổng hợp NG theo hạng mục (kích thước) — kèm Min / Max / TB / σ / Cpk ===== */
 function dimSum(V){const A={};let hits=0,so=0;const pb=(v,c)=>`<span class="rb"><i style="width:${Math.min(100,v)}%;background:${c}"></i></span>`;

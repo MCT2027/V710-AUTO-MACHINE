@@ -349,7 +349,7 @@ let LANG='vi';try{LANG=localStorage.getItem('v710lang')||'vi'}catch(e){}
 const T=(vi,ko)=>LANG=='ko'?ko:vi;
 const mcNm=v=>String(v==null?'':v).toUpperCase().replace(/^([1-8])(?:-[1-8])?(T?)$/,'$1$2');
 let CKM=0;
-const mkR=r=>{const cn=r[12]?String(r[12]).replace(/\D/g,''):'',pf=r[0]?'R ':'F ',mc0=mcNm(r[3]),mcc=cn?mcNm(cn):'';const o={p:r[0]?'Rear':'Front',pd:r[1],md:r[10]||r[1],ca:r[2]?'Đêm':'Ngày',ok:r[4],s:r[5],v:r[6],t:r[7]||'',mold:r[8]||'',pt:r[9]||null,hp:r[11]!=null?!!r[11]:(!!r[10]&&r[10]!==r[1]),ck:r[12]||''};Object.defineProperty(o,'d',{get:()=>DT=='m'?o.md:o.pd,enumerable:true});Object.defineProperty(o,'mc',{get:()=>CKM&&mcc?mcc:mc0,enumerable:true});Object.defineProperty(o,'k',{get:()=>pf+(CKM&&mcc?mcc:mc0),enumerable:true});Object.defineProperty(o,'kh',{get:()=>(CFG[o.k]&&CFG[o.k].kh)||o.mold||''});Object.defineProperty(o,'jg',{get:()=>jigOf(o.k)});Object.defineProperty(o,'dk0',{value:pf+mc0+'|'+o.t});return o},R=RAW.map(mkR),SRC=['Front','Rear','Front · Auto'],BASE=DIMS.length;
+const mkR=r=>{const cn=r[12]?String(r[12]).replace(/\D/g,''):'',pf=r[0]?'R ':'F ',mc0=mcNm(r[3]),mcc=cn?mcNm(cn):'';const o={p:r[0]?'Rear':'Front',pd:r[1],md:r[10]||r[1],ca:r[2]?'Đêm':'Ngày',ok:r[4],s:r[5],v:r[6],t:r[7]||'',mold:r[8]||'',pt:r[9]||null,hp:r[11]!=null?!!r[11]:(!!r[10]&&r[10]!==r[1]),ck:r[12]||'',rc:r[12]==='RC'};Object.defineProperty(o,'d',{get:()=>DT=='m'?o.md:o.pd,enumerable:true});Object.defineProperty(o,'mc',{get:()=>CKM&&mcc?mcc:mc0,enumerable:true});Object.defineProperty(o,'k',{get:()=>pf+(CKM&&mcc?mcc:mc0),enumerable:true});Object.defineProperty(o,'kh',{get:()=>(CFG[o.k]&&CFG[o.k].kh)||o.mold||''});Object.defineProperty(o,'jg',{get:()=>jigOf(o.k)});Object.defineProperty(o,'dk0',{value:pf+mc0+'|'+o.t});return o},R=RAW.map(mkR),SRC=['Front','Rear','Front · Auto'],BASE=DIMS.length;
 const srt=()=>R.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.t<b.t?-1:a.t>b.t?1:0);
 const wkC={};const wkOf=d=>wkC[d]||(wkC[d]=wkRaw(d));const wkRaw=d=>{const t=new Date(d+'T00:00:00Z');t.setUTCDate(t.getUTCDate()-((t.getUTCDay()+6)%7)+3);const y=t.getUTCFullYear(),j=new Date(Date.UTC(y,0,4));return y*100+(1+Math.round(((t-j)/864e5-3+((j.getUTCDay()+6)%7))/7))+''};
 let CFG={};try{CFG=JSON.parse(localStorage.getItem('v710cfg')||'{}')}catch(e){}/*CFG_END*/
@@ -359,18 +359,18 @@ let JC={};const jigOf=k=>JC[k]||(JC[k]=/t$/i.test(k)||/jig/i.test(noteOf(k))?'NE
 let DL,WL,ML,YL;const LAT={d:'',w:'',m:'',y:''};
 function idx(){const o={...LAT},td=new Date().toISOString().slice(0,10);DL=uniq(R.map(r=>r.d)).sort().reverse();WL=uniq(R.map(r=>wkOf(r.d))).sort().reverse();ML=uniq(R.map(r=>r.d.slice(0,7))).sort().reverse();YL=uniq(R.map(r=>r.d.slice(0,4))).sort().reverse();if(!DL.length){DL=[td];WL=[wkOf(td)];ML=[td.slice(0,7)];YL=[td.slice(0,4)]}LAT.d=DL[0];LAT.w=WL[0];LAT.m=ML[0];LAT.y=YL[0];return o}
 idx();
-const st={pm:'d',pv:{...LAT},p:'',md:'',ca:'',kh:[],mc:[],jg:'',det:0,lot:null,ck:0,ngo:0},ch={};let ddOpen='';
+const st={pm:'d',pv:{...LAT},p:'',md:'',ca:'',kh:[],mc:[],jg:'',det:0,lot:null,ck:0,rc:0,ngo:0},ch={};let ddOpen='';
 const inP=r=>st.pm=='r'?(!st.pv.r||(r.d>=st.pv.r.a&&r.d<=st.pv.r.b)):st.pm=='d'?r.d===st.pv.d:st.pm=='w'?wkOf(r.d)===st.pv.w:st.pm=='y'?r.d.slice(0,4)===st.pv.y:r.d.slice(0,7)===st.pv.m;
-const filX=r=>(!st.p||r.p===st.p)&&(!st.ca||r.ca===st.ca)&&(!st.kh.length||st.kh.includes(r.kh))&&(!st.mc.length||st.mc.includes(r.k))&&(!st.jg||r.jg===st.jg)&&(!st.ck||!!r.ck)&&(!st.lot||(r.pd===st.lot.k&&(!st.lot.md||r.md===st.lot.md))),fil=r=>inP(r)&&filX(r);
+const filX=r=>(!st.p||r.p===st.p)&&(!st.ca||r.ca===st.ca)&&(!st.kh.length||st.kh.includes(r.kh))&&(!st.mc.length||st.mc.includes(r.k))&&(!st.jg||r.jg===st.jg)&&(!st.ck||(!!r.ck&&!r.rc))&&(st.rc?!!r.rc:!r.rc)&&(!st.lot||(r.pd===st.lot.k&&(!st.lot.md||r.md===st.lot.md))),fil=r=>inP(r)&&filX(r);
 const num=(a,b)=>a.localeCompare(b,0,{numeric:true});
 const optL={y:v=>T(v,v+'년'),d:v=>dm(v),w:v=>'W'+ +v.slice(4),m:v=>T('T'+ +v.slice(5)+'/'+v.slice(0,4),v.slice(0,4)+'년 '+ +v.slice(5)+'월')};
-const mcN=k=>(st.p?'':(k[0]=='F'?'Front ':'Rear '))+k.slice(2),idN=x=>x;
-const LST=id=>id=='kh'?uniq(R.map(r=>r.kh)).sort(num):uniq(R.filter(r=>(!st.p||r.p===st.p)&&(!st.ck||!!r.ck)).map(r=>r.k)).sort((a,b)=>a[0]==b[0]?num(a,b):a[0]<b[0]?-1:1);
+const mcN=k=>(st.p?'':(k[0]=='F'?'Front ':'Rear '))+(k.slice(2)=='RC'?'Recheck':k.slice(2)),idN=x=>x;
+const LST=id=>id=='kh'?uniq(R.map(r=>r.kh)).sort(num):uniq(R.filter(r=>(!st.p||r.p===st.p)&&(!st.ck||(!!r.ck&&!r.rc))&&(st.rc?!!r.rc:!r.rc)).map(r=>r.k)).sort((a,b)=>a[0]==b[0]?num(a,b):a[0]<b[0]?-1:1);
 function dd(id,lab,unit,nm){const list=LST(id),sel=st[id],cn={};R.forEach(r=>{const k=id=='kh'?r.kh:r.k;cn[k]=(cn[k]||0)+1});
 const l=sel.length?(sel.length<3?sel.map(nm).join(', '):sel.length+unit):T('Tất cả','전체');
 return `<div class="dd"><button data-dd="${id}" class="${sel.length?'on':''}">${lab}: ${l} ▾</button><div class="pn ${ddOpen==id?'o':''}"><div class="ac"><button data-a="all" data-id="${id}">${T('Chọn hết','전체 선택')}</button><button data-a="none" data-id="${id}">${T('Bỏ chọn','선택 해제')}</button></div>${list.map(x=>`<label><input type="checkbox" data-id="${id}" data-v="${x}"${sel.includes(x)?' checked':''}>${nm(x)} <span class="sub">(${cn[x]})</span></label>`).join('')}</div></div>`}
 const num2=(a,b)=>num(a.slice(2),b.slice(2));
-function mrow(){if(!st.p&&!st.mc.length&&!st.ck)return'';const mm=R.filter(r=>inP(r)&&(!st.p||r.p===st.p)&&(!st.ck||!!r.ck)),bd={},ct={};mm.forEach(r=>{if(r.ck)(ct[r.k]=ct[r.k]||new Set()).add(r.ck)});mm.forEach(r=>{if(!r.ok)bd[r.k]=1});
+function mrow(){if(!st.p&&!st.mc.length&&!st.ck&&!st.rc)return'';const mm=R.filter(r=>inP(r)&&(!st.p||r.p===st.p)&&(!st.ck||(!!r.ck&&!r.rc))&&(st.rc?!!r.rc:!r.rc)),bd={},ct={};mm.forEach(r=>{if(r.ck)(ct[r.k]=ct[r.k]||new Set()).add(r.ck)});mm.forEach(r=>{if(!r.ok)bd[r.k]=1});
 const gp=pt=>{if(st.p&&st.p!=pt)return'';const ks=uniq(mm.filter(r=>r.p==pt).map(r=>r.k)).sort(num2);return ks.length?`<div class="mg"><span>${pt}</span>${ks.map(k=>`<button data-mk="${k}"${ct[k]?` title="${[...ct[k]].join(', ')}"`:''} class="${st.mc.length==1&&st.mc[0]==k?'on':''}">${k.slice(2)}${bd[k]?'<i class="nd"></i>':''}</button>`).join('')}</div>`:''};
 return `<div class="mr"><span class="sub">${T('Máy','설비')}</span><button data-mk="" class="${st.mc.length?'':'on'}">${T('Tất cả máy','전체 설비')}</button>${gp('Front')}${gp('Rear')}<button data-det="1" class="ib${st.det?' on':''}" title="${T('Xem chi tiết máy đang chọn','선택한 설비 상세 보기')}"${st.mc.length==1?'':' disabled'}>→</button></div>`}
 let OVV=false,FX=false;
@@ -385,7 +385,7 @@ function bar(){const _sv=fbSave();
 const seg=(k,lab,L)=>`<div class="seg ${st.pm==k?'on':''}"><button data-pm="${k}">${lab}</button><select data-pv="${k}">${L.map(v=>`<option value="${v}"${st.pv[k]==v?' selected':''}>${optL[k](v)}${v==LAT[k]?' ★':''}</option>`).join('')}</select></div>`;
 const tg=(k,o)=>`<div class="bt">${[['',T('Tất cả','전체')]].concat(o).map(([v,t])=>`<button data-k="${k}" data-v="${v}" class="${st[k]==v?'on':''}">${t}</button>`).join('')}</div>`;
 const dtb=`<div class="lg">${[['m',T('Ngày đo','측정일')],['p',T('Ngày SX','생산일')]].map(([v,t])=>`<button data-dt="${v}" class="${DT==v?'on':''}">${t}</button>`).join('')}</div><i class="vs"></i>`;
-const NCK=R.filter(r=>r.ck&&inP(r)).length,tgp=()=>`<div class="bt">${[['',T('Tất cả','전체')],['Front','Front'],['Rear','Rear']].map(([v,t])=>`<button data-k="p" data-v="${v}" class="${st.p==v?'on':''}">${t}</button>`).join('')}<button data-ck="1" class="ck${st.ck?' on':''}"${NCK||st.ck?'':' disabled'} title="${T('Xem dữ liệu kiểm tra (file có M7C, M5C… trong tên)','검사 데이터 보기(파일명에 M7C 등 포함)')}">Check${NCK?` <span class="sub">${NCK}</span>`:''}</button></div>`;
+const NCK=R.filter(r=>r.ck&&!r.rc&&inP(r)).length,NRC=R.filter(r=>r.rc&&inP(r)).length,tgp=()=>`<div class="bt">${[['',T('Tất cả','전체')],['Front','Front'],['Rear','Rear']].map(([v,t])=>`<button data-k="p" data-v="${v}" class="${st.p==v?'on':''}">${t}</button>`).join('')}<button data-ck="1" class="ck${st.ck?' on':''}"${NCK||st.ck?'':' disabled'} title="${T('Xem dữ liệu kiểm tra (file có M7C, M5C… trong tên)','검사 데이터 보기(파일명에 M7C 등 포함)')}">Check${NCK?` <span class="sub">${NCK}</span>`:''}</button><button data-rc="1" class="ck${st.rc?' on':''}"${NRC||st.rc?'':' disabled'} title="${T('Đo lại hàng (file có “Recheck” trong tên) — không tính vào Tất cả','재측정(파일명에 Recheck) — 전체에 미포함')}">Recheck${NRC?` <span class="sub">${NRC}</span>`:''}</button></div>`;
 const xa=st.pm!='d'||!!st.jg||(st.kh&&st.kh.length>0),xo=h=>'<span class="xo">'+h+'</span>',
 fxb=`<button type="button" class="fxb${FX?' open':''}${xa&&!FX?' act':''}" data-fx="1" title="${FX?T('Thu gọn bộ lọc','필터 접기'):T('Mở rộng: Tuần · Tháng · Năm · Từ–đến · NEW/OLD · Khuôn','펼치기: 주·월·연·기간·NEW/OLD·금형')}">${FX?'◂':'▸'}</button>`;
 {const h=$('ngh');if(h){h.appendChild($('ngbk'));h.appendChild($('ngf'))}}$('fb').classList.toggle('fxo',FX);
@@ -394,7 +394,8 @@ tgp()+tg('ca',[['Ngày',T('☀ Ngày','☀ 주간')],['Đêm',T('☾ Đêm','☾
 dd('kh',T('Khuôn','금형'),T(' khuôn',' 금형'),khl))+'</div>'+ngSlot(mrow())+(OVV?ovCtl():'');fbRestore(_sv)}
 $('fb').onclick=e=>{const b=e.target.closest('button');if(!b)return;
 if(b.dataset.fx){FX=!FX;bar();return}
-if(b.dataset.ck){st.ck=st.ck?0:1;CKM=st.ck;st.mc=[];st.det=0;render();return}
+if(b.dataset.ck){st.ck=st.ck?0:1;if(st.ck)st.rc=0;CKM=st.ck;st.mc=[];st.det=0;render();return}
+if(b.dataset.rc){st.rc=st.rc?0:1;if(st.rc){st.ck=0;CKM=0}st.mc=[];st.det=0;render();return}
 if(b.dataset.dt){if(DT!=b.dataset.dt){DT=b.dataset.dt;try{localStorage.setItem('v710dt',DT)}catch(x){}srt();idx();st.pv={...LAT};render()}return}
 if(b.dataset.det){if(st.mc.length==1){st.det=st.det?0:1;render();scrollTo(0,0)}return}
 if(b.dataset.dd){ddOpen=ddOpen==b.dataset.dd?'':b.dataset.dd;bar();return}
@@ -473,7 +474,7 @@ plugins:[ovPlug(true,false),{id:'tb',afterDatasetsDraw(c){const y=c.scales.y.get
 CDATA.c3=()=>({h:[PML[0].toUpperCase()+PML.slice(1),T('Mẫu','수량'),'OK','NG',T('Lỗi %','불량률 %')],r:days.filter(k=>dmp[k]).map(k=>{const d=dmp[k];return[dmk(k),d.n,d.ok,d.ng,{v:d.e.toFixed(1)+'%',ng:d.n>=MIN&&d.e>avg}]}),note:'TB '+avg.toFixed(1)+'%'});
 const KM={};V.forEach(r=>{(KM[r.k]=KM[r.k]||new Set()).add(r.kh)});const kmS=k=>[...(KM[k]||[])].filter(Boolean).sort(num).join(', ')||T('Chưa ghi','미기재');
 const pb=(v,c)=>`<span class="rb"><i style="width:${Math.min(100,v)}%;background:${c}"></i></span>`;
-$('tm').innerHTML=`<table><thead><tr><th>${T('Máy','설비')}</th><th>JIG</th><th>${T('Mẫu','수량')}</th><th>OK</th><th>NG</th><th class="hs">${T('Hiệu suất','효율')}</th><th>${T('Tỷ lệ lỗi','불량률')}</th><th class="bc"></th></tr></thead><tbody>`+M.map(m=>{const k=m.k,mx2=Math.max(0.1,...M.map(x=>x.e)),tp2=M.find(x=>x.n>=MIN),w2=Math.min(100,100*m.e/(mx2*1.12)),c2=m.n<MIN?'#9aa4b2':m===tp2?css('--ng'):css('--ac');return `<tr class="${m.n<MIN?'lo':''}" data-mk="${m.k}" style="cursor:pointer"><td><b>${m.mc}</b>${st.p?'':' <span class="sub">'+m.pt+'</span>'}</td><td><span class="tag ${jigOf(k)=='NEW'?'new':''}">JIG ${jigOf(k)}</span></td><td>${m.n}</td><td class="ok">${m.ok}</td><td class="${m.ng?'ng':''}">${m.ng}</td><td class="hs">${pc(m.y)}</td><td class="${m.n>=MIN&&m.e>avg?'ng':''}"><b>${pc(m.e)}</b></td><td class="bc"><span class="ht"><i style="width:${w2}%;background:${c2}"></i></span></td></tr>`}).join('')+'</tbody></table>';
+$('tm').innerHTML=`<table><thead><tr><th>${T('Máy','설비')}</th><th>JIG</th><th>${T('Mẫu','수량')}</th><th>OK</th><th>NG</th><th class="hs">${T('Hiệu suất','효율')}</th><th>${T('Tỷ lệ lỗi','불량률')}</th><th class="bc"></th></tr></thead><tbody>`+M.map(m=>{const k=m.k,mx2=Math.max(0.1,...M.map(x=>x.e)),tp2=M.find(x=>x.n>=MIN),w2=Math.min(100,100*m.e/(mx2*1.12)),c2=m.n<MIN?'#9aa4b2':m===tp2?css('--ng'):css('--ac');return `<tr class="${m.n<MIN?'lo':''}" data-mk="${m.k}" style="cursor:pointer"><td><b>${m.mc=='RC'?'Recheck':m.mc}</b>${st.p?'':' <span class="sub">'+m.pt+'</span>'}</td><td>${m.mc=='RC'?'':`<span class="tag ${jigOf(k)=='NEW'?'new':''}">JIG ${jigOf(k)}</span>`}</td><td>${m.n}</td><td class="ok">${m.ok}</td><td class="${m.ng?'ng':''}">${m.ng}</td><td class="hs">${pc(m.y)}</td><td class="${m.n>=MIN&&m.e>avg?'ng':''}"><b>${pc(m.e)}</b></td><td class="bc"><span class="ht"><i style="width:${w2}%;background:${c2}"></i></span></td></tr>`}).join('')+'</tbody></table>';
 {const ds2=dimSum(V);$('dk').innerHTML=ds2.h||'<div class="sub">'+none+'</div>';const nt=ds2.note||'',ix2=nt.indexOf('Cpk = ');$('dks').textContent=(ix2>=0?nt.slice(0,ix2):nt).trim()+(ds2.ne?' · '+ds2.ne+T(' hạng mục chưa có dữ liệu đo',' 항목 측정 데이터 없음'):'');$('dkc').textContent=ix2>=0?nt.slice(ix2):'';$('dkh').hidden=!nt;fitDk()}
 {const dsm={};VC.forEach(r=>{const o=dsm[gk(r)]||(dsm[gk(r)]={a:new Set(),b:new Set()});o.a.add(r.md);if(r.hp)o.b.add(r.pd)});const rg=S=>{const a=[...S].sort();return !a.length?'':a.length==1?dm(a[0]):dm(a[0])+'–'+dm(a[a.length-1])};const SUB={};if(!YM)VC.forEach(r=>{const g=r.d,o=SUB[g]||(SUB[g]={}),kx=DT=='m'?(r.hp?r.pd:''):r.md,e=o[kx]||(o[kx]={k:kx,n:0,ok:0,ng:0});e.n++;if(r.ok)e.ok++;else e.ng++});
 const SUBL=g=>Object.values(SUB[g]||{}).sort((a,b)=>a.k<b.k?-1:a.k>b.k?1:0).map(x=>({...x,e:100*x.ng/x.n}));
@@ -591,7 +592,8 @@ const MCLRE=/\d{1,2}-\d{1,2}\.(\d{2}(?:[.-]\d{2})*)(?=[\s_-]*check)/i;
 const FNR0=/(?:^|[_\s.\-(\[])(day|night|ngay|ngày|dem|đêm)?[-_ ]*V0*(\d{1,2})[\s_-]+([1-8](?:\s*-\s*[1-8])?)(T)?(?=$|[_\s.\-)\]])/i,TESTRE=/(^|[^a-z])test(?![a-z])/i;
 async function parseFile(f,path){const n0=(f.name||'').normalize('NFC');
 if(TESTRE.test(n0)||TESTRE.test((path||'').normalize('NFC')))return{skip:T('tên file có chữ “test” → bỏ qua','파일명에 “test” 포함 → 제외')};
-if(!(n0.match(FNR0)||path.normalize('NFC').match(FNR0)||n0.match(AUTOFN)||path.normalize('NFC').match(AUTOFN)))return{skip:T('thiếu số khuôn hoặc số máy trong tên file → bỏ qua','파일명에 금형/설비 번호 없음 → 제외')};
+const isRC=/re[-_\s]?check/i.test(n0);
+if(!isRC&&!(n0.match(FNR0)||path.normalize('NFC').match(FNR0)||n0.match(AUTOFN)||path.normalize('NFC').match(AUTOFN)))return{skip:T('thiếu số khuôn hoặc số máy trong tên file → bỏ qua','파일명에 금형/설비 번호 없음 → 제외')};
 const X=await loadX(),ab=await f.arrayBuffer();
 const isCsv=/\.csv$/i.test(f.name||'');let nms,nmA,nmD,W;
 if(isCsv){/* CSV = dữ liệu cho sheet “Auto Data” (cũng đọc được bố cục sheet Data) */
@@ -620,10 +622,11 @@ if(fi.ca==null){if(/(?<![a-z])(night|đêm)(?![a-z])/i.test(fnm))fi.ca=1;else if
 if(dx&&+dx[1]>=1&&+dx[1]<=31&&+dx[2]>=1&&+dx[2]<=12){let y=ex?+ex[1]:new Date(f.lastModified||Date.now()).getFullYear();const cand=Date.UTC(y,+dx[2]-1,+dx[1]),ref=ex?Date.UTC(+ex[1],+ex[2]-1,+ex[3]):(f.lastModified||Date.now());if(cand>ref+864e5*2)y--;fi.pdate=y+'-'+String(+dx[2]).padStart(2,'0')+'-'+String(+dx[1]).padStart(2,'0')}
 if(ex)fi.mdate=ex[1]+'-'+ex[2]+'-'+ex[3];/* Ngày đo = tên thư mục dd.mm chứa file (ca đêm sang ngày hôm sau vẫn nằm trong thư mục ngày bắt đầu ca); ca lấy theo tên file. Không có thư mục ngày → dự phòng: file Night lưu trước 19:00 lùi 1 ngày */{let fdd=null;const q2d=n=>String(n).padStart(2,'0');for(const sg of (path||'').normalize('NFC').split('/').slice(0,-1).reverse()){const m=sg.match(/^\s*(\d{1,2})[.\-_](\d{1,2})\s*$/);if(!m||+m[1]<1||+m[1]>31||+m[2]<1||+m[2]>12)continue;const ref=ex?Date.UTC(+ex[1],+ex[2]-1,+ex[3]):(f.lastModified||Date.now());let y=new Date(ref).getUTCFullYear(),c=Date.UTC(y,+m[2]-1,+m[1]);if(c>ref+864e5*2){y--;c=Date.UTC(y,+m[2]-1,+m[1])}const iso=y+'-'+q2d(m[2])+'-'+q2d(m[1]);if(new Date(c).toISOString().slice(0,10)!==iso||ref-c>864e5*45)continue;fdd=iso;break}
 if(fdd)fi.mdate=fdd;else if(fi.ca===1&&fi.mdate&&f.lastModified&&new Date(f.lastModified).getHours()<19)fi.mdate=sd(fi.mdate,-1)}fi.date=fi.pdate||fi.mdate;const cm=b2.match(/(?:^|[-_.\s(])(m?\d{1,3}c|c\d{1,3}|check[-_ ]?\d{0,3})(?=$|[-_.\s)])/i);if(cm)fi.chk=cm[1].toUpperCase()}
-if(!fi.mcf||(!fi.mold&&!am))return{skip:T('thiếu số khuôn hoặc số máy → bỏ qua','금형/설비 번호 없음 → 제외')};
+if(isRC){fi.chk='RC';fi.mcf='RC'}
+if(!isRC&&(!fi.mcf||(!fi.mold&&!am)))return{skip:T('thiếu số khuôn hoặc số máy → bỏ qua','금형/설비 번호 없음 → 제외')};
 const mc=fi.mcf.toUpperCase();
 /* File check ghi nhiều máy (vd V11-1-2t hoặc V11-1-2-4t): cứ 5 mẫu liên tiếp thuộc 1 máy theo thứ tự, hết vòng thì quay lại máy đầu */
-let mcL=null,rq=0;if(fi.chk&&!/\d/.test(fi.chk)){const lm=fnm.match(MCLRE);if(lm){const sf=/T$/i.test(mc)?'T':'';const L=lm[1].split(/[.-]/).map(x=>x.charAt(0)).filter(x=>/[1-8]/.test(x)).map(x=>x+sf);if(L.length)mcL=L}}
+let mcL=null,rq=0;if(fi.chk&&!isRC&&!/\d/.test(fi.chk)){const lm=fnm.match(MCLRE);if(lm){const sf=/T$/i.test(mc)?'T':'';const L=lm[1].split(/[.-]/).map(x=>x.charAt(0)).filter(x=>/[1-8]/.test(x)).map(x=>x+sf);if(L.length)mcL=L}}
 const mcX=()=>{if(!mcL)return mc;const g=Math.floor(rq++/5);return g<mcL.length?mcL[g]:mc};
 /* ---- Spec (Max/Min/Nominal) từ sheet Auto Data = nền giữ nguyên; bố cục Front và Rear khác nhau ---- */
 const readSpec=()=>{const{rg,c}=A,lw=(r,k)=>String(c(r,k)==null?'':c(r,k)).trim().toLowerCase();
@@ -719,7 +722,7 @@ const mb=(h.length/1048576).toFixed(1);setMsg(PF[0]+'✓ Đã tải xuống '+nm
 
 async function ingest(items,mode,seen){const RM=new Map(R.map(y=>[y.dk0,y])),UPM=new Map(UP.map(y=>[dk(y),y])),UPT=new Map();UP.forEach(x=>{if(x[12]){const t=x[0]+'|'+x[7];(UPT.get(t)||UPT.set(t,[]).get(t)).push(x)}});const lim=Date.now()-FS_DAYS*864e5;let stale=0,add=0,upd=0,skip=0,err=0,ign=0,old=0,fl=0,bad=0,same=0,sinceP=0,NEW=[];
 for(let i=0;i<items.length;i++){const it=items[i];try{const f=await it.get();sbProg(i+1,items.length,f.name);if(mode<1&&f.lastModified<lim){old++;continue}
-const key=(/check/i.test(f.name||'')?'c6|':'c5|')+it.path+'|'+f.size+'|'+f.lastModified;if(mode<1&&DONE[key]){same++;continue}
+const key=(/re[-_\s]?check/i.test(f.name||'')?'c7|':/check/i.test(f.name||'')?'c6|':'c5|')+it.path+'|'+f.size+'|'+f.lastModified;if(mode<1&&DONE[key]){same++;continue}
 setMsg('Đang đọc '+(i+1)+'/'+items.length+': '+f.name,(i+1)+'/'+items.length+' 읽는 중: '+f.name);
 const r=await parseFile(f,it.path);DONE[key]=1;if(!r||r.skip){ign++;logA('– '+f.name+': '+(r&&r.skip||''),'– '+f.name+': '+(r&&r.skip||''));continue}fl++;bad+=r.bad||0;let a=0;
 const st0=stale;r.rows.forEach(x=>{const q=dk(x);if(x[12]){const ol=UPT.get(x[0]+'|'+x[7]);if(ol)for(let oi=ol.length-1;oi>=0;oi--){const o=ol[oi],oq=dk(o);if(oq!==q){ol.splice(oi,1);if(rmRows(new Set([oq]))){RM.delete(oq);UPM.delete(oq);stale++;const FZ=clForce();FZ.add(clDay(o));clForceSet(FZ)}}}}if(seen)seen.add(q);if(DEDUP.has(q)){skip++;const e=RM.get(q);if(e&&(e.pd!==x[1]||e.ca!==(x[2]?'Đêm':'Ngày')||(e.ck||'')!==(x[12]||''))){if(!x[9]&&e.pt)x[9]=e.pt;const nr=mkR(x),i=R.indexOf(e);if(i>=0)R[i]=nr;RM.set(q,nr);const u=UPM.get(q),j=u?UP.indexOf(u):-1;if(j>=0)UP[j]=x;else UP.push(x);UPM.set(q,x);upd++;return}if(e){let c=0;if(x[9]&&!e.pt){e.pt=x[9];c=1}if(x[10]&&e.md!==x[10]){e.md=x[10];c=1}if(c){const u=UPM.get(q);if(u){if(x[9])u[9]=e.pt;u[10]=e.md}upd++}}return}DEDUP.add(q);UP.push(x);NEW.push(x);const nr=mkR(x);R.push(nr);RM.set(q,nr);UPM.set(q,x);a++});add+=a;if(stale>st0)logA('↻ '+f.name+': sửa lại máy cho '+(stale-st0)+' mẫu cũ','↻ '+f.name+': 기존 '+(stale-st0)+'건 설비 수정');
@@ -743,7 +746,7 @@ if(!confirm(msg)){logA('– Giữ nguyên '+gone.length+' mẫu không còn file
 const n=rmRows(new Set(gone.map(dk)));const FZ=clForce();ds.forEach(d=>FZ.add(d));clForceSet(FZ);
 logA('🗑 Đã xóa '+n+' mẫu không còn file nguồn ('+ds.map(dm).join(', ')+')','🗑 '+n+'건 삭제');await persist();afterData(null);render();clDirty()}
 /* Dọn mẫu check cũ: cùng phần/giờ/giá trị nhưng khác máy = bản gán máy theo quy tắc cũ → bỏ bản ở máy bị dồn nhiều nhất */
-function chkClean(){const G=new Map();UP.forEach(x=>{if(!x[12]||!Array.isArray(x[6]))return;if(x[6].filter(q=>q!=null).length<3)return;const g=x[0]+'|'+x[7]+'|'+x[6].map(q=>q==null?'':Math.round(q*1e3)).join(',');(G.get(g)||G.set(g,[]).get(g)).push(x)});
+function chkClean(){const G=new Map();UP.forEach(x=>{if(!x[12]||x[12]==='RC'||!Array.isArray(x[6]))return;if(x[6].filter(q=>q!=null).length<3)return;const g=x[0]+'|'+x[7]+'|'+x[6].map(q=>q==null?'':Math.round(q*1e3)).join(',');(G.get(g)||G.set(g,[]).get(g)).push(x)});
 const cf=[],K=x=>(x[0]?'R':'F')+mcNm(x[3]);G.forEach(a=>{if(new Set(a.map(K)).size>1)cf.push(a)});if(!cf.length)return 0;
 const cnt={};UP.forEach(x=>{if(x[12]){const m=K(x)+'|'+clDay(x);cnt[m]=(cnt[m]||0)+1}});const KD=x=>K(x)+'|'+clDay(x);const rm=new Set(),ds=new Set();
 cf.forEach(a=>{const ms=[...new Set(a.map(KD))].sort((m,n)=>cnt[n]-cnt[m]);if(cnt[ms[0]]===cnt[ms[1]])return;a.forEach(x=>{if(KD(x)===ms[0]){rm.add(dk(x));ds.add(clDay(x))}})});
@@ -1117,7 +1120,7 @@ function clStart(){clUi();setInterval(()=>{if(CLK.tok()&&CLK.repo())clPush()},30
 const OVS=Object.assign({m:'e',g:'d',by:'p',r:'1'},(()=>{try{return JSON.parse(localStorage.getItem('v710ov')||'{}')}catch(e){return{}}})());
 const OVP={l:['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647'],d:['#338ced','#e76624','#00a888','#d28e05','#e24d8b','#0aac23','#9887ef','#eb6263']};
 const ovDark=()=>{const t=document.documentElement.dataset.theme;return t=='dark'||(t!='light'&&matchMedia('(prefers-color-scheme:dark)').matches)};
-const filO=(r,nm)=>(!st.p||r.p===st.p)&&(!st.ca||r.ca===st.ca)&&(!st.kh.length||st.kh.includes(r.kh))&&(nm||!st.mc.length||st.mc.includes(r.k))&&(!st.jg||r.jg===st.jg)&&(!st.ck||!!r.ck);
+const filO=(r,nm)=>(!st.p||r.p===st.p)&&(!st.ca||r.ca===st.ca)&&(!st.kh.length||st.kh.includes(r.kh))&&(nm||!st.mc.length||st.mc.includes(r.k))&&(!st.jg||r.jg===st.jg)&&(!st.ck||(!!r.ck&&!r.rc))&&(st.rc?!!r.rc:!r.rc);
 const ovPk=(d,g)=>g=='d'?d:g=='w'?wkOf(d):d.slice(0,7);
 const ovGK={p:r=>r.p,kh:r=>r.kh||'–',jg:r=>r.jg,ca:r=>r.ca};
 const ovLbIdx=v=>{const ix=[];v.forEach((x,i)=>{if(x!=null)ix.push(i)});if(ix.length<=8)return ix;const o=[];ix.forEach((i,k)=>{const p=k?v[ix[k-1]]:-Infinity,n=k<ix.length-1?v[ix[k+1]]:-Infinity;if(v[i]>=p&&v[i]>=n)o.push(i)});const L=ix[ix.length-1];if(!o.includes(L))o.push(L);return o};
@@ -1134,7 +1137,7 @@ g.restore()}catch(e){}}});
 const DG={n:'',p:'Front',g:'d',mt:'e',a:'',b:''};
 const isoW=d=>{const t=new Date(d+'T00:00:00Z'),w=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-w+3);const y=t.getUTCFullYear(),j=new Date(Date.UTC(y,0,4)),wk=1+Math.round(((t-j)/864e5-3+((j.getUTCDay()+6)%7))/7);return y+'-W'+String(wk).padStart(2,'0')};
 const dgKey=(d,g)=>g=='d'?d:g=='w'?isoW(d):g=='m'?d.slice(0,7):d.slice(0,4);
-function dgRows(){const fT=r=>(!st.p||r.p===st.p)&&(!st.ca||r.ca===st.ca)&&(!st.kh.length||st.kh.includes(r.kh))&&(!st.mc.length||st.mc.includes(r.k))&&(!st.jg||r.jg===st.jg)&&(!st.ck||!!r.ck),ix={},out=[];
+function dgRows(){const fT=r=>(!st.p||r.p===st.p)&&(!st.ca||r.ca===st.ca)&&(!st.kh.length||st.kh.includes(r.kh))&&(!st.mc.length||st.mc.includes(r.k))&&(!st.jg||r.jg===st.jg)&&(!st.ck||(!!r.ck&&!r.rc))&&(st.rc?!!r.rc:!r.rc),ix={},out=[];
 R.forEach(r=>{if(r.p!==DG.p||!fT(r))return;let i=ix[r.s];if(i===undefined){const D=DIMS[r.s]||[];i=ix[r.s]=D.findIndex(d=>dn(d)===DG.n)}if(i<0)return;const v=r.v[i];if(v==null)return;const d=DIMS[r.s][i];out.push({d:r.d,ng:outS(v,d[2],d[3])?1:0})});return out}
 function dgRender(){const box=$('dgb');if(!box)return;const all=dgRows(),ds=all.map(x=>x.d).sort();
 if(!all.length){box.innerHTML='<div class="sub">'+T('Không có dữ liệu','데이터 없음')+'</div>';return}

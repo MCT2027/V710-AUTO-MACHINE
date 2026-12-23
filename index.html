@@ -1167,7 +1167,11 @@ if(L>4&&h[0]==='#'&&h[L-1]==='KQ'){const ser=[];for(let j=3;j<L-1;j++)ser.push({
 if(L==5&&h[1]==='N')return{type:'bar',cat:0,catStr:1,ser:[{col:2},{col:3}],dec:3};
 return null}
 function dlFromData(id){const f=CDATA[id];if(!f)return null;const o=f(),ch=dlChart(id,o);const dn2=v=>typeof v=='string'&&/^-?\d+(\.\d+)?$/.test(v.trim())?+v:dlNum(v);let h=[...o.h],rows=o.r.map(r=>r.map(c=>dn2(typeof c=='object'&&c?c.v:c)));
-if(ch){rows=rows.map(r=>r.map(c=>c==='–'?'':c));if(ch.type=='line'&&ch.ser.length==1&&o.lim)[['max','hi','Max spec'],['min','lo','Min spec'],['nom','nom',T('Danh nghĩa','공칭')]].forEach(([k,key,lb])=>{const v=o.lim[key];if(typeof v=='number'&&isFinite(v)){ch.ser.push({col:h.length,kind:k});h.push(lb);rows.forEach(r=>r.push(v))}})}
+if(ch){rows=rows.map(r=>r.map(c=>c==='–'?'':c));if(ch.type=='line'){const LK=[['max','hi','Max spec'],['min','lo','Min spec'],['nom','nom',T('Danh nghĩa','공칭')]],S0=ch.ser.filter(q=>!q.kind),lm=o.lims||(o.lim?[o.lim]:[]),nz=v=>typeof v=='number'&&isFinite(v);
+const L0=S0.map(q=>lm[S0.length==1?0:q.col-3]||{}),same=L0.length>0&&L0.every(l=>LK.every(([k,key])=>l[key]===L0[0][key]));
+const add=(k,lb,v)=>{ch.ser.push({col:h.length,kind:k});h.push(lb);rows.forEach(r=>r.push(v))};
+if(same||S0.length==1)LK.forEach(([k,key,lb])=>{if(nz(L0[0]&&L0[0][key]))add(k,lb,L0[0][key])});
+else S0.forEach((q,i)=>LK.slice(0,2).forEach(([k,key,lb])=>{if(nz(L0[i][key]))add(k,lb+' '+h[q.col],L0[i][key])}))}}
 const red=new Set();o.r.forEach((r,ri)=>r.forEach((c,ci)=>{if(c&&typeof c=='object'&&c.ng)red.add(ri+','+ci)}));
 let stats=null;if(ch&&ch.type=='line'&&o.lims){const nd=x=>x==null||!isFinite(x)?'':+x.toFixed(3),B=[];ch.ser.filter(q=>!q.kind).forEach(q=>{const ix=q.col,v=rows.map(r=>r[ix]).filter(x=>typeof x=='number'),ng=[...red].filter(k=>+k.split(',')[1]==ix).length,lm=o.lims[ix-3]||{};if(!v.length)return;B.push([h[ix],v.length,ng,+(100*ng/v.length).toFixed(1),nd(Math.min(...v)),nd(Math.max(...v)),nd(v.reduce((x,y)=>x+y,0)/v.length),nd(lm.lo),nd(lm.hi)])});
 if(B.length)stats={title:T('Thống kê theo điểm đo','측정점별 통계'),head:[T('Điểm đo','측정점'),'N',T('SL NG','NG 수'),T('Tỉ lệ NG %','NG율 %'),'Min','Max',T('TB','평균'),T('Min spec','규격 하한'),T('Max spec','규격 상한')],body:B}}

@@ -732,7 +732,11 @@ setMsg(`${hm} · Đã đọc ${fl} file: thêm ${add} mẫu mới`+(skip?`, ${sk
 `${hm} · 파일 ${fl}개 읽음: 신규 ${add}건`+(skip?`, 중복 ${skip}건 제외`:'')+(err?`, 오류 파일 ${err}개`:'')+(ign?`, 제외된 파일 ${ign}개(금형/설비 번호 없음, “test” 포함, 시트 없음)`:'')+(old?`, ${FS_DAYS}일 이전 파일 ${old}개`:''));const res={fl,add,upd,skip,err,ign,old,same,bad,sv};LS=Date.now();META.scan=LS;META.latest=newestT();if(add){META.add=LS;META.added=add}saveMeta();sbDone(res);updUi();if(add||upd||cl)clDirty();return res}
 function rmRows(qs){if(!qs.size)return 0;let n=0;for(let i=UP.length-1;i>=0;i--)if(qs.has(dk(UP[i]))){UP.splice(i,1);n++}for(let i=R.length-1;i>=0;i--)if(qs.has(R[i].dk0))R.splice(i,1);qs.forEach(q=>DEDUP.delete(q));return n}
 async function prune(seen,res){if(!seen||!seen.size||!res)return;const lo=UP.filter(x=>seen.has(dk(x))).map(clDay).sort()[0];if(!lo)return;
-const gone=UP.filter(x=>!seen.has(dk(x))&&clDay(x)>=lo);if(!gone.length)return;
+let gone=UP.filter(x=>!seen.has(dk(x))&&clDay(x)>=lo);if(!gone.length)return;
+/* An toàn: không xóa khi có file lỗi; ngày mà >30% mẫu mất nguồn → nghi thiếu thư mục theo dõi, chỉ báo, không xóa */
+if(res.err){logA('⚠ Không xóa '+gone.length+' mẫu "mất nguồn" vì có '+res.err+' file đọc lỗi — sửa lỗi rồi quét lại','⚠ 읽기 오류로 삭제 안 함');return}
+{const tot={},g0={};UP.forEach(x=>{const d=clDay(x);tot[d]=(tot[d]||0)+1});gone.forEach(x=>{const d=clDay(x);g0[d]=(g0[d]||0)+1});const sus=Object.keys(g0).filter(d=>g0[d]/tot[d]>.3).sort();
+if(sus.length){const SS=new Set(sus);gone=gone.filter(x=>!SS.has(clDay(x)));logA('⚠ Giữ nguyên mẫu ngày '+sus.map(d=>dm(d)+' ('+g0[d]+'/'+tot[d]+')').join(', ')+' — quá nhiều mẫu không thấy file nguồn, có thể chưa thêm thư mục chứa chúng','⚠ 유지: '+sus.map(dm).join(', '));if(!gone.length)return}}
 const by={};gone.forEach(x=>{const d=clDay(x);by[d]=(by[d]||0)+1});const ds=Object.keys(by).sort(),lst=ds.slice(-12).map(d=>dm(d)+': '+by[d]).join(', ')+(ds.length>12?' …':'');
 const msg=T('Có ','Folder에 없는 ')+gone.length+T(' mẫu đang lưu nhưng KHÔNG còn trong file nào của thư mục (đã bị xóa/đổi tên/sửa). Theo ngày: ',' 건이 저장되어 있습니다. 날짜별: ')+lst+'.\n\n'+T('Xóa các mẫu này khỏi dữ liệu và cloud?','이 데이터를 삭제할까요?')+(res.err?'\n\n'+T('Lưu ý: có '+res.err+' file đọc lỗi; mẫu của file lỗi (nếu từng nạp được) cũng sẽ bị xóa.','주의: 읽기 오류 파일 '+res.err+'개'):'');
 if(!confirm(msg)){logA('– Giữ nguyên '+gone.length+' mẫu không còn file nguồn','– '+gone.length+'건 유지');return}

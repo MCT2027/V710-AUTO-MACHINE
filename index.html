@@ -1066,7 +1066,7 @@ const days=Object.keys(J.days||{}).sort().reverse();CLK.max=days[0]||'';const w=
 for(const d of want){const m=J.days[d];if(LP[d]===m.sig)continue;if(CLK.tok()&&FZ.has(d))continue;
 clSay(T('Cloud: đang tải ','Cloud: 불러오는 중 ')+d+' ('+(got+1)+')…');
 const rr=await clF(b+'data/'+d+'.json.gz?t='+m.sig,{cache:'no-store'});if(!rr.ok)continue;
-const X=clDecode(await clUnz(new Uint8Array(await rr.arrayBuffer())));if(!CLK.tok()){const kp=new Set(X.map(dk)),rm=new Set();UP.forEach(x=>{if(clDay(x)===d&&!kp.has(dk(x)))rm.add(dk(x))});del+=rmRows(rm)}const o=clMergeRows(X,!CLK.tok());add+=o.add;upd+=o.upd;NEW.push(...o.NEW);got++;
+const X=clDecode(await clUnz(new Uint8Array(await rr.arrayBuffer())));if(!CLK.tok()){const kp=new Set(X.map(dk)),rm=new Set();let tl=0;UP.forEach(x=>{if(clDay(x)===d){tl++;if(!kp.has(dk(x)))rm.add(dk(x))}});if(rm.size&&rm.size<=tl*.3)del+=rmRows(rm);else if(rm.size)logA('⚠ Cloud ngày '+dm(d)+' ít hơn máy này '+rm.size+'/'+tl+' mẫu — giữ nguyên, không xóa','⚠ '+dm(d)+' 유지')}const o=clMergeRows(X,!CLK.tok());add+=o.add;upd+=o.upd;NEW.push(...o.NEW);got++;
 if(clSigOf(clByDay()[d]||[])===m.sig)LP[d]=m.sig}
 CLK.saveSig(LP);
 const cl=chkClean();if(add||upd||del||cl){await persist();afterData(first?NEW:null);if(cl)clDirty()}else if(manual)render();
@@ -1091,7 +1091,8 @@ if(r.status==409||r.status==422)continue;if(!r.ok)throw new Error('GitHub '+r.st
 throw new Error(T('xung đột index, thử lại sau','index 충돌'))};
 for(const d of todo.slice().reverse()){n++;CLK.bt=Date.now();clPSay(T('Đang đẩy cloud ','Cloud 전송 중 ')+d+' ('+n+'/'+todo.length+')…');let ok=0;
 for(let t=0;t<3&&!ok;t++){const rem=await ghGet(RP,tk,'data/'+d+'.json.gz');let X=by[d]||[];const mine=clSigOf(X);let same=false;
-if(rem.buf&&!FZ.has(d)){const rx=clDecode(await clUnz(rem.buf)),seen=new Map(X.map(x=>[dk(x),x]));rx.forEach(x=>{const q=dk(x);if(!seen.has(q))seen.set(q,x)});X=[...seen.values()];same=clSigOf(rx)===clSigOf(X)}
+let fz=FZ.has(d),rx0=null;if(fz&&rem.buf){rx0=clDecode(await clUnz(rem.buf));if(X.length<rx0.length*.7){fz=false;logA('⚠ Không ghi đè cloud ngày '+dm(d)+': máy này '+X.length+' mẫu, cloud '+rx0.length+' — gộp thêm thay vì thay thế','⚠ '+dm(d)+' 병합')}}
+if(rem.buf&&!fz){const rx=rx0||clDecode(await clUnz(rem.buf)),seen=new Map(X.map(x=>[dk(x),x]));rx.forEach(x=>{const q=dk(x);if(!seen.has(q))seen.set(q,x)});X=[...seen.values()];same=clSigOf(rx)===clSigOf(X)}
 const sig=clSigOf(X);
 if(!same){const r=await ghPut(RP,tk,'data/'+d+'.json.gz',await clPack(X),rem.sha,'sync '+d+' '+new Date().toISOString());if(r.status==409||r.status==422)continue;if(!r.ok)throw new Error('GitHub '+r.status+(r.status==401||r.status==403?' (token sai/thiếu quyền)':''))}
 pend[d]={n:X.length,sig};tot+=X.length;cnt++;if(sig===mine||same)LP[d]=mine;if(FZ.has(d)){FZ.delete(d);clForceSet(FZ)}ok=1}

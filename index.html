@@ -592,6 +592,7 @@ const MCLRE=/\d{1,2}-\d{1,2}\.(\d{2}(?:[.-]\d{2})*)(?=[\s_-]*check)/i;
 const FNR0=/(?:^|[_\s.\-(\[])(day|night|ngay|ngày|dem|đêm)?[-_ ]*V0*(\d{1,2})[\s_-]+([1-8](?:\s*-\s*[1-8])?)(T)?(?=$|[_\s.\-)\]])/i,TESTRE=/(^|[^a-z])test(?![a-z])/i;
 async function parseFile(f,path){const n0=(f.name||'').normalize('NFC');
 if(TESTRE.test(n0)||TESTRE.test((path||'').normalize('NFC')))return{skip:T('tên file có chữ “test” → bỏ qua','파일명에 “test” 포함 → 제외')};
+if(/(^|[^a-zà-ỹ])m(?:au|ẫu)(?![a-zà-ỹ])/i.test(n0))return{skip:T('tên file có chữ “mẫu” → bỏ qua','파일명에 “mẫu” 포함 → 제외')};
 const isRC=/re[-_\s]?check/i.test(n0);
 if(!isRC&&!(n0.match(FNR0)||path.normalize('NFC').match(FNR0)||n0.match(AUTOFN)||path.normalize('NFC').match(AUTOFN)))return{skip:T('thiếu số khuôn hoặc số máy trong tên file → bỏ qua','파일명에 금형/설비 번호 없음 → 제외')};
 const X=await loadX(),ab=await f.arrayBuffer();
@@ -746,7 +747,11 @@ if(!confirm(msg)){logA('– Giữ nguyên '+gone.length+' mẫu không còn file
 const n=rmRows(new Set(gone.map(dk)));const FZ=clForce();ds.forEach(d=>FZ.add(d));clForceSet(FZ);
 logA('🗑 Đã xóa '+n+' mẫu không còn file nguồn ('+ds.map(dm).join(', ')+')','🗑 '+n+'건 삭제');await persist();afterData(null);render();clDirty()}
 /* Dọn mẫu check cũ: cùng phần/giờ/giá trị nhưng khác máy = bản gán máy theo quy tắc cũ → bỏ bản ở máy bị dồn nhiều nhất */
-function chkClean(){const G=new Map();UP.forEach(x=>{if(!x[12]||x[12]==='RC'||!Array.isArray(x[6]))return;if(x[6].filter(q=>q!=null).length<3)return;const g=x[0]+'|'+x[7]+'|'+x[6].map(q=>q==null?'':Math.round(q*1e3)).join(',');(G.get(g)||G.set(g,[]).get(g)).push(x)});
+/* Recheck: mẫu cũ cùng phần/giờ/giá trị nhưng KHÔNG gắn Recheck (nạp bản cũ, vd máy 1) → xóa, chỉ giữ bản Recheck */
+function rcClean(){let any=false;const vk=x=>x[0]+'|'+x[7]+'|'+(Array.isArray(x[6])?x[6].map(q=>q==null?'':Math.round(q*1e3)).join(','):'');const K=new Set();UP.forEach(x=>{if(x[12]==='RC'){K.add(vk(x));any=true}});if(!any)return 0;
+const rm=new Set(),ds=new Set();UP.forEach(x=>{if(x[12]!=='RC'&&K.has(vk(x))){rm.add(dk(x));ds.add(clDay(x))}});if(!rm.size)return 0;const n=rmRows(rm);if(n){const FZ=clForce();ds.forEach(d=>FZ.add(d));clForceSet(FZ);logA('🔁 Đã chuyển '+n+' mẫu từ máy thường sang Recheck','🔁 '+n+'건 Recheck로 이동')}return n}
+function chkClean(){return rcClean()+chkClean0()}
+function chkClean0(){const G=new Map();UP.forEach(x=>{if(!x[12]||x[12]==='RC'||!Array.isArray(x[6]))return;if(x[6].filter(q=>q!=null).length<3)return;const g=x[0]+'|'+x[7]+'|'+x[6].map(q=>q==null?'':Math.round(q*1e3)).join(',');(G.get(g)||G.set(g,[]).get(g)).push(x)});
 const cf=[],K=x=>(x[0]?'R':'F')+mcNm(x[3]);G.forEach(a=>{if(new Set(a.map(K)).size>1)cf.push(a)});if(!cf.length)return 0;
 const cnt={};UP.forEach(x=>{if(x[12]){const m=K(x)+'|'+clDay(x);cnt[m]=(cnt[m]||0)+1}});const KD=x=>K(x)+'|'+clDay(x);const rm=new Set(),ds=new Set();
 cf.forEach(a=>{const ms=[...new Set(a.map(KD))].sort((m,n)=>cnt[n]-cnt[m]);if(cnt[ms[0]]===cnt[ms[1]])return;a.forEach(x=>{if(KD(x)===ms[0]){rm.add(dk(x));ds.add(clDay(x))}})});

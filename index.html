@@ -1110,15 +1110,36 @@ if(!ok)throw new Error(T('xung đột, thử lại sau','충돌, 나중에 재�
 if(Object.keys(pend).length>=3)await flush()}
 await flush();if(cnt)CLK.lp=Date.now();clPSay(T('Đã đẩy lên cloud ','Cloud 전송 완료 ')+clTm()+' · '+cnt+T(' ngày',' 일')+' · '+tot+T(' mẫu',' 건'));CLK.busy=0;return}
 catch(e){clPSay(T('Đẩy cloud lỗi: ','Cloud 전송 오류: ')+e.message)}CLK.busy=0;if(CLK.dirty){CLK.dirty=0;setTimeout(clPush,2000)}}
+
+/* Dọn cloud: so máy này với cloud 30 ngày gần nhất; ngày nào cloud có dòng mà máy không có → hỏi rồi ghi đè bằng dữ liệu máy (qua clPush + ngày bắt buộc) */
+async function clClean(){const RP=CLK.repo(),tk=CLK.tok();if(!RP||!tk){clPSay(T('Chỉ máy có token mới dọn được cloud','토큰이 있는 PC에서만 정리 가능'));return}
+if(CLK.busy&&Date.now()-CLK.bt<300000){clPSay(T('Đang đẩy cloud, thử lại sau ít phút','전송 중 — 잠시 후 재시도'));return}
+if(CLK.pbusy){clPSay(T('Đang tải cloud, thử lại sau ít phút','불러오는 중 — 잠시 후 재시도'));return}
+CLK.busy=1;CLK.bt=Date.now();let rep=[],skip=[];
+try{clPSay(T('Đang so sánh với cloud…','클라우드와 비교 중…'));
+const ix=await ghGet(RP,tk,'index.json');if(!ix.buf)throw new Error(T('Cloud chưa có dữ liệu','클라우드에 데이터 없음'));
+const J=JSON.parse(new TextDecoder().decode(ix.buf)),all=Object.keys(J.days||{}).sort();if(!all.length)throw new Error(T('Cloud chưa có ngày nào','클라우드에 날짜 없음'));
+const cut=new Date(Date.parse(all[all.length-1]+'T00:00:00Z')-30*864e5).toISOString().slice(0,10),ds=all.filter(d=>d>=cut),by=clByDay();let i=0;
+for(const d of ds){i++;CLK.bt=Date.now();clPSay(T('Đang so sánh ','비교 중 ')+d+' ('+i+'/'+ds.length+')…');
+const rem=await ghGet(RP,tk,'data/'+d+'.json.gz');if(!rem.buf)continue;const rx=clDecode(await clUnz(rem.buf)),X=by[d]||[],ks=new Set(X.map(dk)),ex=rx.filter(x=>!ks.has(dk(x)));if(!ex.length)continue;
+if(X.length<rx.length*.7){skip.push(dm(d)+': '+T('máy ','이 PC ')+X.length+' / cloud '+rx.length);continue}
+const c={};ex.forEach(x=>{const k=x[3]=='RC'?'Recheck':mcNm(x[3])+' '+(x[0]?'Rear':'Front');c[k]=(c[k]||0)+1});rep.push({d,n:ex.length,c})}
+}catch(e){CLK.busy=0;clPSay(T('Dọn cloud lỗi: ','클라우드 정리 오류: ')+e.message);return}
+CLK.busy=0;
+if(!rep.length){clPSay(T('Cloud khớp máy này trong 30 ngày gần nhất — không có gì để dọn','최근 30일 클라우드와 일치 — 정리할 것 없음')+(skip.length?' · '+T('Bỏ qua (máy ít hơn cloud nhiều): ','건너뜀(이 PC 데이터 부족): ')+skip.join('; '):'')+' · '+clTm());return}
+const msg=T('DỌN CLOUD — các ngày dưới đây cloud có mẫu mà máy này không có. Bấm OK sẽ ghi đè các ngày đó bằng dữ liệu của máy này (mẫu thừa trên cloud bị xóa; bản cũ vẫn còn trong lịch sử GitHub).','클라우드 정리 — 아래 날짜는 클라우드에만 있는 샘플이 있습니다. OK를 누르면 이 PC 데이터로 덮어씁니다(GitHub 기록에는 이전 버전이 남음).')+'\n\n'+rep.map(o=>dm(o.d)+': '+T('xóa ','삭제 ')+o.n+' '+T('mẫu','건')+' ('+Object.entries(o.c).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([k,v])=>k+' '+v).join(', ')+')').join('\n')+(skip.length?'\n\n'+T('Bỏ qua (máy ít hơn cloud nhiều, không ghi đè): ','건너뜀: ')+skip.join('; '):'');
+if(!confirm(msg)){clPSay(T('Đã hủy dọn cloud','정리 취소'));return}
+const FZ=clForce();rep.forEach(o=>FZ.add(o.d));clForceSet(FZ);logA('Dọn cloud: ghi đè '+rep.length+' ngày ('+rep.map(o=>dm(o.d)+' −'+o.n).join(', ')+')','클라우드 정리: '+rep.length+'일 덮어쓰기');
+await clPush(true)}
 function clDirty(){if(!CLK.tok()||!CLK.repo())return;try{if(localStorage.getItem('v710a_cl_auto')==='0')return}catch(e){}clearTimeout(CLK.tm);CLK.tm=setTimeout(clPush,3000)}
 function clUi(){let d=$('clw');if(!d){d=document.createElement('details');d.id='clw';d.style.marginTop='8px';$('upb').appendChild(d)}const o=d.open;
 d.innerHTML=`<summary>${T('Đồng bộ cloud (xem online)','클라우드 동기화(온라인 보기)')}</summary><div class="sub" id="cls" style="margin:4px 0"></div><div class="sub" id="clsp" style="margin:4px 0"></div>
 <div class="ur"><span class="sub">${T('Tải dữ liệu của','불러올 기간')}</span><select id="clw2">${[[7,T('7 ngày gần nhất','최근 7일')],[14,T('14 ngày gần nhất','최근 14일')],[30,T('30 ngày gần nhất','최근 30일')],[90,T('90 ngày gần nhất','최근 90일')],[0,T('Tất cả','전체')]].map(([v,t])=>`<option value="${v}"${CLK.win()==v?' selected':''}>${t}</option>`).join('')}</select><button id="clp">${T('Tải dữ liệu cloud ngay','지금 클라우드 불러오기')}</button></div>
 <div class="sub" style="margin:6px 0 2px"><b>${T('Chỉ PC xưởng cần nhập phần dưới','작업장 PC만 아래 입력')}</b> ${T('(máy chỉ xem thì bỏ qua). Thư mục quét chọn ở mục trên.','(보기 전용 PC는 건너뜀). 스캔 폴더는 위에서 선택.')}</div>
-<div class="ur"><label>${T('Kho GitHub','GitHub 저장소')} <input type="text" id="clr" style="min-width:200px;flex:none"></label><label>Token <input type="password" id="clt" size="26" placeholder="github_pat_..."></label><button id="cls2">${T('Lưu','저장')}</button><button id="clh">${T('Đẩy lên cloud ngay','지금 클라우드로 보내기')}</button></div>`;
+<div class="ur"><label>${T('Kho GitHub','GitHub 저장소')} <input type="text" id="clr" style="min-width:200px;flex:none"></label><label>Token <input type="password" id="clt" size="26" placeholder="github_pat_..."></label><button id="cls2">${T('Lưu','저장')}</button><button id="clh">${T('Đẩy lên cloud ngay','지금 클라우드로 보내기')}</button>${CLK.tok()?`<button id="clx" title="${T('So máy này với cloud 30 ngày gần nhất, xóa mẫu thừa trên cloud (hỏi xác nhận trước)','최근 30일 비교 후 클라우드의 불필요 샘플 삭제(확인 후)')}">${T('Dọn cloud','클라우드 정리')}</button>`:''}</div>`;
 d.open=o;$('clr').value=CLK.repo();$('clt').value=CLK.tok()?'••••••••':'';
 $('clw2').onchange=()=>{try{localStorage.setItem('v710a_cl_win',$('clw2').value)}catch(e){}clPull(true)};
-$('clp').onclick=()=>clPull(true);$('clh').onclick=()=>clPush(true);
+$('clp').onclick=()=>clPull(true);$('clh').onclick=()=>clPush(true);if($('clx'))$('clx').onclick=()=>clClean();
 $('cls2').onclick=()=>{const r=$('clr').value.trim(),t=$('clt').value.trim();try{if(r)localStorage.setItem('v710a_cl_repo',r);if(t&&!/^•+$/.test(t))localStorage.setItem('v710a_cl_tok',t)}catch(e){}$('clt').value=CLK.tok()?'••••••••':'';clSay(T('Đã lưu cấu hình','설정 저장됨'));clPull(true)};
 clPSay(CLK.ps);clSay(CLK.st||(CLK.repo()?T('Kho: ','저장소: ')+CLK.repo():T('Chưa xác định kho (mở link GitHub Pages hoặc nhập owner/repo)','저장소 미지정')))}
 function clStart(){clUi();setInterval(()=>{if(CLK.tok()&&CLK.repo())clPush()},300000);if(CLK.repo())clPull(false,true).then(()=>{if(CLK.tok())clDirty()});setInterval(()=>{if(!document.hidden)clPull()},300000);let LPV=0;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&CLK.repo()&&Date.now()-LPV>6e4){LPV=Date.now();clPull()}})}

@@ -728,7 +728,7 @@ for(let i=0;i<items.length;i++){const it=items[i];try{const f=await it.get();sbP
 const key=(/re[-_\s]?check/i.test(f.name||'')?'c7|':/check/i.test(f.name||'')?'c6|':'c5|')+it.path+'|'+f.size+'|'+f.lastModified;if(mode<1&&DONE[key]){same++;continue}
 setMsg('Đang đọc '+(i+1)+'/'+items.length+': '+f.name,(i+1)+'/'+items.length+' 읽는 중: '+f.name);
 const r=await parseFile(f,it.path);DONE[key]=1;if(!r||r.skip){ign++;logA('– '+f.name+': '+(r&&r.skip||''),'– '+f.name+': '+(r&&r.skip||''));continue}fl++;bad+=r.bad||0;let a=0;
-const st0=stale;r.rows.forEach(x=>{const q=dk(x);if(x[12]){const ol=UPT.get(x[0]+'|'+x[7]);if(ol)for(let oi=ol.length-1;oi>=0;oi--){const o=ol[oi],oq=dk(o);if(oq!==q){ol.splice(oi,1);if(rmRows(new Set([oq]))){RM.delete(oq);UPM.delete(oq);stale++;const FZ=clForce();FZ.add(clDay(o));clForceSet(FZ)}}}}if(seen)seen.add(q);if(DEDUP.has(q)){skip++;const e=RM.get(q);if(e&&(e.pd!==x[1]||e.ca!==(x[2]?'Đêm':'Ngày')||(e.ck||'')!==(x[12]||''))){if(!x[9]&&e.pt)x[9]=e.pt;const nr=mkR(x),i=R.indexOf(e);if(i>=0)R[i]=nr;RM.set(q,nr);const u=UPM.get(q),j=u?UP.indexOf(u):-1;if(j>=0)UP[j]=x;else UP.push(x);UPM.set(q,x);upd++;return}if(e){let c=0;if(x[9]&&!e.pt){e.pt=x[9];c=1}if(x[10]&&e.md!==x[10]){e.md=x[10];c=1}if(c){const u=UPM.get(q);if(u){if(x[9])u[9]=e.pt;u[10]=e.md}upd++}}return}DEDUP.add(q);UP.push(x);NEW.push(x);const nr=mkR(x);R.push(nr);RM.set(q,nr);UPM.set(q,x);a++});add+=a;if(stale>st0)logA('↻ '+f.name+': sửa lại máy cho '+(stale-st0)+' mẫu cũ','↻ '+f.name+': 기존 '+(stale-st0)+'건 설비 수정');
+const st0=stale;r.rows.forEach(x=>{const q=dk(x);if(x[12]){const ol=UPT.get(x[0]+'|'+x[7]);if(ol)for(let oi=ol.length-1;oi>=0;oi--){const o=ol[oi],oq=dk(o);if(oq!==q){ol.splice(oi,1);if(rmRows(new Set([oq]))){RM.delete(oq);UPM.delete(oq);stale++;const FZ=clForce();FZ.add(clDay(o));clForceSet(FZ)}}}}if(seen)seen.add(q);if(DEDUP.has(q)){skip++;const e=RM.get(q);if(e&&(e.pd!==x[1]||e.ca!==(x[2]?'Đêm':'Ngày')||(e.ck||'')!==(x[12]||'')||((x[10]||x[1])!==e.md&&mdD(x[10]||x[1],x[7])<mdD(e.md,e.t)))){if(!x[9]&&e.pt)x[9]=e.pt;const nr=mkR(x),i=R.indexOf(e);if(i>=0)R[i]=nr;RM.set(q,nr);const u=UPM.get(q),j=u?UP.indexOf(u):-1;if(j>=0)UP[j]=x;else UP.push(x);UPM.set(q,x);upd++;return}if(e){let c=0;if(x[9]&&!e.pt){e.pt=x[9];c=1}if(x[10]&&e.md!==x[10]){e.md=x[10];c=1}if(c){const u=UPM.get(q);if(u){if(x[9])u[9]=e.pt;u[10]=e.md}upd++}}return}DEDUP.add(q);UP.push(x);NEW.push(x);const nr=mkR(x);R.push(nr);RM.set(q,nr);UPM.set(q,x);a++});add+=a;if(stale>st0)logA('↻ '+f.name+': sửa lại máy cho '+(stale-st0)+' mẫu cũ','↻ '+f.name+': 기존 '+(stale-st0)+'건 설비 수정');
 if(r.jig&&!(CFG[r.k]&&CFG[r.k].nt)){CFG[r.k]=CFG[r.k]||{};CFG[r.k].nt='JIG';saveCfg()}
 logA('✓ '+f.name+': +'+a+' mẫu · máy '+r.k.slice(2)+(r.fi.mold?' · '+r.fi.mold:'')+(r.fi.date?' · SX '+dm(r.fi.date):'')+(r.fi.mdate?' · đo '+dm(r.fi.mdate):'')+(r.fi.ca!=null?' · '+(r.fi.ca?'Đêm':'Ngày'):''),'✓ '+f.name+': +'+a+'건 · 설비 '+r.k.slice(2));if(++sinceP>=10){sinceP=0;await persist()}}
 catch(e){err++;logA('✗ '+it.path+': '+e.message,'✗ '+it.path+': '+e.message)}}
@@ -784,7 +784,7 @@ $('ffile').onclick=()=>$('ff').click();$('ff').onchange=e=>{const fs=[...e.targe
 $('fscan').onclick=()=>scan(1);$('fall').onclick=()=>scan(1,true);
 $('fadd').onclick=async()=>{if(!FSA)return;try{const h=await showDirectoryPicker({id:'v710b',mode:'read'});for(const o of FSL){try{if(await o.isSameEntry(h)){setMsg('Thư mục “'+h.name+'” đã có trong danh sách.','“'+h.name+'” 폴더는 이미 목록에 있습니다.');return}}catch(e){}}FSL.push(h);await fsSave();updUi();sched();scan(1,false)}catch(e){if(e.name=='AbortError')return;setMsg('✗ '+e.message,'✗ '+e.message)}};
 $('fdrop').onclick=async()=>{FSL=[];sched();await fsSave();setMsg('Đã bỏ kết nối thư mục.','폴더 연결을 해제했습니다.')};
-$('fclr').onclick=async()=>{try{localStorage.removeItem('v710meta')}catch(e){}try{await idb('del','up');await idb('del','done')}catch(e){}location.reload()};
+$('fclr').onclick=async()=>{try{localStorage.removeItem('v710meta');localStorage.removeItem('v710a_cl_sig')}catch(e){}try{await idb('del','up');await idb('del','done')}catch(e){}location.reload()};
 $('gup').onclick=()=>{upCollapse(false);$('upc').scrollIntoView({behavior:'smooth'})};
 try{$('lk').value=localStorage.getItem('v710lnk')||''}catch(e){}
 $('lk').oninput=()=>{try{localStorage.setItem('v710lnk',$('lk').value.trim())}catch(e){}};
@@ -1061,10 +1061,12 @@ const clU8=s=>{const b=new TextEncoder().encode(s);let o='';for(let i=0;i<b.leng
 async function clPack(X){const ix=[],mp={},Y=X.map(x=>{const o=x.slice(),s=o[5];if(mp[s]==null){mp[s]=ix.length;ix.push(s)}o[5]=mp[s];return o});
 return zGz(JSON.stringify({ver:1,dims:ix.map(s=>[SRC[s],DIMS[s]]),...qEnc(Y)}))}
 function clDecode(Z){const X=qDec(Z),lm=(Z.dims||[]).map(([nm,D])=>{const k=sg(D);let ns=SIG[k];if(ns==null){ns=DIMS.push(D)-1;SIG[k]=ns;SRC[ns]=nm}return ns});X.forEach(x=>{x[5]=lm[x[5]]});return X}
+/* V5_35: cùng 1 mẫu có ở 2 thư mục (vd máy 1/21-12 và máy 2/20-12) → ngày đo lấy thư mục có ngày GẦN ngày giờ đo thật nhất, không phụ thuộc thứ tự quét */
+const mdD=(m,t)=>{const a=Date.parse(String(t||'').slice(0,10)),b=Date.parse(m);return isNaN(a)||isNaN(b)?99:Math.abs(a-b)/864e5};
 function clMergeRows(X,remoteWins){const RM=new Map(R.map(y=>[y.dk0,y])),UPM=new Map(UP.map(y=>[dk(y),y]));let add=0,upd=0;const NEW=[];
 X.forEach(x=>{const q=dk(x),e=RM.get(q);
 if(!e){DEDUP.add(q);UP.push(x);NEW.push(x);const nr=mkR(x);R.push(nr);RM.set(q,nr);UPM.set(q,x);add++;return}
-if(remoteWins&&(e.pd!==x[1]||e.ca!==(x[2]?'Đêm':'Ngày')||(e.ck||'')!==(x[12]||'')||e.md!==(x[10]||x[1]))){if(!x[9]&&e.pt)x[9]=e.pt;const nr=mkR(x),i=R.indexOf(e);if(i>=0)R[i]=nr;RM.set(q,nr);const u=UPM.get(q),j=u?UP.indexOf(u):-1;if(j>=0)UP[j]=x;else UP.push(x);UPM.set(q,x);upd++}});
+if((remoteWins&&(e.pd!==x[1]||e.ca!==(x[2]?'Đêm':'Ngày')||(e.ck||'')!==(x[12]||'')||e.md!==(x[10]||x[1])))||((x[10]||x[1])!==e.md&&mdD(x[10]||x[1],x[7])<mdD(e.md,e.t))){if(!x[9]&&e.pt)x[9]=e.pt;const nr=mkR(x),i=R.indexOf(e);if(i>=0)R[i]=nr;RM.set(q,nr);const u=UPM.get(q),j=u?UP.indexOf(u):-1;if(j>=0)UP[j]=x;else UP.push(x);UPM.set(q,x);upd++}});
 return{add,upd,NEW}}
 async function clPull(manual,first){const RP=CLK.repo();if(!RP){clSay(T('Chưa xác định kho cloud (mở link GitHub Pages hoặc nhập owner/repo)','클라우드 저장소 미지정(GitHub Pages 링크로 열거나 owner/repo 입력)'));return}
 if(typeof DecompressionStream=='undefined'){clSay(T('Trình duyệt không hỗ trợ giải nén — dùng Chrome/Edge mới','압축 해제 미지원 — 최신 Chrome/Edge 사용'));return}
@@ -1072,8 +1074,8 @@ if(CLK.pbusy)return;CLK.pbusy=1;
 try{const b='https://raw.githubusercontent.com/'+RP+'/'+CLK.br+'/',r=await clF(b+'index.json?t='+Date.now(),{cache:'no-store'});
 if(r.status==404){clSay(T('Cloud: chưa có dữ liệu','Cloud: 데이터 없음'));CLK.pbusy=0;return}if(!r.ok)throw new Error('HTTP '+r.status);
 const J=await r.json();CLK.at=+J.at||CLK.at;try{localStorage.setItem('v710a_cl_at',CLK.at)}catch(e){}stampUi();if(J.ver!==1){clSay(T('Cloud: sai phiên bản dữ liệu','Cloud: 데이터 버전 불일치'));CLK.pbusy=0;return}
-const days=Object.keys(J.days||{}).sort().reverse();CLK.max=days[0]||'';const w=CLK.win(),want=w>0?days.slice(0,w):days,LP=CLK.sig();let add=0,upd=0,got=0,del=0;const NEW=[],FZ=clForce();
-for(const d of want){const m=J.days[d];if(LP[d]===m.sig)continue;if(CLK.tok()&&FZ.has(d))continue;
+const days=Object.keys(J.days||{}).sort().reverse();CLK.max=days[0]||'';const w=CLK.win(),want=w>0?days.slice(0,w):days,LP=CLK.sig();let add=0,upd=0,got=0,del=0;const NEW=[],FZ=clForce(),BYD0=clByDay();
+for(const d of want){const m=J.days[d];if(LP[d]===m.sig&&(BYD0[d]||[]).length>=(+m.n||0)*.97)continue;if(CLK.tok()&&FZ.has(d))continue;
 clSay(T('Cloud: đang tải ','Cloud: 불러오는 중 ')+d+' ('+(got+1)+')…');
 const rr=await clF(b+'data/'+d+'.json.gz?t='+m.sig,{cache:'no-store'});if(!rr.ok)continue;
 const X=clDecode(await clUnz(new Uint8Array(await rr.arrayBuffer())));if(!CLK.tok()){const kp=new Set(X.map(dk)),rm=new Set();let tl=0;UP.forEach(x=>{if(clDay(x)===d){tl++;if(!kp.has(dk(x)))rm.add(dk(x))}});if(rm.size&&rm.size<=tl*.3)del+=rmRows(rm);else if(rm.size)logA('⚠ Cloud ngày '+dm(d)+' ít hơn máy này '+rm.size+'/'+tl+' mẫu — giữ nguyên, không xóa','⚠ '+dm(d)+' 유지')}const o=clMergeRows(X,!CLK.tok());add+=o.add;upd+=o.upd;NEW.push(...o.NEW);got++;
@@ -1102,7 +1104,7 @@ throw new Error(T('xung đột index, thử lại sau','index 충돌'))};
 for(const d of todo.slice().reverse()){n++;CLK.bt=Date.now();clPSay(T('Đang đẩy cloud ','Cloud 전송 중 ')+d+' ('+n+'/'+todo.length+')…');let ok=0;
 for(let t=0;t<3&&!ok;t++){const rem=await ghGet(RP,tk,'data/'+d+'.json.gz');let X=(CLK.over&&CLK.over[d])||by[d]||[];const mine=clSigOf(by[d]||[]);let same=false;
 let fz=FZ.has(d),rx0=null;if(fz&&rem.buf){rx0=clDecode(await clUnz(rem.buf));if(X.length<rx0.length*.7){fz=false;logA('⚠ Không ghi đè cloud ngày '+dm(d)+': máy này '+X.length+' mẫu, cloud '+rx0.length+' — gộp thêm thay vì thay thế','⚠ '+dm(d)+' 병합')}}
-if(rem.buf&&!fz){const rx=rx0||clDecode(await clUnz(rem.buf)),seen=new Map(X.map(x=>[dk(x),x]));rx.forEach(x=>{const q=dk(x);if(!seen.has(q))seen.set(q,x)});X=[...seen.values()];same=clSigOf(rx)===clSigOf(X)}
+if(rem.buf&&!fz){const rx=rx0||clDecode(await clUnz(rem.buf)),seen=new Map(X.map(x=>[dk(x),x]));rx.forEach(x=>{const q=dk(x),o=seen.get(q);if(!o||(!fz&&(x[10]||x[1])!==(o[10]||o[1])&&mdD(x[10]||x[1],x[7])<mdD(o[10]||o[1],o[7])))seen.set(q,x)});X=[...seen.values()];same=clSigOf(rx)===clSigOf(X)}
 const sig=clSigOf(X);
 if(!same){const r=await ghPut(RP,tk,'data/'+d+'.json.gz',await clPack(X),rem.sha,'sync '+d+' '+new Date().toISOString());if(r.status==409||r.status==422)continue;if(!r.ok)throw new Error('GitHub '+r.status+(r.status==401||r.status==403?' (token sai/thiếu quyền)':''))}
 pend[d]={n:X.length,sig};tot+=X.length;cnt++;if(sig===mine||same)LP[d]=mine;if(FZ.has(d)){FZ.delete(d);clForceSet(FZ)}ok=1}

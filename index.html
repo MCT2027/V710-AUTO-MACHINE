@@ -361,7 +361,7 @@ function idx(){const o={...LAT},td=new Date().toISOString().slice(0,10);DL=uniq(
 idx();
 const st={pm:'d',pv:{...LAT},p:'',md:'',ca:'',kh:[],fd:'',mc:[],jg:'',det:0,lot:null,ck:0,rc:0,ngo:0},ch={};let ddOpen='';
 const inP=r=>st.pm=='r'?(!st.pv.r||(r.d>=st.pv.r.a&&r.d<=st.pv.r.b)):st.pm=='d'?r.d===st.pv.d:st.pm=='w'?wkOf(r.d)===st.pv.w:st.pm=='y'?r.d.slice(0,4)===st.pv.y:r.d.slice(0,7)===st.pv.m;
-const filX=r=>(!st.p||r.p===st.p)&&(!st.ca||r.ca===st.ca)&&(!st.kh.length||st.kh.includes(r.kh))&&(!st.mc.length||st.mc.includes(r.k))&&(!st.jg||r.jg===st.jg)&&(!st.fd||(r.fd||'_')===st.fd)&&(!st.ck||(!!r.ck&&!r.rc))&&(st.rc?!!r.rc:!r.rc)&&(!st.lot||(r.pd===st.lot.k&&(!st.lot.md||r.md===st.lot.md))),fil=r=>inP(r)&&filX(r);
+const filX=r=>(!st.p||r.p===st.p)&&(!st.ca||r.ca===st.ca)&&(!st.kh.length||st.kh.includes(r.kh))&&(!st.mc.length||st.mc.includes(r.k))&&(!st.jg||r.jg===st.jg)&&(!st.fd||(r.fd||'1')===st.fd)&&(!st.ck||(!!r.ck&&!r.rc))&&(st.rc?!!r.rc:!r.rc)&&(!st.lot||(r.pd===st.lot.k&&(!st.lot.md||r.md===st.lot.md))),fil=r=>inP(r)&&filX(r);
 const num=(a,b)=>a.localeCompare(b,0,{numeric:true});
 const optL={y:v=>T(v,v+'년'),d:v=>dm(v),w:v=>'W'+ +v.slice(4),m:v=>T('T'+ +v.slice(5)+'/'+v.slice(0,4),v.slice(0,4)+'년 '+ +v.slice(5)+'월')};
 const mcN=k=>(st.p?'':(k[0]=='F'?'Front ':'Rear '))+(k.slice(2)=='RC'?'Recheck':k.slice(2)),idN=x=>x;
@@ -370,7 +370,7 @@ function dd(id,lab,unit,nm){const list=LST(id),sel=st[id],cn={};R.forEach(r=>{co
 const l=sel.length?(sel.length<3?sel.map(nm).join(', '):sel.length+unit):T('Tất cả','전체');
 return `<div class="dd"><button data-dd="${id}" class="${sel.length?'on':''}">${lab}: ${l} ▾</button><div class="pn ${ddOpen==id?'o':''}"><div class="ac"><button data-a="all" data-id="${id}">${T('Chọn hết','전체 선택')}</button><button data-a="none" data-id="${id}">${T('Bỏ chọn','선택 해제')}</button></div>${list.map(x=>`<label><input type="checkbox" data-id="${id}" data-v="${x}"${sel.includes(x)?' checked':''}>${nm(x)} <span class="sub">(${cn[x]})</span></label>`).join('')}</div></div>`}
 const fdl=x=>x=='_'?T('Chưa rõ','미확인'):T('Máy ','설비 ')+x;
-function fdb(){const n={};R.forEach(r=>{if(inP(r)){const k=r.fd||'_';n[k]=(n[k]||0)+1}});const cs=['1','2'];if(n['_']&&(n['1']||n['2']))cs.push('_');return `<div class="bt" title="${T('Lọc theo thư mục gốc chứa file (Data GIV V710 máy 1 / máy số 2). Mẫu cũ chưa quét lại sẽ nằm ở “Chưa rõ”','파일이 있는 최상위 폴더로 필터')}">${[['',T('Tất cả','전체')]].concat(cs.map(c=>[c,fdl(c)])).map(([v,t])=>`<button data-k="fd" data-v="${v}" class="${st.fd==v?'on':''}">${t}${v&&n[v]?` <span class="sub">${n[v]}</span>`:''}</button>`).join('')}</div>`}
+function fdb(){const n={};R.forEach(r=>{if(inP(r)){const k=r.fd||'1';n[k]=(n[k]||0)+1}});const cs=['1','2'];return `<div class="bt" title="${T('Lọc theo thư mục gốc chứa file (Data GIV V710 máy 1 / máy số 2). Mẫu chưa có nhãn tính vào Máy 1','파일이 있는 최상위 폴더로 필터')}">${[['',T('Tất cả','전체')]].concat(cs.map(c=>[c,fdl(c)])).map(([v,t])=>`<button data-k="fd" data-v="${v}" class="${st.fd==v?'on':''}">${t}${v&&n[v]?` <span class="sub">${n[v]}</span>`:''}</button>`).join('')}</div>`}
 const num2=(a,b)=>num(a.slice(2),b.slice(2));
 function mrow(){if(!st.p&&!st.mc.length&&!st.ck&&!st.rc)return'';const mm=R.filter(r=>inP(r)&&(!st.p||r.p===st.p)&&(!st.ck||(!!r.ck&&!r.rc))&&(st.rc?!!r.rc:!r.rc)),bd={},ct={};mm.forEach(r=>{if(r.ck)(ct[r.k]=ct[r.k]||new Set()).add(r.ck)});mm.forEach(r=>{if(!r.ok)bd[r.k]=1});
 const gp=pt=>{if(st.p&&st.p!=pt)return'';const ks=uniq(mm.filter(r=>r.p==pt).map(r=>r.k)).sort(num2);return ks.length?`<div class="mg"><span>${pt}</span>${ks.map(k=>`<button data-mk="${k}"${ct[k]?` title="${[...ct[k]].join(', ')}"`:''} class="${st.mc.length==1&&st.mc[0]==k?'on':''}">${k.slice(2)}${bd[k]?'<i class="nd"></i>':''}</button>`).join('')}</div>`:''};
@@ -780,7 +780,7 @@ const rows=dup.concat(bad).map(o=>o.x),FZ=clForce(),FZ0=[...FZ];ds.forEach(d=>FZ
 logA('🔍 Đã xóa '+k+' dòng ('+dup.length+' trùng, '+bad.length+' lỗi)','🔍 '+k+'건 삭제');await persist();afterData(null);render();clDirty();
 sbShow('ok','🔍 '+T('Đã xóa ','삭제: ')+k+T(' dòng ('+dup.length+' trùng, '+bad.length+' lỗi) ',' 건 (중복 '+dup.length+', 오류 '+bad.length+') ')+'<button data-chu="1">↶ '+T('Hoàn tác','되돌리기')+'</button>','🔍 ✓',1)};
 async function chkUndo(){if(!CHKU)return;let k=0;CHKU.rows.forEach(x=>{const q=dk(x);if(DEDUP.has(q))return;DEDUP.add(q);UP.push(x);R.push(mkR(x));k++});clForceSet(new Set(CHKU.FZ0));CHKU=null;srt();idx();await persist();afterData(null);render();clDirty();sbShow('ok','↶ '+T('Đã hoàn tác, khôi phục ','되돌림: ')+k+T(' dòng',' 건'))}
-async function fsList(h,path,dep,out){for await(const[nm,e]of h.entries()){if(e.kind=='file'){if(/\.(xlsx|xlsm|xls|csv)$/i.test(nm)&&!/^~\$/.test(nm))out.push({e,path:path+nm})}else if(dep<FS_DEP)await fsList(e,path+nm+'/',dep+1,out)}return out}
+async function fsList(h,path,dep,out){for await(const[nm,e]of h.entries()){if(e.kind=='file'){if(/\.(xlsx|xlsm|xls|csv)$/i.test(nm)&&!/^~\$/.test(nm))out.push({e,path:path+nm})}else if(dep<FS_DEP&&!TESTRE.test(nm.normalize('NFC')))await fsList(e,path+nm+'/',dep+1,out)}return out}
 async function scan(manual,full){if(!FSL.length||FSB)return;FSB=1;
 try{const ok=[],bad=[];for(const h of FSL){let g=true;try{if(h.queryPermission&&await h.queryPermission({mode:'read'})!=='granted'&&!(manual&&await h.requestPermission({mode:'read'})==='granted'))g=false}catch(e){g=false}(g?ok:bad).push(h)}
 if(bad.length){const nm=bad.map(h=>'“'+h.name+'”').join(', ');setMsg('Cần cấp quyền đọc lại thư mục '+nm+' — bấm “Quét file mới / Kết nối lại”.','폴더 '+nm+' 읽기 권한이 필요합니다 — “새 파일 스캔 / 다시 연결”을 누르세요.');sbShow('wn','<span>⚠ '+T('Cần cấp quyền đọc lại thư mục','폴더 읽기 권한이 필요합니다')+' '+nm+' — '+T('dữ liệu đã lưu vẫn hiển thị bình thường, chỉ file mới chưa được quét','저장된 데이터는 정상 표시되며 새 파일만 아직 스캔되지 않았습니다')+'</span><button data-sbgo="1">'+T('Cấp quyền & quét file mới','권한 허용 및 새 파일 스캔')+'</button>');if(!ok.length){FSB=0;return}}
@@ -1167,7 +1167,7 @@ function clStart(){clUi();setInterval(()=>{if(CLK.tok()&&CLK.repo())clPush()},30
 const OVS=Object.assign({m:'e',g:'d',by:'p',r:'1'},(()=>{try{return JSON.parse(localStorage.getItem('v710ov')||'{}')}catch(e){return{}}})());
 const OVP={l:['#257de0','#f47230','#00b894','#f2a600','#ee7fac','#008a17','#6a4ce2','#ec4647'],d:['#338ced','#e76624','#00a888','#d28e05','#e24d8b','#0aac23','#9887ef','#eb6263']};
 const ovDark=()=>{const t=document.documentElement.dataset.theme;return t=='dark'||(t!='light'&&matchMedia('(prefers-color-scheme:dark)').matches)};
-const filO=(r,nm)=>(!st.p||r.p===st.p)&&(!st.ca||r.ca===st.ca)&&(!st.kh.length||st.kh.includes(r.kh))&&(nm||!st.mc.length||st.mc.includes(r.k))&&(!st.jg||r.jg===st.jg)&&(!st.fd||(r.fd||'_')===st.fd)&&(!st.ck||(!!r.ck&&!r.rc))&&(st.rc?!!r.rc:!r.rc);
+const filO=(r,nm)=>(!st.p||r.p===st.p)&&(!st.ca||r.ca===st.ca)&&(!st.kh.length||st.kh.includes(r.kh))&&(nm||!st.mc.length||st.mc.includes(r.k))&&(!st.jg||r.jg===st.jg)&&(!st.fd||(r.fd||'1')===st.fd)&&(!st.ck||(!!r.ck&&!r.rc))&&(st.rc?!!r.rc:!r.rc);
 const ovPk=(d,g)=>g=='d'?d:g=='w'?wkOf(d):d.slice(0,7);
 const ovGK={p:r=>r.p,kh:r=>r.kh||'–',jg:r=>r.jg,ca:r=>r.ca};
 const ovLbIdx=v=>{const ix=[];v.forEach((x,i)=>{if(x!=null)ix.push(i)});if(ix.length<=8)return ix;const o=[];ix.forEach((i,k)=>{const p=k?v[ix[k-1]]:-Infinity,n=k<ix.length-1?v[ix[k+1]]:-Infinity;if(v[i]>=p&&v[i]>=n)o.push(i)});const L=ix[ix.length-1];if(!o.includes(L))o.push(L);return o};
@@ -1184,7 +1184,7 @@ g.restore()}catch(e){}}});
 const DG={n:'',p:'Front',g:'d',mt:'e',a:'',b:''};
 const isoW=d=>{const t=new Date(d+'T00:00:00Z'),w=(t.getUTCDay()+6)%7;t.setUTCDate(t.getUTCDate()-w+3);const y=t.getUTCFullYear(),j=new Date(Date.UTC(y,0,4)),wk=1+Math.round(((t-j)/864e5-3+((j.getUTCDay()+6)%7))/7);return y+'-W'+String(wk).padStart(2,'0')};
 const dgKey=(d,g)=>g=='d'?d:g=='w'?isoW(d):g=='m'?d.slice(0,7):d.slice(0,4);
-function dgRows(){const fT=r=>(!st.p||r.p===st.p)&&(!st.ca||r.ca===st.ca)&&(!st.kh.length||st.kh.includes(r.kh))&&(!st.mc.length||st.mc.includes(r.k))&&(!st.jg||r.jg===st.jg)&&(!st.fd||(r.fd||'_')===st.fd)&&(!st.ck||(!!r.ck&&!r.rc))&&(st.rc?!!r.rc:!r.rc),ix={},out=[];
+function dgRows(){const fT=r=>(!st.p||r.p===st.p)&&(!st.ca||r.ca===st.ca)&&(!st.kh.length||st.kh.includes(r.kh))&&(!st.mc.length||st.mc.includes(r.k))&&(!st.jg||r.jg===st.jg)&&(!st.fd||(r.fd||'1')===st.fd)&&(!st.ck||(!!r.ck&&!r.rc))&&(st.rc?!!r.rc:!r.rc),ix={},out=[];
 R.forEach(r=>{if(r.p!==DG.p||!fT(r))return;let i=ix[r.s];if(i===undefined){const D=DIMS[r.s]||[];i=ix[r.s]=D.findIndex(d=>dn(d)===DG.n)}if(i<0)return;const v=r.v[i];if(v==null)return;const d=DIMS[r.s][i];out.push({d:r.d,ng:outS(v,d[2],d[3])?1:0})});return out}
 function dgRender(){const box=$('dgb');if(!box)return;const all=dgRows(),ds=all.map(x=>x.d).sort();
 if(!all.length){box.innerHTML='<div class="sub">'+T('Không có dữ liệu','데이터 없음')+'</div>';return}

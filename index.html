@@ -594,11 +594,12 @@ if(nw&&nw.length){const ks=new Set(nw.map(dk)),NR=R.filter(r=>ks.has(r.k+'|'+r.t
 render();cfgTab()}
 const MCLRE=/\d{1,2}-\d{1,2}\.(\d{2}(?:[.-]\d{2})*)(?=[\s_-]*check)/i;
 const FNR0=/(?:^|[_\s.\-(\[])(day|night|ngay|ngày|dem|đêm)?[-_ ]*V0*(\d{1,2})[\s_-]+([1-8](?:\s*-\s*[1-8])?)(T)?(?=$|[_\s.\-)\]])/i,TESTRE=/(^|[^a-z])test(?![a-z])/i;
+const pathNR=p=>{p=(p||'').normalize('NFC');const i=p.indexOf('/');return i<0?p:p.slice(i+1)};/* bỏ tên thư mục gốc (Data GIV V710 máy 1…) khi tìm số máy trong đường dẫn */
 async function parseFile(f,path){const n0=(f.name||'').normalize('NFC');
 if(TESTRE.test(n0)||TESTRE.test((path||'').normalize('NFC')))return{skip:T('tên file có chữ “test” → bỏ qua','파일명에 “test” 포함 → 제외')};
 if(/(^|[^a-zà-ỹ])m(?:au|ẫu)(?![a-zà-ỹ])/i.test(n0))return{skip:T('tên file có chữ “mẫu” → bỏ qua','파일명에 “mẫu” 포함 → 제외')};
 const isRC=/(?<![a-z])re[-_\s]?ch?e*c*k/i.test(n0);
-if(!isRC&&!(n0.match(FNR0)||path.normalize('NFC').match(FNR0)||n0.match(AUTOFN)||path.normalize('NFC').match(AUTOFN)))return{skip:T('thiếu số khuôn hoặc số máy trong tên file → bỏ qua','파일명에 금형/설비 번호 없음 → 제외')};
+if(!isRC&&!(n0.match(FNR0)||path.normalize('NFC').match(FNR0)||n0.match(AUTOFN)||pathNR(path).match(AUTOFN)))return{skip:T('thiếu số khuôn hoặc số máy trong tên file → bỏ qua','파일명에 금형/설비 번호 없음 → 제외')};
 const X=await loadX(),ab=await f.arrayBuffer();
 const isCsv=/\.csv$/i.test(f.name||'');let nms,nmA,nmD,W;
 if(isCsv){/* CSV = dữ liệu cho sheet “Auto Data” (cũng đọc được bố cục sheet Data) */
@@ -621,7 +622,7 @@ let p=isCsv?ty((f.name||'').normalize('NFC')):-1;if(p<0)p=ty(title);if(p<0)p=ty(
 if(p<0){if(A)p=0;else throw new Error(T('không xác định được Front/Rear — hãy thêm “Front” hoặc “Rear” vào tên file','Front/Rear를 판별할 수 없음 — 파일명에 Front 또는 Rear를 넣으세요'))}
 const fnm=(f.name||'').normalize('NFC'),FNR=/(?:^|[_\s.\-(\[])(day|night|ngay|ngày|dem|đêm)?[-_ ]*V0*(\d{1,2})[\s_-]+([1-8](?:\s*-\s*[1-8])?)(T)?(?=$|[_\s.\-)\]])/i,fsr=fnm.match(FNR)?fnm:pp,fx=fsr.match(FNR),fi={};let tls=fx?fsr.slice(fx.index+fx[0].length):'';
 let am=null;if(fx){fi.mold='V'+(+fx[2]);fi.mcf=fx[3].split(/\s*-\s*/)[0]+(fx[4]?'T':'');if(fx[1])fi.ca=/^(night|dem|đêm)$/i.test(fx[1])?1:0}
-else{const a1=fnm.match(AUTOFN),a2=a1?null:pp.match(AUTOFN);am=a1||a2;if(am){fi.mcf=String(+am[1]);const mt=title.match(/Khu.n\s*V?0*(\d{1,2})/i);if(mt)fi.mold='V'+(+mt[1]);tls=(a1?fnm:pp).slice(am.index+am[0].length)}}
+else{const ppa=pathNR(path),a1=fnm.match(AUTOFN),a2=a1?null:ppa.match(AUTOFN);am=a1||a2;if(am){fi.mcf=String(+am[1]);const mt=title.match(/Khu.n\s*V?0*(\d{1,2})/i);if(mt)fi.mold='V'+(+mt[1]);tls=(a1?fnm:ppa).slice(am.index+am[0].length)}}
 if(fi.ca==null){if(/(?<![a-z])(night|đêm)(?![a-z])/i.test(fnm))fi.ca=1;else if(/(?<![a-z])(day|ngày)(?![a-z])/i.test(fnm))fi.ca=0}
 {const ex=fnm.match(/^(\d{4})-(\d{2})-(\d{2})/),b2=fnm.replace(/^\d{4}-\d{2}-\d{2}/,''),dx=tls.match(/^[-_.\s]*(\d{1,2})[-._](\d{1,2})(?!\d)/)||b2.match(/(?:^|[_\s])(\d{1,2})[-.](\d{1,2})(?=$|[_\s.])/);
 if(dx&&+dx[1]>=1&&+dx[1]<=31&&+dx[2]>=1&&+dx[2]<=12){let y=ex?+ex[1]:new Date(f.lastModified||Date.now()).getFullYear();const cand=Date.UTC(y,+dx[2]-1,+dx[1]),ref=ex?Date.UTC(+ex[1],+ex[2]-1,+ex[3]):(f.lastModified||Date.now());if(cand>ref+864e5*2)y--;fi.pdate=y+'-'+String(+dx[2]).padStart(2,'0')+'-'+String(+dx[1]).padStart(2,'0')}
